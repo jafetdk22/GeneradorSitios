@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-form @Model.AltClass">
+    <div class="container">
+        <div class="ct-form-box">
+            <div>
+                <h2 class="ct-title">@c.Cta.BandTitle</h2>
+                @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="ct-text mb-0">@c.Cta.BandText</p> }
+            </div>
+            <form class="ct-form-row" data-contact-form data-wa="@Model.WhatsAppDigits" data-mail="@c.Email" novalidate>
+                <input class="form-control" name="nombre" placeholder="Su nombre" aria-label="Nombre" required />
+                <input class="form-control" name="telefono" placeholder="Teléfono" aria-label="Teléfono" type="tel" />
+                <input type="hidden" name="mensaje" value="@c.Cta.WhatsAppMessage" />
+                <button class="btn-x" type="submit">@c.Cta.PrimaryText</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+App_Data/
+wwwroot/uploads/
+SitiosGenerados/
+*.user
+.claude/settings.local.json
+.claude/skills/

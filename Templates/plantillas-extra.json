@@ -1,0 +1,2086 @@
+[
+  {
+    "id": "t51",
+    "name": "Horizonte",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Menú en caja con marca destacada, portada en mosaico tipo bento, servicios en cuadrantes de color y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:bento",
+      "services:quadrants",
+      "about:values",
+      "experience:badges",
+      "gallery:fullwidth",
+      "cta:stripe",
+      "contact:mapcard",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Montserrat",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0f2d4a",
+      "secondary": "#edf2f7",
+      "accent": "#e8a33d"
+    }
+  },
+  {
+    "id": "t52",
+    "name": "Pilar",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra de anuncio con llamada a la acción, franja de imagen con barra de datos, servicios en columnas con una destacada y pie en retícula.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:band",
+      "services:columns",
+      "about:side",
+      "skills:numbers",
+      "experience:timeline",
+      "cta:form",
+      "contact:split",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans"
+    },
+    "demoPalette": {
+      "primary": "#19324d",
+      "secondary": "#eef1f5",
+      "accent": "#d97706"
+    }
+  },
+  {
+    "id": "t53",
+    "name": "Enlace",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Menú clásico fijo, portada con navegador y teléfono, servicios en filas con miniatura y pie en retícula.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:mockup",
+      "services:thumbs",
+      "about:stats",
+      "experience:ribbon",
+      "gallery:grid",
+      "cta:band",
+      "contact:cards",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "soft",
+      "card": "flat",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#123c69",
+      "secondary": "#eef4fa",
+      "accent": "#ef8354"
+    }
+  },
+  {
+    "id": "t54",
+    "name": "Nexo",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra superior de contacto, fotografías apiladas, servicios en tarjetas y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:stack",
+      "about:bento",
+      "services:cards",
+      "skills:ribbons",
+      "cta:split",
+      "contact:photo",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "slant",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Raleway",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#1d3a5f",
+      "secondary": "#eef2f6",
+      "accent": "#2ec4b6"
+    }
+  },
+  {
+    "id": "t55",
+    "name": "Calma",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Menú a pantalla completa, franja de imagen con barra de datos, servicios en filas con miniatura y pie en una sola barra.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:band",
+      "about:interview",
+      "services:thumbs",
+      "gallery:duo",
+      "contact:minimal",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "flat",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#18181b",
+      "secondary": "#f4f4f5",
+      "accent": "#0f766e"
+    }
+  },
+  {
+    "id": "t56",
+    "name": "Pausa",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Barra de anuncio con llamada a la acción, titular minimalista, servicios en columnas con una destacada y pie mínimo.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:minimal",
+      "about:values",
+      "services:columns",
+      "skills:numbers",
+      "contact:centered",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 24,
+      "button": "soft",
+      "card": "flat",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Manrope"
+    },
+    "demoPalette": {
+      "primary": "#334155",
+      "secondary": "#f8fafc",
+      "accent": "#6366f1"
+    }
+  },
+  {
+    "id": "t57",
+    "name": "Trazo",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Menú en caja con marca destacada, foto enmarcada con firma, servicios en cuadrantes de color y pie en una sola barra.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:framed",
+      "services:quadrants",
+      "about:letter",
+      "gallery:fullwidth",
+      "cta:minimal",
+      "contact:minimal",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "highlight",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "DM Sans",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#262626",
+      "secondary": "#efeae2",
+      "accent": "#c2410c"
+    }
+  },
+  {
+    "id": "t58",
+    "name": "Neto",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Marca centrada con menú inferior, fotografías apiladas, servicios en lista numerada y pie mínimo.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:stack",
+      "services:numbered",
+      "skills:ribbons",
+      "gallery:thumbs",
+      "contact:chat",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "pill",
+      "card": "border",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Work Sans",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#1e293b",
+      "secondary": "#f1f5f9",
+      "accent": "#f97316"
+    }
+  },
+  {
+    "id": "t59",
+    "name": "Velvet",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Menú transparente sobre la portada, retrato con reflector y anillos, servicios en tarjetas de vidrio sobre fotografía y pie centrado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:transparent",
+      "hero:spotlight",
+      "about:interview",
+      "services:overlay",
+      "gallery:duo",
+      "cta:card",
+      "contact:hours",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "outline",
+      "card": "glass",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#3b1f2b",
+      "secondary": "#f6efe9",
+      "accent": "#c9a45c"
+    }
+  },
+  {
+    "id": "t60",
+    "name": "Marfil",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Marca centrada con menú inferior, franja de imagen con barra de datos, servicios en columnas con una destacada y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:band",
+      "about:quote",
+      "services:columns",
+      "experience:badges",
+      "cta:ribbon",
+      "contact:split",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Raleway"
+    },
+    "demoPalette": {
+      "primary": "#2f2a25",
+      "secondary": "#f3ede4",
+      "accent": "#b08a4a"
+    }
+  },
+  {
+    "id": "t61",
+    "name": "Camelia",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Menú dividido alrededor del logotipo, fotografías apiladas, servicios en filas con miniatura y pie centrado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:stack",
+      "about:letter",
+      "services:thumbs",
+      "skills:circles",
+      "gallery:thumbs",
+      "cta:image",
+      "contact:mapcard",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 20,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "tinted",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Lora",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#5b2a4a",
+      "secondary": "#f8eef4",
+      "accent": "#d4a373"
+    }
+  },
+  {
+    "id": "t62",
+    "name": "Bruma",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Menú en caja con marca destacada, retrato circular, servicios en acordeón y pie mínimo.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Abogados"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:portrait",
+      "about:values",
+      "services:accordion",
+      "experience:ribbon",
+      "gallery:polaroid",
+      "cta:card",
+      "contact:chat",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "outline",
+      "card": "glass",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "wave",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#2e3a46",
+      "secondary": "#eef1ef",
+      "accent": "#b5838d"
+    }
+  },
+  {
+    "id": "t63",
+    "name": "Fluxo",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú flotante tipo píldora, portada en mosaico tipo bento, servicios en tarjetas de vidrio sobre fotografía y pie con marca gigante.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Médicos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:bento",
+      "services:overlay",
+      "about:side",
+      "skills:numbers",
+      "gallery:fullwidth",
+      "cta:form",
+      "contact:split",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 20,
+      "button": "gradient",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1e1b4b",
+      "secondary": "#eef2ff",
+      "accent": "#ec4899"
+    }
+  },
+  {
+    "id": "t64",
+    "name": "Impulso",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Barra de anuncio con llamada a la acción, fotografías apiladas, servicios en cuadrantes de color y pie en una sola barra.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:stack",
+      "services:quadrants",
+      "about:card",
+      "experience:steps",
+      "cta:stripe",
+      "contact:cards",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 14,
+      "button": "brutal",
+      "card": "offset",
+      "surface": "light",
+      "heading": "highlight",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#111827",
+      "secondary": "#fef3c7",
+      "accent": "#f59e0b"
+    }
+  },
+  {
+    "id": "t65",
+    "name": "Ondas",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú clásico fijo, retrato con reflector y anillos, servicios en columnas con una destacada y pie en retícula.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:spotlight",
+      "services:columns",
+      "about:bento",
+      "skills:bars",
+      "gallery:thumbs",
+      "cta:ribbon",
+      "contact:photo",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Manrope"
+    },
+    "demoPalette": {
+      "primary": "#0c4a6e",
+      "secondary": "#e0f2fe",
+      "accent": "#f97316"
+    }
+  },
+  {
+    "id": "t66",
+    "name": "Ritmo",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú dividido alrededor del logotipo, portada con navegador y teléfono, servicios en mosaicos con imagen y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:mockup",
+      "services:tiles",
+      "about:interview",
+      "experience:ribbon",
+      "gallery:masonry",
+      "cta:card",
+      "contact:chat",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "slant",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Poppins"
+    },
+    "demoPalette": {
+      "primary": "#2e1065",
+      "secondary": "#f5f3ff",
+      "accent": "#22d3ee"
+    }
+  },
+  {
+    "id": "t67",
+    "name": "Junta",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Encabezado con datos de contacto, franja de imagen con barra de datos, servicios en filas con miniatura y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:band",
+      "about:values",
+      "services:thumbs",
+      "experience:badges",
+      "cta:split",
+      "contact:mapcard",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "compact",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#1f2d3d",
+      "secondary": "#eceff3",
+      "accent": "#b8860b"
+    }
+  },
+  {
+    "id": "t68",
+    "name": "Directriz",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Menú en caja con marca destacada, dos paneles a pantalla completa, servicios en columnas con una destacada y pie en retícula.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:panels",
+      "services:columns",
+      "about:columns",
+      "skills:numbers",
+      "experience:table",
+      "cta:form",
+      "contact:minimal",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#233142",
+      "secondary": "#efece6",
+      "accent": "#c5a253"
+    }
+  },
+  {
+    "id": "t69",
+    "name": "Estrategia",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Barra sólida de color, portada con navegador y teléfono, servicios en cuadrantes de color y pie en una sola barra.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:mockup",
+      "services:quadrants",
+      "about:interview",
+      "experience:timeline",
+      "cta:stripe",
+      "contact:split",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Roboto",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#0b2545",
+      "secondary": "#eef4ed",
+      "accent": "#e0a458"
+    }
+  },
+  {
+    "id": "t70",
+    "name": "Consejero",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Barra superior de contacto, tarjeta sobre fotografía, servicios en tarjetas de vidrio sobre fotografía y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:card",
+      "about:bento",
+      "services:overlay",
+      "experience:ribbon",
+      "gallery:duo",
+      "cta:band",
+      "contact:cards",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "outline",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Lora",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#22333b",
+      "secondary": "#eae0d5",
+      "accent": "#a9714b"
+    }
+  },
+  {
+    "id": "t71",
+    "name": "Ónice",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Menú flotante tipo píldora, retrato con reflector y anillos, servicios en tarjetas de vidrio sobre fotografía y pie con marca gigante.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:spotlight",
+      "services:overlay",
+      "about:quote",
+      "skills:ribbons",
+      "gallery:fullwidth",
+      "cta:ribbon",
+      "contact:dark",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0e0e12",
+      "secondary": "#f1e9da",
+      "accent": "#c8a45c"
+    }
+  },
+  {
+    "id": "t72",
+    "name": "Diamante",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Barra de anuncio con llamada a la acción, foto enmarcada con firma, servicios en columnas con una destacada y pie centrado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:framed",
+      "about:interview",
+      "services:columns",
+      "experience:badges",
+      "gallery:thumbs",
+      "cta:card",
+      "contact:mapcard",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "dark",
+      "heading": "upper",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Cinzel",
+      "body": "Raleway"
+    },
+    "demoPalette": {
+      "primary": "#121418",
+      "secondary": "#ece5d8",
+      "accent": "#d4af37"
+    }
+  },
+  {
+    "id": "t73",
+    "name": "Gran Reserva",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Menú en caja con marca destacada, fotografías apiladas, servicios en filas alternadas con imagen y pie en columnas.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:stack",
+      "about:bento",
+      "services:zigzag",
+      "skills:numbers",
+      "gallery:duo",
+      "cta:image",
+      "contact:photo",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "outline",
+      "card": "lifted",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Montserrat"
+    },
+    "demoPalette": {
+      "primary": "#241c1c",
+      "secondary": "#f4eee6",
+      "accent": "#a67c2e"
+    }
+  },
+  {
+    "id": "t74",
+    "name": "Élite",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Barra lateral fija con fotografía, franja de imagen con barra de datos, servicios en filas con miniatura y pie en una sola barra.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Abogados"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:band",
+      "services:thumbs",
+      "about:values",
+      "experience:ribbon",
+      "cta:stripe",
+      "contact:chat",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "pill",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Josefin Sans",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#16161d",
+      "secondary": "#e9e3d5",
+      "accent": "#d6a84a"
+    }
+  },
+  {
+    "id": "t75",
+    "name": "Heredad",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Barra superior de contacto, franja de imagen con barra de datos, servicios en columnas con una destacada y pie centrado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:band",
+      "about:letter",
+      "services:columns",
+      "experience:timeline",
+      "gallery:polaroid",
+      "cta:form",
+      "contact:hours",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "border",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "EB Garamond",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#3b2f2f",
+      "secondary": "#f5f0e6",
+      "accent": "#8b5e34"
+    }
+  },
+  {
+    "id": "t76",
+    "name": "Pergamino",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Encabezado con datos de contacto, foto enmarcada con firma, servicios en cuadrantes de color y pie en retícula.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:framed",
+      "about:interview",
+      "services:quadrants",
+      "skills:checklist",
+      "experience:badges",
+      "cta:split",
+      "contact:mapcard",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#4b2e2b",
+      "secondary": "#efe6d8",
+      "accent": "#7a8450"
+    }
+  },
+  {
+    "id": "t77",
+    "name": "Atlante",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Menú dividido alrededor del logotipo, retrato con reflector y anillos, servicios en acordeón y pie en columnas.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:split",
+      "hero:spotlight",
+      "about:values",
+      "services:accordion",
+      "experience:ribbon",
+      "gallery:duo",
+      "cta:band",
+      "contact:photo",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Cinzel",
+      "body": "Lora"
+    },
+    "demoPalette": {
+      "primary": "#2e3b4e",
+      "secondary": "#eee9e0",
+      "accent": "#9c7c38"
+    }
+  },
+  {
+    "id": "t78",
+    "name": "Escribanía",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Menú en caja con marca destacada, portada dividida con imagen, servicios en filas con miniatura y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:split",
+      "services:thumbs",
+      "about:quote",
+      "skills:numbers",
+      "gallery:fullwidth",
+      "cta:ribbon",
+      "contact:cards",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#283618",
+      "secondary": "#f2f0e6",
+      "accent": "#bc6c25"
+    }
+  },
+  {
+    "id": "t79",
+    "name": "Paleta",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú flotante tipo píldora, fotografías apiladas, servicios en cuadrantes de color y pie con marca gigante.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:stack",
+      "services:quadrants",
+      "about:bento",
+      "skills:ribbons",
+      "gallery:masonry",
+      "cta:ribbon",
+      "contact:chat",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 24,
+      "button": "brutal",
+      "card": "offset",
+      "surface": "light",
+      "heading": "highlight",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Poppins"
+    },
+    "demoPalette": {
+      "primary": "#3a0ca3",
+      "secondary": "#fdf0f6",
+      "accent": "#ff6b6b"
+    }
+  },
+  {
+    "id": "t80",
+    "name": "Collage Vivo",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Barra de anuncio con llamada a la acción, collage de imágenes, servicios en tarjetas de vidrio sobre fotografía y pie en una sola barra.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:collage",
+      "services:overlay",
+      "about:interview",
+      "gallery:thumbs",
+      "cta:form",
+      "contact:mapcard",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 20,
+      "button": "pill",
+      "card": "flat",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#264653",
+      "secondary": "#e9f5f2",
+      "accent": "#e76f51"
+    }
+  },
+  {
+    "id": "t81",
+    "name": "Prisma Pop",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú a pantalla completa, portada con navegador y teléfono, servicios en columnas con una destacada y pie en retícula.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:mockup",
+      "services:columns",
+      "about:values",
+      "skills:numbers",
+      "gallery:fullwidth",
+      "cta:stripe",
+      "contact:photo",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "brutal",
+      "card": "offset",
+      "surface": "paper",
+      "heading": "highlight",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#5f0f40",
+      "secondary": "#fbf3ef",
+      "accent": "#fb8b24"
+    }
+  },
+  {
+    "id": "t82",
+    "name": "Taller",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú en caja con marca destacada, collage de imágenes, servicios en filas con miniatura y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Médicos"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:collage",
+      "services:thumbs",
+      "about:bento",
+      "experience:ribbon",
+      "gallery:duo",
+      "cta:card",
+      "contact:chat",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "gradient",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#003049",
+      "secondary": "#eaf4f4",
+      "accent": "#f77f00"
+    }
+  },
+  {
+    "id": "t83",
+    "name": "Ciudadano",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Barra superior de contacto, portada en mosaico tipo bento, servicios en tarjetas y pie en retícula.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:bento",
+      "about:values",
+      "services:cards",
+      "experience:badges",
+      "gallery:grid",
+      "cta:band",
+      "contact:mapcard",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Source Sans 3",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#003366",
+      "secondary": "#eef3f8",
+      "accent": "#c8102e"
+    }
+  },
+  {
+    "id": "t84",
+    "name": "Patronato",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Barra de anuncio con llamada a la acción, portada centrada con indicadores, servicios en columnas con una destacada y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:centered",
+      "services:columns",
+      "about:quote",
+      "skills:numbers",
+      "experience:timeline",
+      "cta:form",
+      "contact:hours",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "accentbar",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#1d3557",
+      "secondary": "#f1faee",
+      "accent": "#e63946"
+    }
+  },
+  {
+    "id": "t85",
+    "name": "Consorcio Civil",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Barra sólida de color, franja de imagen con barra de datos, servicios en cuadrantes de color y pie centrado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:band",
+      "about:interview",
+      "services:quadrants",
+      "experience:ribbon",
+      "gallery:fullwidth",
+      "cta:stripe",
+      "contact:split",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Lato",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#0b5345",
+      "secondary": "#eaf2ef",
+      "accent": "#f1c40f"
+    }
+  },
+  {
+    "id": "t86",
+    "name": "Instituto",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Encabezado con datos de contacto, portada con navegador y teléfono, servicios en filas con miniatura y pie en una sola barra.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:mockup",
+      "services:thumbs",
+      "about:bento",
+      "skills:bars",
+      "experience:badges",
+      "cta:card",
+      "contact:photo",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "outline",
+      "card": "border",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#22223b",
+      "secondary": "#f2e9e4",
+      "accent": "#9a031e"
+    }
+  },
+  {
+    "id": "t87",
+    "name": "Kernel",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú en caja con marca destacada, portada con navegador y teléfono, servicios en retícula con bordes y pie en una sola barra.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:mockup",
+      "services:bordered",
+      "skills:numbers",
+      "about:interview",
+      "experience:ribbon",
+      "cta:stripe",
+      "contact:chat",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "brutal",
+      "card": "offset",
+      "surface": "dark",
+      "heading": "eyebrow",
+      "density": "compact",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "JetBrains Mono",
+      "body": "IBM Plex Sans"
+    },
+    "demoPalette": {
+      "primary": "#0d1117",
+      "secondary": "#e6edf3",
+      "accent": "#3fb950"
+    }
+  },
+  {
+    "id": "t88",
+    "name": "Pixel",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú flotante tipo píldora, franja de imagen con barra de datos, servicios en tarjetas de vidrio sobre fotografía y pie en retícula.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:band",
+      "services:overlay",
+      "about:bento",
+      "skills:ribbons",
+      "gallery:thumbs",
+      "cta:form",
+      "contact:cards",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1e3a8a",
+      "secondary": "#eff6ff",
+      "accent": "#06b6d4"
+    }
+  },
+  {
+    "id": "t89",
+    "name": "Vector",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Barra de anuncio con llamada a la acción, retrato con reflector y anillos, servicios en cuadrantes de color y pie con marca gigante.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:spotlight",
+      "services:quadrants",
+      "about:values",
+      "experience:steps",
+      "gallery:fullwidth",
+      "cta:ribbon",
+      "contact:split",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "gradient",
+      "card": "shadow",
+      "surface": "dark",
+      "heading": "highlight",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#0b1020",
+      "secondary": "#e6edf7",
+      "accent": "#a855f7"
+    }
+  },
+  {
+    "id": "t90",
+    "name": "Datos",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú a pantalla completa, portada en mosaico tipo bento, servicios en columnas con una destacada y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:bento",
+      "services:columns",
+      "skills:numbers",
+      "about:side",
+      "experience:ribbon",
+      "cta:stripe",
+      "contact:mapcard",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "soft",
+      "card": "flat",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0f172a",
+      "secondary": "#f1f5f9",
+      "accent": "#10b981"
+    }
+  },
+  {
+    "id": "t91",
+    "name": "Consulta",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Menú clásico fijo, franja de imagen con barra de datos, servicios en columnas con una destacada y pie en retícula.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:band",
+      "services:columns",
+      "about:values",
+      "skills:checklist",
+      "gallery:thumbs",
+      "cta:form",
+      "contact:hours",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Nunito Sans",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#0b5c7a",
+      "secondary": "#eef7fa",
+      "accent": "#e4574c"
+    }
+  },
+  {
+    "id": "t92",
+    "name": "Bienestar",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Barra de anuncio con llamada a la acción, retrato circular, servicios en tarjetas de vidrio sobre fotografía y pie centrado.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:portrait",
+      "about:interview",
+      "services:overlay",
+      "skills:ribbons",
+      "gallery:duo",
+      "cta:card",
+      "contact:chat",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "pill",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#006d77",
+      "secondary": "#edf6f9",
+      "accent": "#e29578"
+    }
+  },
+  {
+    "id": "t93",
+    "name": "Asesoría Plus",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Menú dividido alrededor del logotipo, portada en mosaico tipo bento, servicios en filas con miniatura y pie en columnas.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:split",
+      "hero:bento",
+      "services:thumbs",
+      "about:letter",
+      "experience:badges",
+      "cta:stripe",
+      "contact:photo",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Raleway",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#14213d",
+      "secondary": "#f3f4f6",
+      "accent": "#fca311"
+    }
+  },
+  {
+    "id": "t94",
+    "name": "Gabinete Pro",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Menú en caja con marca destacada, retrato con reflector y anillos, servicios en cuadrantes de color y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:spotlight",
+      "services:quadrants",
+      "about:bento",
+      "skills:numbers",
+      "experience:timeline",
+      "cta:ribbon",
+      "contact:mapcard",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#283044",
+      "secondary": "#efece6",
+      "accent": "#a37a3f"
+    }
+  },
+  {
+    "id": "t95",
+    "name": "Columna",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Barra de anuncio con llamada a la acción, tipografía editorial gigante, servicios en filas con miniatura y pie en una sola barra.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:announce",
+      "hero:editorial",
+      "about:interview",
+      "services:thumbs",
+      "experience:ribbon",
+      "gallery:duo",
+      "cta:minimal",
+      "contact:centered",
+      "footer:bar"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1a1a1a",
+      "secondary": "#efe9df",
+      "accent": "#d1495b"
+    }
+  },
+  {
+    "id": "t96",
+    "name": "Portada",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Menú en caja con marca destacada, tipografía editorial gigante, servicios en cuadrantes de color y pie en retícula.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:boxed",
+      "hero:editorial",
+      "services:quadrants",
+      "about:quote",
+      "skills:numbers",
+      "gallery:fullwidth",
+      "cta:ribbon",
+      "contact:minimal",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "light",
+      "heading": "highlight",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Lora"
+    },
+    "demoPalette": {
+      "primary": "#222222",
+      "secondary": "#f3f3f0",
+      "accent": "#0077b6"
+    }
+  },
+  {
+    "id": "t97",
+    "name": "Folio",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Menú dividido alrededor del logotipo, franja de imagen con barra de datos, servicios en columnas con una destacada y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:split",
+      "hero:band",
+      "about:letter",
+      "services:columns",
+      "experience:badges",
+      "gallery:thumbs",
+      "cta:split",
+      "contact:mapcard",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "numbered",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#2f3e46",
+      "secondary": "#e9ecef",
+      "accent": "#e76f51"
+    }
+  },
+  {
+    "id": "t98",
+    "name": "Magazine",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Menú flotante tipo píldora, tipografía editorial gigante, servicios en tarjetas de vidrio sobre fotografía y pie con marca gigante.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:editorial",
+      "about:bento",
+      "services:overlay",
+      "skills:ribbons",
+      "gallery:fullwidth",
+      "cta:stripe",
+      "contact:chat",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "brutal",
+      "card": "offset",
+      "surface": "paper",
+      "heading": "highlight",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#3c2a21",
+      "secondary": "#f4ede4",
+      "accent": "#a0522d"
+    }
+  },
+  {
+    "id": "t99",
+    "name": "Alianza",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Barra lateral fija con fotografía, portada con navegador y teléfono, servicios en cuadrantes de color y pie con tarjeta de llamada a la acción.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Médicos"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:mockup",
+      "services:quadrants",
+      "about:interview",
+      "skills:numbers",
+      "gallery:duo",
+      "cta:form",
+      "contact:photo",
+      "footer:ctacard"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "soft",
+      "card": "flat",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1f2937",
+      "secondary": "#f3f4f6",
+      "accent": "#14b8a6"
+    }
+  },
+  {
+    "id": "t100",
+    "name": "Cumbre",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra sólida de color, fotografías apiladas, servicios en filas con miniatura y pie en retícula.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:stack",
+      "services:thumbs",
+      "about:values",
+      "experience:badges",
+      "gallery:thumbs",
+      "cta:ribbon",
+      "contact:mapcard",
+      "footer:grid"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0a2342",
+      "secondary": "#eef2f7",
+      "accent": "#2ca58d"
+    }
+  }
+]

@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d9-check" id="servicios"><h2>@Model.Title("services", "Lo que dejamos impecable")</h2><ul>@foreach (var s in c.Services) { <li data-reveal><span class="d9-box" aria-hidden="true">✓</span><div><b>@s.Title</b><p>@s.Description</p></div></li> }</ul></section>

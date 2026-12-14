@@ -1,0 +1,16 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero sg-hero sg-panorama">
+    <div class="container">
+        <div class="sg-pn-frame sg-in">
+            <img src="@Model.CoverImage" alt="@c.DisplayBrand" />
+            <div class="sg-pn-card">
+                <span class="hero-eyebrow">@c.Profession</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+        </div>
+    </div>
+</section>

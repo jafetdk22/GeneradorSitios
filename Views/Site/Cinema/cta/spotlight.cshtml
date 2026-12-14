@@ -1,0 +1,11 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-sec cn-spot" data-spot>
+    <div class="cn-spot-light" aria-hidden="true"></div>
+    <div class="cn-wrap cn-spot-inner">
+        <h2 class="cn-display cn-display-md" data-split>@c.Cta.BandTitle</h2>
+        @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="cn-lead" data-reveal>@c.Cta.BandText</p> }
+        <div class="cn-actions cn-actions-center" data-reveal><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a></div>
+    </div>
+</section>

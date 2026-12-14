@@ -1,0 +1,16 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-hero-celebra">
+    <img class="k-cb-bg" src="@Model.CoverImage" alt="" />
+    <div class="k-wrap k-cb-inner">
+        <p class="k-cb-kicker">@c.Profession</p>
+        <h1 class="k-h1">@Model.HeroTitle</h1>
+        <p class="k-lead">@c.Description</p>
+        <form class="k-cb-bar" data-jump="#servicios" aria-label="Consultar disponibilidad">
+            <label><span>Fecha</span><input type="date" name="fecha" data-sync="fecha" /></label>
+            <label><span>Invitados</span><input type="number" name="invitados" min="10" max="600" value="120" data-sync="invitados" /></label>
+            <button class="k-btn" type="submit">Ver disponibilidad</button>
+        </form>
+    </div>
+</section>

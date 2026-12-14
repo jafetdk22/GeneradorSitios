@@ -1,0 +1,8 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+<ul class="contact-list">
+    @if (Model.PhoneLink != null) { <li>@Model.Icon("phone", 20)<div><small>Teléfono</small><a href="@Model.PhoneLink">@c.Phone</a></div></li> }
+    @if (Model.WhatsAppLink != null) { <li>@Model.Icon("whatsapp", 20)<div><small>WhatsApp</small><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">@c.WhatsApp</a></div></li> }
+    @if (Model.MailLink != null) { <li>@Model.Icon("mail", 20)<div><small>Correo electrónico</small><a href="@Model.MailLink">@c.Email</a></div></li> }
+    @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li>@Model.Icon("pin", 20)<div><small>Ubicación</small><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></div></li> }
+</ul>

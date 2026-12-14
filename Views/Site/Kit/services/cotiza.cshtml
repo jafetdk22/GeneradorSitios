@@ -1,0 +1,9 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec" id="servicios">
+    <div class="k-wrap">
+        <header class="k-head"><p class="k-kicker">@Model.Label("services")</p><h2 class="k-title">@Model.Title("services", "Servicios")</h2></header>
+        <div class="k-ct-tiles">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <article class="k-ct-tile" data-reveal><span class="k-ct-n">@((i + 1).ToString("00"))</span>@Model.Icon(s.Icon, 30)<h3>@s.Title</h3><p>@s.Description</p><a class="k-link" href="#cotizar" data-pick="@s.Title">Cotizar →</a></article> }</div>
+    </div>
+</section>

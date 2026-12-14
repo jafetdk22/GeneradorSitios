@@ -1,0 +1,446 @@
+@{
+    ViewData["Title"] = "Publicar mi sitio web";
+    var client = ViewBag.Client as ClientSite;
+    var template = ViewBag.Template as TemplateDefinition;
+    var steps = DeployGuide.Steps;
+    var zipName = client?.SiteFolder is { Length: > 0 } f ? f + ".zip" : "nombre-del-cliente.zip";
+    var folder = client?.SiteFolder is { Length: > 0 } f2 ? f2 : "nombre-del-cliente";
+    var domainEx = client != null
+        ? System.Text.RegularExpressions.Regex.Replace(client.DisplayBrand.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD), "[^a-z0-9]", "") + ".com"
+        : "tunegocio.com";
+    var price = template != null ? PriceAdvisor.For(template) : null;
+    var hasWidget = template?.IsKit == true;
+}
+<div class="guide" data-guide>
+    <div class="guide-hero panel mb-4">
+        <div class="d-flex flex-wrap align-items-start gap-3">
+            <div class="me-auto" style="max-width: 720px">
+                <a class="small text-secondary text-decoration-none" asp-controller="Templates" asp-action="Index" asp-route-clientId="@client?.Id">← Volver a las plantillas</a>
+                <h1 class="h3 mt-1 mb-2">🚀 Publicar mi sitio web</h1>
+                <p class="text-secondary mb-0">
+                    Una guía paso a paso para poner en Internet un sitio creado con este generador, aunque nunca hayas publicado uno.
+                    Necesitas unos <strong>30 a 60 minutos</strong> y, si quieres tu propio dominio, unos <strong>$200 a $700 MXN al año</strong>.
+                </p>
+            </div>
+            <div class="guide-progress" aria-live="polite">
+                <div class="d-flex justify-content-between small mb-1"><strong>Tu avance</strong><span data-progress-text>0 de @steps.Count pasos</span></div>
+                <div class="progress" role="progressbar" aria-label="Avance de la guía" style="height: 10px"><div class="progress-bar bg-success" data-progress-bar style="width: 0%"></div></div>
+                <button type="button" class="btn btn-link btn-sm p-0 mt-1 text-secondary" data-progress-reset>Reiniciar avance</button>
+            </div>
+        </div>
+
+        @if (template != null)
+        {
+            <div class="guide-context mt-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="badge text-bg-dark">@template.Id</span>
+                    <strong>@template.Name</strong>
+                    <span class="text-secondary small">· @template.Style</span>
+                    @if (client != null) { <span class="text-secondary small">· sitio de <strong class="text-body">@client.DisplayBrand</strong></span> }
+                </div>
+                <ul class="small mb-0 ps-3">
+                    <li>Es un <strong>sitio estático</strong> (HTML, CSS y JavaScript): funciona en cualquiera de las plataformas de esta guía, incluidas las gratuitas. No necesita base de datos.</li>
+                    @if (template.IsCinema)
+                    {
+                        <li>Usa animaciones (GSAP, Lenis@(template.Blocks.Any(b => b.Variant is "particles" or "orbit") ? " y Three.js" : "")) que se cargan desde una CDN pública: se ven en cuanto el sitio está en línea, sin configurar nada.</li>
+                    }
+                    @if (hasWidget)
+                    {
+                        <li>Su <strong>@(template.Kit switch { "booking" => "agenda de citas", "catalog" => "catálogo", "quote" => "cotizador", "events" => "selector de paquetes", _ => "inscripción a cursos" })</strong> envía la solicitud por WhatsApp o correo. Revisa en el paso 7 que el número del cliente sea correcto.</li>
+                    }
+                    @if (price != null)
+                    {
+                        <li>Precio sugerido del sitio: <strong>@PriceSuggestion.Mxn(price.Suggested) MXN</strong>. Si tú haces la publicación, puedes cobrar aparte de <strong>$1,200 a $2,500 MXN</strong> por dominio, hosting, HTTPS y correo.</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="guide-quick mt-3">
+            <div class="small fw-semibold mb-2">¿Con prisa? Elige el camino que más se parece a ti:</div>
+            <div class="row g-2">
+                <div class="col-md-4"><button type="button" class="guide-path" data-pick="netlify"><b>⚡ Gratis y rápido</b><span>Netlify: arrastras la carpeta y listo. Ideal para mostrarle el sitio al cliente hoy.</span></button></div>
+                <div class="col-md-4"><button type="button" class="guide-path" data-pick="cloudflare"><b>🌐 Gratis con dominio propio</b><span>Cloudflare: hosting gratis y dominio .com sin sobreprecio.</span></button></div>
+                <div class="col-md-4"><button type="button" class="guide-path" data-pick="hostinger"><b>🧰 Todo en uno, de pago</b><span>Hostinger: dominio, hosting y correo @@tunegocio.com juntos, con soporte en español.</span></button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <aside class="col-lg-3 d-none d-lg-block">
+            <nav class="guide-nav panel p-2" aria-label="Pasos de la guía">
+                <ol class="list-unstyled mb-0">
+                    @for (var i = 0; i < steps.Count; i++)
+                    {
+                        <li><a href="#@steps[i].Id" data-nav="@steps[i].Id"><span class="gn-num">@(i + 1)</span><span>@steps[i].Title</span></a></li>
+                    }
+                    <li><a href="#costos" data-nav="costos"><span class="gn-num">$</span><span>Costos aproximados</span></a></li>
+                    <li><a href="#glosario" data-nav="glosario"><span class="gn-num">?</span><span>Palabras clave</span></a></li>
+                </ol>
+                <div class="small text-secondary px-2 pt-2 mt-2 border-top">Plataforma elegida: <strong class="text-body" data-picked-name>Netlify (Drop)</strong></div>
+            </nav>
+        </aside>
+
+        <div class="col-lg-9">
+            @* ---------------------------------------------------------------- 1 *@
+            <section class="guide-step panel" id="archivos" data-step>
+                <header class="gs-head"><span class="gs-num">1</span><div><h2>Prepara los archivos del sitio</h2><p>Lo que vas a subir a Internet es una carpeta con el sitio ya terminado.</p></div></header>
+                <ol class="gs-list">
+                    <li>En <a asp-controller="Clients" asp-action="Index">Clientes</a>, abre el cliente y pulsa <strong>Generar sitio</strong>. El generador revisa que no falten datos ni imágenes.</li>
+                    <li>Pulsa <strong>⬇ Descargar ZIP</strong>@(client?.SiteFolder != null ? "" : " (o búscalo en «Sitios generados»)"). Obtendrás <code>@zipName</code>.
+                        @if (client?.SiteFolder != null)
+                        {
+                            <a class="btn btn-sm btn-brand ms-1" asp-controller="Clients" asp-action="Download" asp-route-id="@client.Id">⬇ Descargar @zipName</a>
+                        }
+                    </li>
+                    <li>Haz clic derecho sobre el ZIP → <strong>Extraer todo</strong>. Te queda una carpeta como esta:
+<pre class="gs-tree">@folder/
+├── index.html      ← la página principal (debe quedar en la raíz)
+├── assets/
+│   ├── css/        ← estilos
+│   ├── js/         ← animaciones y formularios
+│   └── img/        ← fotos y logotipo
+└── LEEME.txt</pre>
+                    </li>
+                    <li>Abre <code>index.html</code> con doble clic para comprobar que se ve bien antes de subirlo.</li>
+                </ol>
+                <div class="gs-tip">💡 <strong>Importante:</strong> el archivo <code>index.html</code> debe quedar en la raíz de lo que subas, no dentro de otra carpeta. Si al publicar ves una lista de archivos o un error 404, casi siempre es por eso.</div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="archivos" /> <span class="form-check-label">Ya tengo la carpeta lista</span></label><a class="btn btn-sm btn-light" href="#plataforma">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 2 *@
+            <section class="guide-step panel" id="plataforma" data-step>
+                <header class="gs-head"><span class="gs-num">2</span><div><h2>Elige dónde publicarlo</h2><p>El <em>hosting</em> es la computadora que muestra tu sitio a todo el mundo, las 24 horas.</p></div></header>
+                <div class="row g-3">
+                    @foreach (var h in DeployGuide.Hosting)
+                    {
+                        <div class="col-md-6 col-xl-4">
+                            <div class="gs-host h-100" data-host="@h.Id">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <strong>@h.Name</strong>
+                                    <span class="badge @(h.Free ? "text-bg-success" : "text-bg-warning") ms-auto">@(h.Free ? "Gratis" : "De pago")</span>
+                                </div>
+                                @if (h.Recommended) { <div class="small fw-semibold text-success mb-1">★ Recomendada para empezar</div> }
+                                <div class="small mb-2"><strong>@h.Cost</strong> · dificultad: @h.Difficulty</div>
+                                <div class="small text-secondary mb-2">Ideal para: @h.BestFor</div>
+                                <ul class="gs-pc small">
+                                    @foreach (var p in h.Pros) { <li class="pro">@p</li> }
+                                    @foreach (var c in h.Cons) { <li class="con">@c</li> }
+                                </ul>
+                                <div class="d-flex gap-2 mt-auto pt-2">
+                                    <button type="button" class="btn btn-sm btn-brand" data-pick="@h.Id">Elegir esta</button>
+                                    <a class="btn btn-sm btn-light" href="@h.Url" target="_blank" rel="noopener">Abrir sitio ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="gs-tip mt-3">💡 <strong>¿No sabes cuál?</strong> Empieza con Netlify para enseñarle el sitio al cliente. Cuando lo apruebe, quédate ahí y conecta su dominio, o pásalo a Hostinger si también quiere correos con su dominio.</div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="plataforma" /> <span class="form-check-label">Ya elegí plataforma</span></label><a class="btn btn-sm btn-light" href="#dominio">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 3 *@
+            <section class="guide-step panel" id="dominio" data-step>
+                <header class="gs-head"><span class="gs-num">3</span><div><h2>Consigue tu dominio</h2><p>El dominio es la dirección del sitio, por ejemplo <code>www.@domainEx</code>. Se paga cada año.</p></div></header>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6"><div class="gs-box"><strong>.com</strong><p class="small mb-0">El más conocido, el que la gente escribe por costumbre. Bueno para cualquier negocio.</p></div></div>
+                    <div class="col-md-6"><div class="gs-box"><strong>.mx / .com.mx</strong><p class="small mb-0">Indica que el negocio es mexicano y suele estar disponible cuando el .com ya está ocupado.</p></div></div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle gs-table">
+                        <thead><tr><th>Dónde comprarlo</th><th>.com</th><th>.mx</th><th>Notas</th></tr></thead>
+                        <tbody>
+                            @foreach (var r in DeployGuide.Registrars)
+                            {
+                                <tr><td><a href="@r.Url" target="_blank" rel="noopener">@r.Name ↗</a></td><td class="text-nowrap">@r.Com</td><td class="text-nowrap">@r.Mx</td><td class="small text-secondary">@r.Note</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <ol class="gs-list">
+                    <li>Busca el nombre en el registrador. Prefiere nombres cortos, sin guiones ni acentos (<code>@domainEx</code>, no <code>mi-negocio-cdmx.com</code>).</li>
+                    <li>Paga <strong>solo el dominio</strong>: no hacen falta “protección premium”, “SEO” ni “correo” si no los vas a usar.</li>
+                    <li>Registra el dominio <strong>a nombre del cliente</strong>, con un correo suyo: el dominio es de quien aparece como dueño.</li>
+                    <li>Activa la <strong>renovación automática</strong> para que el sitio no deje de funcionar por olvido.</li>
+                </ol>
+                <div class="gs-tip">💡 Revisa el <strong>precio de renovación</strong>, no solo el del primer año: hay ofertas de $20 que después cuestan $500. Precios aproximados a @DeployGuide.PricesUpdated, en MXN.</div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="dominio" /> <span class="form-check-label">Ya tengo dominio (o publicaré con la dirección gratuita)</span></label><a class="btn btn-sm btn-light" href="#subir">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 4 *@
+            <section class="guide-step panel" id="subir" data-step>
+                <header class="gs-head"><span class="gs-num">4</span><div><h2>Sube el sitio</h2><p>Instrucciones según la plataforma elegida. Puedes cambiarla con las pestañas.</p></div></header>
+                <ul class="nav nav-pills gs-tabs mb-3" role="tablist">
+                    @foreach (var h in DeployGuide.Hosting)
+                    {
+                        <li class="nav-item"><button type="button" class="nav-link" data-tab="@h.Id">@h.Name</button></li>
+                    }
+                </ul>
+                <div data-pane="netlify">
+                    <ol class="gs-list">
+                        <li>Crea una cuenta gratuita en <a href="https://app.netlify.com/signup" target="_blank" rel="noopener">netlify.com ↗</a> (puedes entrar con tu cuenta de Google).</li>
+                        <li>Abre <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop ↗</a>.</li>
+                        <li><strong>Arrastra la carpeta</strong> <code>@folder</code> (la descomprimida, no el ZIP) al recuadro de la página.</li>
+                        <li>En unos segundos tendrás una dirección como <code>https://alegre-sol-123.netlify.app</code>. ¡Ya está en Internet!</li>
+                        <li>En <strong>Site configuration → Change site name</strong> ponle un nombre fácil: <code>@(domainEx.Split('.')[0]).netlify.app</code>.</li>
+                        <li>Para actualizarlo después: <strong>Deploys</strong> → arrastra de nuevo la carpeta con los cambios.</li>
+                    </ol>
+                </div>
+                <div data-pane="cloudflare" hidden>
+                    <ol class="gs-list">
+                        <li>Crea una cuenta en <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare ↗</a>.</li>
+                        <li>En el panel ve a <strong>Workers &amp; Pages → Create → Pages → Upload assets</strong> (subir archivos).</li>
+                        <li>Escribe el nombre del proyecto (será <code>@(domainEx.Split('.')[0]).pages.dev</code>) y pulsa <strong>Create project</strong>.</li>
+                        <li>Arrastra la carpeta <code>@folder</code> o el ZIP y pulsa <strong>Deploy site</strong>.</li>
+                        <li>Para actualizarlo: abre el proyecto → <strong>Create deployment</strong> → sube la carpeta nueva.</li>
+                    </ol>
+                </div>
+                <div data-pane="github" hidden>
+                    <ol class="gs-list">
+                        <li>Crea una cuenta en <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub ↗</a>.</li>
+                        <li>Pulsa <strong>New repository</strong>, nómbralo (por ejemplo <code>@(domainEx.Split('.')[0])</code>), márcalo como <em>Public</em> y créalo.</li>
+                        <li>En el repositorio, <strong>Add file → Upload files</strong>, arrastra <em>el contenido</em> de la carpeta (index.html y assets) y pulsa <strong>Commit changes</strong>.</li>
+                        <li>Ve a <strong>Settings → Pages</strong>, en <em>Branch</em> elige <code>main</code> y carpeta <code>/ (root)</code>, y guarda.</li>
+                        <li>En 1–2 minutos estará en <code>https://tuusuario.github.io/@(domainEx.Split('.')[0])</code>.</li>
+                    </ol>
+                </div>
+                <div data-pane="hostinger" hidden>
+                    <ol class="gs-list">
+                        <li>Contrata un plan de <em>hosting web</em> en <a href="https://www.hostinger.mx" target="_blank" rel="noopener">hostinger.mx ↗</a> (el más básico alcanza). Si te ofrece dominio gratis, elígelo ahí.</li>
+                        <li>En hPanel entra a <strong>Sitios web → Administrar → Administrador de archivos</strong>.</li>
+                        <li>Abre la carpeta <code>public_html</code> y borra el archivo de bienvenida (<code>default.php</code>) si existe.</li>
+                        <li>Pulsa <strong>Subir → Archivo</strong>, sube el ZIP y, con clic derecho, elige <strong>Extraer</strong>. Comprueba que <code>index.html</code> quede directamente dentro de <code>public_html</code>.</li>
+                        <li>Abre tu dominio en el navegador para verlo publicado.</li>
+                    </ol>
+                </div>
+                <div data-pane="neubox" hidden>
+                    <ol class="gs-list">
+                        <li>Contrata hosting en <a href="https://neubox.com" target="_blank" rel="noopener">neubox.com ↗</a> y entra a tu <strong>cPanel</strong> con los datos que te envían por correo.</li>
+                        <li>Abre <strong>Administrador de archivos → public_html</strong>.</li>
+                        <li>Pulsa <strong>Cargar</strong>, sube el ZIP, vuelve a <code>public_html</code>, selecciónalo y pulsa <strong>Extraer</strong>.</li>
+                        <li>Si quedó una carpeta intermedia, mueve su contenido a <code>public_html</code> para que <code>index.html</code> esté en la raíz.</li>
+                    </ol>
+                </div>
+                <div class="gs-tip">💡 Cada vez que cambies algo del cliente en el generador, genera el sitio de nuevo y vuelve a subir la carpeta: reemplaza a la versión anterior.</div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="subir" /> <span class="form-check-label">El sitio ya abre en su dirección</span></label><a class="btn btn-sm btn-light" href="#conectar">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 5 *@
+            <section class="guide-step panel" id="conectar" data-step>
+                <header class="gs-head"><span class="gs-num">5</span><div><h2>Conecta el dominio con el hosting</h2><p>Le dices al dominio “muestra el sitio que está en tal lugar”. Esto se hace en la sección <strong>DNS</strong> del registrador.</p></div></header>
+                <ul class="nav nav-pills gs-tabs mb-3" role="tablist">
+                    @foreach (var h in DeployGuide.Hosting)
+                    {
+                        <li class="nav-item"><button type="button" class="nav-link" data-tab="@h.Id">@h.Name</button></li>
+                    }
+                </ul>
+                <div data-pane="netlify">
+                    <ol class="gs-list">
+                        <li>En Netlify: <strong>Domain management → Add a domain</strong> y escribe <code>@domainEx</code>.</li>
+                        <li>En el panel de tu registrador, en <strong>DNS</strong>, crea estos registros (Netlify te muestra los valores exactos):</li>
+                    </ol>
+                    <table class="table table-sm gs-table gs-dns"><thead><tr><th>Tipo</th><th>Nombre / Host</th><th>Valor / Apunta a</th></tr></thead>
+                        <tbody><tr><td>A</td><td>@@</td><td>75.2.60.5</td></tr><tr><td>CNAME</td><td>www</td><td>@(domainEx.Split('.')[0]).netlify.app</td></tr></tbody></table>
+                    <p class="small text-secondary">Alternativa más simple: usa los <em>nameservers</em> de Netlify (te da 4 direcciones) y cámbialos en el registrador.</p>
+                </div>
+                <div data-pane="cloudflare" hidden>
+                    <ol class="gs-list">
+                        <li>Si compraste el dominio en Cloudflare, ya está listo. Si no, en Cloudflare pulsa <strong>Add a domain</strong> y cambia los <em>nameservers</em> en tu registrador por los dos que te indique.</li>
+                        <li>En tu proyecto de Pages: <strong>Custom domains → Set up a custom domain</strong> → escribe <code>@domainEx</code> y luego <code>www.@domainEx</code>.</li>
+                        <li>Cloudflare crea los registros DNS por ti. Solo confirma.</li>
+                    </ol>
+                </div>
+                <div data-pane="github" hidden>
+                    <ol class="gs-list">
+                        <li>En <strong>Settings → Pages → Custom domain</strong> escribe <code>www.@domainEx</code> y guarda.</li>
+                        <li>En el DNS de tu registrador crea:</li>
+                    </ol>
+                    <table class="table table-sm gs-table gs-dns"><thead><tr><th>Tipo</th><th>Nombre / Host</th><th>Valor</th></tr></thead>
+                        <tbody><tr><td>A</td><td>@@</td><td>185.199.108.153</td></tr><tr><td>A</td><td>@@</td><td>185.199.109.153</td></tr><tr><td>A</td><td>@@</td><td>185.199.110.153</td></tr><tr><td>A</td><td>@@</td><td>185.199.111.153</td></tr><tr><td>CNAME</td><td>www</td><td>tuusuario.github.io</td></tr></tbody></table>
+                </div>
+                <div data-pane="hostinger" hidden>
+                    <ol class="gs-list">
+                        <li>Si el dominio se compró en Hostinger, ya está conectado.</li>
+                        <li>Si se compró en otro lugar, cambia los <em>nameservers</em> en el registrador por: <code>ns1.dns-parking.com</code> y <code>ns2.dns-parking.com</code> (confírmalos en hPanel → Dominios).</li>
+                    </ol>
+                </div>
+                <div data-pane="neubox" hidden>
+                    <ol class="gs-list">
+                        <li>Si el dominio es de Neubox, se conecta solo al contratar el hosting.</li>
+                        <li>Si es de otro registrador, cambia los <em>nameservers</em> por los que aparecen en el correo de bienvenida de Neubox.</li>
+                    </ol>
+                </div>
+                <div class="gs-tip">⏳ Los cambios de DNS tardan de <strong>10 minutos a 48 horas</strong> en verse en todo el mundo (lo normal es menos de 1 hora). Puedes revisar el avance en <a href="https://dnschecker.org" target="_blank" rel="noopener">dnschecker.org ↗</a>.</div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="conectar" /> <span class="form-check-label">El dominio ya muestra el sitio</span></label><a class="btn btn-sm btn-light" href="#https">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 6 *@
+            <section class="guide-step panel" id="https" data-step>
+                <header class="gs-head"><span class="gs-num">6</span><div><h2>Activa HTTPS (certificado SSL)</h2><p>Es el candado 🔒 junto a la dirección. Sin él, el navegador marca el sitio como “No seguro”.</p></div></header>
+                <div class="row g-3">
+                    <div class="col-md-6"><div class="gs-box"><strong>Netlify, Cloudflare y GitHub Pages</strong><p class="small mb-0">El certificado es <strong>gratis y automático</strong> (Let’s Encrypt). Aparece solo minutos después de conectar el dominio. En GitHub, marca además <em>Enforce HTTPS</em>.</p></div></div>
+                    <div class="col-md-6"><div class="gs-box"><strong>Hostinger y Neubox</strong><p class="small mb-0">Entra a <strong>Seguridad → SSL</strong> (o <em>SSL/TLS Status</em> en cPanel) e instala el certificado gratuito. Después activa <strong>Forzar HTTPS</strong>.</p></div></div>
+                </div>
+                <ol class="gs-list mt-3">
+                    <li>Abre <code>http://@domainEx</code> (sin la “s”): debe cambiar solo a <code>https://</code>.</li>
+                    <li>Haz clic en el candado: debe decir “La conexión es segura”.</li>
+                    <li>Si dice “certificado no válido”, espera a que termine el paso 5 y vuelve a intentar en 30 minutos.</li>
+                </ol>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="https" /> <span class="form-check-label">Ya aparece el candado</span></label><a class="btn btn-sm btn-light" href="#servicios">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 7 *@
+            <section class="guide-step panel" id="servicios" data-step>
+                <header class="gs-head"><span class="gs-num">7</span><div><h2>Formularios y servicios externos</h2><p>Lo que hace que el sitio no solo se vea, sino que traiga clientes.</p></div></header>
+                <div class="gs-box mb-3">
+                    <strong>Los formularios ya funcionan sin configurar nada</strong>
+                    <p class="small mb-2">@(hasWidget ? "El formulario de contacto y " + (template!.Kit switch { "booking" => "la agenda de citas", "catalog" => "la consulta de productos", "quote" => "el cotizador", "events" => "la reserva de paquetes", _ => "la inscripción a cursos" }) : "El formulario de contacto (y, según la plantilla, la agenda, el cotizador o la inscripción)") arman el mensaje y lo abren en <strong>WhatsApp</strong> (o en el <strong>correo</strong> si el cliente no tiene WhatsApp). No necesitan servidor.</p>
+                    <ul class="small mb-0">
+                        <li>Revisa en el cliente el número de <strong>WhatsApp con lada</strong>: <code>52</code> + 10 dígitos (por ejemplo <code>5215512345678</code>)@(client != null ? $". Ahora está: {(string.IsNullOrWhiteSpace(client.WhatsApp) ? "sin capturar" : client.WhatsApp)}" : "").</li>
+                        <li>Si cambias el número, genera el sitio de nuevo y vuelve a subirlo.</li>
+                    </ul>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle gs-table">
+                        <thead><tr><th>Servicio</th><th>Para qué sirve</th><th>Costo</th></tr></thead>
+                        <tbody>
+                            @foreach (var s in DeployGuide.Services)
+                            {
+                                <tr><td class="text-nowrap"><a href="@s.Url" target="_blank" rel="noopener">@s.Name ↗</a></td><td class="small">@s.What</td><td class="small text-nowrap">@s.Cost</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <details class="gs-example">
+                    <summary>Ejemplo práctico: recibir el formulario en el correo con Formspree</summary>
+                    <ol class="gs-list small mt-2">
+                        <li>Crea una cuenta en <a href="https://formspree.io" target="_blank" rel="noopener">formspree.io ↗</a> y un formulario nuevo. Te dará una dirección como <code>https://formspree.io/f/abcdwxyz</code>.</li>
+                        <li>En la carpeta del sitio abre <code>index.html</code> con el Bloc de notas y busca la etiqueta <code>&lt;form</code> del formulario de contacto.</li>
+                        <li>Agrégale <code>action="https://formspree.io/f/abcdwxyz" method="POST"</code> y quítale el atributo <code>data-contact-form</code> (o <code>data-kit-form</code>) para que no abra WhatsApp.</li>
+                        <li>Guarda, vuelve a subir la carpeta y envía una prueba: confirma tu correo la primera vez.</li>
+                    </ol>
+                </details>
+                <details class="gs-example">
+                    <summary>Ejemplo práctico: aparecer en Google Maps</summary>
+                    <ol class="gs-list small mt-2">
+                        <li>Entra a <a href="https://www.google.com/business/" target="_blank" rel="noopener">Google Business Profile ↗</a> con la cuenta de Google del negocio.</li>
+                        <li>Registra el negocio con la misma dirección y teléfono del sitio.</li>
+                        <li>En “Sitio web” escribe <code>https://www.@domainEx</code>. Google verifica el negocio por llamada, SMS o video.</li>
+                    </ol>
+                </details>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="servicios" /> <span class="form-check-label">Probé el formulario y llegó el mensaje</span></label><a class="btn btn-sm btn-light" href="#verificar">Siguiente paso →</a></div>
+            </section>
+
+            @* ---------------------------------------------------------------- 8 *@
+            <section class="guide-step panel" id="verificar" data-step>
+                <header class="gs-head"><span class="gs-num">8</span><div><h2>Verifica que todo funcione</h2><p>Haz esta lista antes de entregarle el sitio al cliente. Se guarda en este navegador.</p></div></header>
+                <div class="row g-2 gs-checks">
+                    @foreach (var c in new[]
+                    {
+                        "Abre en https://www y sin www, en ambos casos con candado",
+                        "Se ve bien en celular (ábrelo en tu teléfono, no solo en la computadora)",
+                        "Todas las fotos cargan y no hay textos de ejemplo",
+                        "Los botones del menú llevan a su sección",
+                        "El botón de WhatsApp abre el chat con el número correcto",
+                        "El formulario envía el mensaje completo",
+                        "Teléfono, dirección, horario y redes son correctos",
+                        "El mapa o la dirección abren Google Maps",
+                        "PageSpeed Insights da 70 o más en celular",
+                        "El sitio se dio de alta en Google Search Console",
+                    })
+                    {
+                        <div class="col-md-6"><label class="gs-check"><input type="checkbox" data-check data-check-text="@c" /> <span>@c</span></label></div>
+                    }
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a class="btn btn-sm btn-light" href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed Insights ↗</a>
+                    <a class="btn btn-sm btn-light" href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">Prueba de SSL ↗</a>
+                    <a class="btn btn-sm btn-light" href="https://dnschecker.org" target="_blank" rel="noopener">Revisar DNS ↗</a>
+                    <a class="btn btn-sm btn-light" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console ↗</a>
+                </div>
+                <div class="gs-foot"><label class="form-check"><input class="form-check-input" type="checkbox" data-done="verificar" /> <span class="form-check-label">Todo revisado: sitio entregado 🎉</span></label></div>
+            </section>
+
+            @* ---------------------------------------------------------------- Costos *@
+            <section class="guide-step panel" id="costos">
+                <header class="gs-head"><span class="gs-num">$</span><div><h2>Costos aproximados por año</h2><p>Para presupuestar al cliente. Precios en MXN, aproximados a @DeployGuide.PricesUpdated.</p></div></header>
+                <div class="row g-3">
+                    <div class="col-md-4"><div class="gs-cost"><small>Mínimo</small><b>$0</b><span>Hosting gratis + dirección gratuita (.netlify.app / .pages.dev). Bueno para pruebas.</span></div></div>
+                    <div class="col-md-4"><div class="gs-cost is-hl"><small>Recomendado</small><b>$200 – $700</b><span>Hosting gratis + dominio .com o .mx propio. Lo más conveniente para un negocio.</span></div></div>
+                    <div class="col-md-4"><div class="gs-cost"><small>Todo en uno</small><b>$900 – $2,500</b><span>Hosting de pago con dominio, correos del dominio y soporte en español.</span></div></div>
+                </div>
+                <p class="small text-secondary mt-3 mb-0">El precio del diseño del sitio va aparte: consulta el <strong>precio sugerido</strong> en la tarjeta de cada plantilla.</p>
+            </section>
+
+            @* ---------------------------------------------------------------- Glosario *@
+            <section class="guide-step panel" id="glosario">
+                <header class="gs-head"><span class="gs-num">?</span><div><h2>Palabras clave, sin tecnicismos</h2></div></header>
+                <dl class="gs-gloss">
+                    <dt>Dominio</dt><dd>La dirección del sitio (<code>@domainEx</code>). Es como el nombre del local en el directorio.</dd>
+                    <dt>Hosting</dt><dd>La computadora, encendida siempre, que guarda los archivos y los muestra a los visitantes. Es el local.</dd>
+                    <dt>DNS</dt><dd>La agenda que traduce el dominio a la dirección del hosting. En el paso 5 escribes ahí a dónde debe ir.</dd>
+                    <dt>Nameservers</dt><dd>Quién administra esa agenda. Cambiarlos le pasa el control del DNS a otra empresa.</dd>
+                    <dt>SSL / HTTPS</dt><dd>El candado: cifra la conexión y evita el aviso “No seguro”.</dd>
+                    <dt>Sitio estático</dt><dd>Un sitio hecho de archivos listos (como los de este generador). Es rápido, barato y casi no se puede hackear.</dd>
+                </dl>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const KEY = 'guia-publicar', store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+            const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
+            store.done ??= {}; store.checks ??= {};
+            const hosts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(DeployGuide.Hosting.ToDictionary(h => h.Id, h => h.Name)));
+
+            // Plataforma elegida: sincroniza las pestañas de los pasos 4 y 5.
+            const pick = (id, scroll) => {
+                if (!hosts[id]) id = 'netlify';
+                store.host = id; save();
+                document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+                document.querySelectorAll('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== id);
+                document.querySelectorAll('[data-host]').forEach(c => c.classList.toggle('is-picked', c.dataset.host === id));
+                document.querySelectorAll('[data-picked-name]').forEach(e => e.textContent = hosts[id]);
+                if (scroll) document.getElementById('subir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            document.addEventListener('click', e => {
+                const p = e.target.closest('[data-pick]'); if (p) pick(p.dataset.pick, true);
+                const t = e.target.closest('[data-tab]'); if (t) pick(t.dataset.tab, false);
+            });
+            pick(store.host, false);
+
+            // Avance por pasos.
+            const boxes = [...document.querySelectorAll('[data-done]')];
+            const bar = document.querySelector('[data-progress-bar]'), txt = document.querySelector('[data-progress-text]');
+            const render = () => {
+                const n = boxes.filter(b => b.checked).length;
+                bar.style.width = (n / boxes.length * 100) + '%';
+                txt.textContent = `${n} de ${boxes.length} pasos`;
+                boxes.forEach(b => {
+                    b.closest('[data-step]').classList.toggle('is-done', b.checked);
+                    document.querySelector(`[data-nav="${b.dataset.done}"]`)?.classList.toggle('is-done', b.checked);
+                });
+            };
+            boxes.forEach(b => { b.checked = !!store.done[b.dataset.done]; b.addEventListener('change', () => { store.done[b.dataset.done] = b.checked; save(); render(); }); });
+            document.querySelectorAll('[data-check]').forEach(c => {
+                c.checked = !!store.checks[c.dataset.checkText];
+                c.addEventListener('change', () => { store.checks[c.dataset.checkText] = c.checked; save(); });
+            });
+            document.querySelector('[data-progress-reset]').addEventListener('click', () => {
+                store.done = {}; store.checks = {}; save();
+                boxes.forEach(b => b.checked = false); document.querySelectorAll('[data-check]').forEach(c => c.checked = false); render();
+            });
+            render();
+
+            // Paso visible resaltado en el índice.
+            const links = document.querySelectorAll('[data-nav]');
+            const io = new IntersectionObserver(es => es.forEach(en => {
+                if (en.isIntersecting) links.forEach(l => l.classList.toggle('is-current', l.dataset.nav === en.target.id));
+            }), { rootMargin: '-30% 0px -60% 0px' });
+            document.querySelectorAll('.guide-step[id]').forEach(s => io.observe(s));
+        })();
+    </script>
+}

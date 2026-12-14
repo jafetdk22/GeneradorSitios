@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec ab-quote @Model.AltClass">
+    <div class="container">
+        <div class="ab-quote-inner text-center mx-auto">
+            <span class="eyebrow">Perfil profesional</span>
+            <div class="ab-quote-mark">@Model.Icon("quote", 46)</div>
+            <blockquote class="ab-quote-text">@c.Description</blockquote>
+            <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+            <div class="ab-signature">
+                <img src="@Model.ProfileImage" alt="@c.Name" />
+                <div class="text-start"><strong>@c.Name</strong><span>@c.Profession</span></div>
+            </div>
+        </div>
+    </div>
+</section>

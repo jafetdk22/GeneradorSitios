@@ -1,0 +1,27 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var bio = Model.BioParagraphs.ToList(); }
+<section id="perfil" class="sec ab-interview @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="iv-side">
+                    <img src="@Model.ProfileImage" alt="@c.Name" />
+                    <strong>@c.Name</strong>
+                    <span>@c.Profession</span>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                @Model.Head("Entrevista", "Conozca a " + c.Name)
+                <dl class="iv-qa">
+                    <dt>¿A qué se dedica?</dt>
+                    <dd>@c.Description</dd>
+                    @if (bio.Count > 0) { <dt>¿Cómo es su forma de trabajar?</dt><dd>@string.Join(" ", bio)</dd> }
+                    @if (c.Skills.Count > 0) { <dt>¿En qué se especializa?</dt><dd>@string.Join(", ", c.Skills.Select(s => s.Name)).</dd> }
+                    else if (c.Services.Count > 0) { <dt>¿Qué servicios ofrece?</dt><dd>@string.Join(", ", c.Services.Select(s => s.Title)).</dd> }
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>

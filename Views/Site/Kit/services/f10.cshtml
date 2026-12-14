@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d10-alerts" id="servicios"><h2>@Model.Title("services", "Plagas que controlamos")</h2><div class="d10-alert-g">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <article class="d10-alert" data-reveal><span>⚠ ALERTA @((i + 1).ToString("00"))</span><h3>@s.Title</h3><p>@s.Description</p><a href="#cotizar" data-pick="@s.Title">Solicitar servicio →</a></article> }</div></section>

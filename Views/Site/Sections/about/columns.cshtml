@@ -1,0 +1,26 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec ab-columns @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="ab-col-sticky">
+                    @Model.Head("Acerca de", "Trayectoria y compromiso")
+                    <img class="ab-col-photo" src="@Model.ProfileImage" alt="@c.Name" />
+                    <p class="ab-col-name"><strong>@c.Name</strong><br />@c.Profession</p>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <p class="ab-col-lead">@c.Description</p>
+                <div class="ab-col-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+                @if (Model.Stats.Any())
+                {
+                    <div class="ab-col-stats">
+                        @foreach (var s in Model.Stats) { <div><strong>@s.Value</strong><span>@s.Label</span></div> }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

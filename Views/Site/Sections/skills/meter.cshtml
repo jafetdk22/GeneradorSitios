@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-meter @Model.AltClass">
+    <div class="container">
+        @Model.Head("Habilidades", "Nivel de especialización")
+        <div class="sk-meter-list">
+            @foreach (var s in c.Skills)
+            {
+                var filled = (int)Math.Round(s.Level / 10.0);
+                <div class="sk-meter-row">
+                    <span class="sk-meter-name">@s.Name</span>
+                    <span class="sk-meter-seg" aria-label="@s.Level%">
+                        @for (var i = 0; i < 10; i++) { <i class="@(i < filled ? "on" : "")"></i> }
+                    </span>
+                    <span class="sk-meter-val">@s.Level</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>

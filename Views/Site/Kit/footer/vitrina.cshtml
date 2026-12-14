@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<footer class="k-foot k-foot-vitrina">
+    <div class="k-wrap">
+        <div class="k-foot-cols">
+            <div><a class="k-logo k-logo-square" href="#top"><span class="k-logo-mark">@Model.Initials</span><span>@c.DisplayBrand</span></a><p class="k-text">@c.Description</p></div>
+            <div><h4>Secciones</h4><ul>@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }</ul></div>
+            <div><h4>Contacto</h4><ul class="k-contact">@if (Model.PhoneLink != null) { <li>@Model.Icon("phone", 18)<a href="@Model.PhoneLink">@c.Phone</a></li> }
+                @if (Model.WhatsAppLink != null) { <li>@Model.Icon("whatsapp", 18)<a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+                @if (Model.MailLink != null) { <li>@Model.Icon("mail", 18)<a href="@Model.MailLink">@c.Email</a></li> }
+                @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li>@Model.Icon("pin", 18)<a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul></div>
+        </div>
+        <div class="k-foot-bottom">
+            <span>© @c.Footer.Year @c.DisplayBrand. @c.Footer.CopyrightText</span>
+            <span class="k-foot-legal">@foreach (var l in c.Footer.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text))) { <a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a> }@if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice)) { <a href="#k-privacy" data-dialog="k-privacy">Aviso de privacidad</a> }</span>
+            @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperName)) { <span>Sitio por @c.Footer.DeveloperName</span> }
+        </div>
+    </div>
+</footer>

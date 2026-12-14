@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6); }
+<section id="galeria" class="sec ga-grid @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Nuestro espacio y trabajo", null, true)
+        <div class="row g-3">
+            @foreach (var img in g)
+            {
+                <div class="col-6 col-md-4">
+                    <figure class="ga-item"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox />@if (!string.IsNullOrWhiteSpace(img.Caption)) { <figcaption>@img.Caption</figcaption> }</figure>
+                </div>
+            }
+        </div>
+    </div>
+</section>

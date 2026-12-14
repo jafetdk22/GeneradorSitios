@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-ribbon">
+    <div class="ct-rb-band" aria-hidden="true">
+        <div class="ct-rb-track">
+            @for (var i = 0; i < 6; i++) { <span>@c.Cta.BandTitle</span><span>★</span><span>@c.Cta.PrimaryText</span><span>★</span> }
+        </div>
+    </div>
+    <div class="container text-center">
+        <h2 class="ct-title mx-auto">@c.Cta.BandTitle</h2>
+        @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="ct-text mx-auto">@c.Cta.BandText</p> }
+        @Model.PrimaryButton()
+    </div>
+</section>

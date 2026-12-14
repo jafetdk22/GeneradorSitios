@@ -1,0 +1,11 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="k-hd k-hd-agenda">
+    <div class="k-wrap k-hd-row">
+        <a class="k-logo" href="#top"><span class="k-logo-mark">@Model.Initials</span><span>@c.DisplayBrand</span></a>
+        <nav aria-label="Principal"><ul class="k-menu" id="k-menu">@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }</ul></nav>
+        <a class="k-btn k-btn-sm" href="#reservar">@c.Cta.PrimaryText</a>
+        <button class="k-toggle" type="button" aria-expanded="false" aria-controls="k-menu" aria-label="Abrir menú">@Model.Icon("menu")</button>
+    </div>
+</header>

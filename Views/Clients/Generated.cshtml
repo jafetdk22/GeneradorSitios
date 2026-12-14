@@ -1,0 +1,68 @@
+@model ClientSite
+@{
+    var result = (GenerationResult)ViewBag.Result;
+    var template = (TemplateDefinition)ViewBag.Template;
+    ViewData["Title"] = "Generar sitio";
+    ViewData["Fluid"] = true;
+}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <div class="me-auto">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="small text-secondary text-decoration-none">← Volver a edición</a>
+        <h1 class="h4 mb-0">@Model.DisplayBrand</h1>
+        <div class="small text-secondary">Plantilla @template.Id · @template.Name (@template.Style)</div>
+    </div>
+    @if (result.Success)
+    {
+        <a class="btn btn-outline-secondary" href="/sitios/@Model.SiteFolder/index.html" target="_blank">Abrir sitio generado</a>
+        <a class="btn btn-outline-secondary" asp-action="Video" asp-route-id="@Model.Id">🎬 Video para redes</a>
+        <a class="btn btn-outline-brand" href="/Guias?clientId=@Model.Id">🚀 Publicar mi sitio</a>
+        <a class="btn btn-brand" asp-action="Download" asp-route-id="@Model.Id">⬇ Descargar ZIP</a>
+    }
+</div>
+
+@if (!result.Success)
+{
+    <div class="panel">
+        <h2 class="h5 text-danger">No se pudo generar el sitio</h2>
+        <p class="text-secondary">Corrige los siguientes puntos y vuelve a intentarlo:</p>
+        <ul class="mb-3">
+            @foreach (var e in result.Errors) { <li>@e</li> }
+        </ul>
+        <a class="btn btn-brand" asp-action="Edit" asp-route-id="@Model.Id">Ir a completar información</a>
+        <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id" asp-route-tab="images">Ir a imágenes</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        ✔ Sitio generado: datos validados, colores, tipografía, imágenes y plantilla aplicados.
+        Guardado con el nombre del cliente en <code>SitiosGenerados/@Model.SiteFolder/</code> y <code>SitiosGenerados/@(Model.SiteFolder).zip</code>.
+        Puedes volver a editarlo cuando quieras desde <a asp-action="Edit" asp-route-id="@Model.Id">Editar</a> o desde <a asp-controller="Sites" asp-action="Index">Sitios generados</a>.
+    </div>
+    <div class="preview-shell">
+        <div class="preview-toolbar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="small text-secondary ms-2">index.html (versión exportada)</span>
+            <div class="btn-group btn-group-sm ms-auto">
+                <button type="button" class="btn btn-light active" data-device="100%">Escritorio</button>
+                <button type="button" class="btn btn-light" data-device="820px">Tablet</button>
+                <button type="button" class="btn btn-light" data-device="390px">Móvil</button>
+            </div>
+        </div>
+        <div class="preview-stage tall">
+            <div class="preview-frame-wrap" id="frameWrap">
+                <iframe id="previewFrame" src="/sitios/@Model.SiteFolder/index.html" title="Sitio generado"></iframe>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-device]').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('[data-device]').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            document.getElementById('frameWrap').style.width = b.dataset.device;
+        }));
+    </script>
+}

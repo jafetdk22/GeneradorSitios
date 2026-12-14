@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-minimal @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">@Model.Head("Contacto", "Información")</div>
+            <div class="col-lg-8">
+                <dl class="co-dl">
+                    @if (Model.PhoneLink != null) { <dt>Teléfono</dt><dd><a href="@Model.PhoneLink">@c.Phone</a></dd> }
+                    @if (Model.WhatsAppLink != null) { <dt>WhatsApp</dt><dd><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">Enviar mensaje</a></dd> }
+                    @if (Model.MailLink != null) { <dt>Correo</dt><dd><a href="@Model.MailLink">@c.Email</a></dd> }
+                    @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <dt>Dirección</dt><dd><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></dd> }
+                    @foreach (var h in Model.Hours) { <dt>@h.Days</dt><dd>@h.Time</dd> }
+                </dl>
+                <div class="mt-4">@Model.PrimaryButton()</div>
+            </div>
+        </div>
+    </div>
+</section>

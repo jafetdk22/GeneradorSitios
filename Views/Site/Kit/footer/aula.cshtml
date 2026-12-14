@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<footer class="k-foot k-foot-aula">
+    <div class="k-wrap">
+        <div class="k-foot-row"><a class="k-logo k-logo-blob" href="#top"><span class="k-logo-mark">@Model.Initials</span><span>@c.DisplayBrand</span></a>
+            <ul class="k-foot-nav">@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }</ul></div>
+        <div class="k-foot-bottom">
+            <span>© @c.Footer.Year @c.DisplayBrand. @c.Footer.CopyrightText</span>
+            <span class="k-foot-legal">@foreach (var l in c.Footer.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text))) { <a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a> }@if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice)) { <a href="#k-privacy" data-dialog="k-privacy">Aviso de privacidad</a> }</span>
+            @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperName)) { <span>Sitio por @c.Footer.DeveloperName</span> }
+        </div>
+    </div>
+</footer>

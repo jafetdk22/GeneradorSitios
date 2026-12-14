@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var svc = c.Services.ToList(); var q1 = Model.Opt("edades", "Niño", "Adolescente", "Adulto"); var q2 = Model.Opt("objetivos", "Empezar desde cero", "Mejorar mi nivel", "Prepararme para algo"); var q3 = Model.Opt("horarios", "Mañana", "Tarde", "Fin de semana"); }
+<section class="k-hero-aula" id="cursos">
+    <div class="k-wrap k-au-grid">
+        <div class="k-au-text">
+            <p class="k-pill">@c.Profession</p>
+            <h1 class="k-h1">@Model.HeroTitle</h1>
+            <p class="k-lead">@c.Description</p>
+            <div class="k-au-blocks" aria-hidden="true"><span></span><span></span><span></span><img src="@Model.CoverImage" alt="" /></div>
+        </div>
+        <form class="k-finder" data-finder data-courses="@string.Join("|", svc.Select(s => s.Title))" aria-labelledby="k-f-t">
+            <h2 id="k-f-t">@Model.Title("finder", "Encuentra tu curso ideal")</h2>
+            <fieldset><legend>¿Para quién es?</legend><div class="k-chips">@for (var i = 0; i < q1.Count; i++) { <label class="k-opt k-opt-chip"><input type="radio" name="q1" value="@i" @(i == 0 ? "checked" : "") /><span>@q1[i]</span></label> }</div></fieldset>
+            <fieldset><legend>¿Qué buscas?</legend><div class="k-chips">@for (var i = 0; i < q2.Count; i++) { <label class="k-opt k-opt-chip"><input type="radio" name="q2" value="@i" @(i == 0 ? "checked" : "") /><span>@q2[i]</span></label> }</div></fieldset>
+            <fieldset><legend>¿Qué horario te acomoda?</legend><div class="k-chips">@for (var i = 0; i < q3.Count; i++) { <label class="k-opt k-opt-chip"><input type="radio" name="q3" value="@q3[i]" @(i == 0 ? "checked" : "") /><span>@q3[i]</span></label> }</div></fieldset>
+            <div class="k-f-result" aria-live="polite"><small>Te recomendamos</small><strong data-result>@(svc.FirstOrDefault()?.Title)</strong></div>
+            <a class="k-btn k-btn-block" href="#inscripcion" data-enroll>Inscribirme a este curso @Model.Icon("arrow", 18)</a>
+        </form>
+    </div>
+</section>

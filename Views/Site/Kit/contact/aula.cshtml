@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var svc = c.Services.ToList(); }
+<section class="k-sec k-sec-accent" id="contacto">
+    <div class="k-wrap k-au-contact" id="inscripcion">
+        <div><header class="k-head"><p class="k-kicker">@Model.Label("contact")</p><h2 class="k-title">@Model.Title("contact", "Inscríbete")</h2></header><ul class="k-contact">@if (Model.PhoneLink != null) { <li>@Model.Icon("phone", 18)<a href="@Model.PhoneLink">@c.Phone</a></li> }
+                @if (Model.WhatsAppLink != null) { <li>@Model.Icon("whatsapp", 18)<a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+                @if (Model.MailLink != null) { <li>@Model.Icon("mail", 18)<a href="@Model.MailLink">@c.Email</a></li> }
+                @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li>@Model.Icon("pin", 18)<a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul></div>
+        <form class="k-card k-form" data-kit-form data-enroll-form>
+            <label class="k-field k-field-full"><span>Curso</span><select name="curso" data-course-select>@foreach (var s in svc) { <option>@s.Title</option> }</select></label>
+            <label class="k-field"><span>Nombre del alumno</span><input name="nombre" required autocomplete="name" /></label>
+            <label class="k-field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" /></label>
+            <label class="k-field k-field-full"><span>@Model.Title("form", "Comentarios")</span><textarea name="mensaje" rows="3" required>Quiero información para inscribirme.</textarea></label>
+            <p class="k-error" role="alert" hidden>Escribe el nombre del alumno.</p>
+            <button class="k-btn" type="submit">@Model.Icon("whatsapp", 18) Enviar inscripción</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec-flush ab-split s-dark">
+    <div class="row g-0">
+        <div class="col-lg-6 order-lg-2 ab-split-img" style="background-image:url('@Model.ProfileImage')" role="img" aria-label="@c.Name"></div>
+        <div class="col-lg-6 order-lg-1">
+            <div class="ab-split-text">
+                @Model.Head("Perfil", c.Name, c.Profession)
+                <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+                <div class="hero-actions mt-4">@Model.PrimaryButton() @Model.SecondaryButton("on-dark")</div>
+            </div>
+        </div>
+    </div>
+</section>

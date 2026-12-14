@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-cards @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Cómo podemos ayudarle", c.Description, true)
+        <div class="row g-4 justify-content-center">
+            @foreach (var s in c.Services)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="card-x h-100">
+                        <span class="ico-badge">@Model.Icon(s.Icon, 28)</span>
+                        <h3>@s.Title</h3>
+                        <p>@s.Description</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

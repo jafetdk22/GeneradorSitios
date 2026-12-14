@@ -1,0 +1,8 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d11-hero"><div class="d11-hero-t"><p class="d11-k">@c.Profession</p><h1>@Model.HeroTitle</h1><p>@c.Description</p></div>
+    <div class="d11-calc" data-solar><svg class="d11-sun" viewBox="0 0 200 110" aria-hidden="true"><path d="M10 100 A90 90 0 0 1 190 100" class="d11-sun-track" /><path d="M10 100 A90 90 0 0 1 190 100" class="d11-sun-fill" pathLength="100" data-solar-arc /></svg>
+        <label class="d11-in"><span>¿Cuánto pagas de luz cada dos meses?</span><input type="range" min="500" max="20000" step="100" value="3500" data-solar-bill /><output data-solar-bill-out>$3,500</output></label>
+        <dl class="d11-out"><div><dt data-solar-save>$19,950</dt><dd>ahorro estimado al año</dd></div><div><dt data-solar-panels>8</dt><dd>paneles aproximados</dd></div></dl>
+        <p class="d11-note">Estimación referencial. Te damos el cálculo exacto con tu recibo.</p><a class="k-btn" href="#cotizar">Pedir cálculo exacto</a></div></section>

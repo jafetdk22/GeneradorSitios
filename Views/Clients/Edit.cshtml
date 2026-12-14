@@ -1,0 +1,543 @@
+@model ClientSite
+@{
+    var catalog = (ITemplateCatalog)ViewBag.Catalog;
+    var current = (TemplateDefinition)ViewBag.Template;
+    bool exists = ViewBag.Exists is true;
+    string tab = ViewBag.Tab as string ?? "general";
+    ViewData["Title"] = exists ? $"Editar · {Model.DisplayBrand}" : "Nuevo cliente";
+    ViewData["Fluid"] = true;
+
+    var tabs = new (string Key, string Label)[]
+    {
+        ("general", "Perfil"), ("services", "Servicios"), ("skills", "Skills y experiencia"),
+        ("contact", "Contacto y horarios"), ("cta", "Redes y CTA"), ("design", "Colores y plantilla"),
+        ("images", $"Imágenes ({Model.Images.Count})"), ("footer", "Pie de página")
+    };
+    var iconOptions = IconLibrary.Choices.ToList();
+    var socialOptions = IconLibrary.SocialChoices.ToList();
+    var palettes = new (string Name, string P, string S, string A)[]
+    {
+        ("Marino y oro", "#14304f", "#eef1f5", "#c9a24b"), ("Burdeos legal", "#5a1a2b", "#f6f0ea", "#b88a44"),
+        ("Verde contable", "#0f3d3e", "#f1f5f2", "#e0a526"), ("Azul clínico", "#0b5c7a", "#eef7fa", "#e4574c"),
+        ("Grafito", "#1f2328", "#f2f2f0", "#ff6b35"), ("Índigo tech", "#1f2340", "#f3f2f8", "#6c5ce7"),
+        ("Arena", "#3b3a36", "#f4efe6", "#a47148"), ("Esmeralda", "#064e3b", "#ecfdf5", "#f59e0b"),
+    };
+}
+
+<form id="clientForm" asp-action="Save" method="post" novalidate>
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CreatedAt" />
+    <input type="hidden" name="tab" id="tabField" value="@tab" />
+
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <div class="me-auto">
+            <a asp-action="Index" class="small text-secondary text-decoration-none">← Clientes</a>
+            <h1 class="h4 mb-0">@(exists ? Model.DisplayBrand : "Nuevo cliente")</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.SiteFolder) && Model.GeneratedAt is DateTime gen)
+            {
+                <div class="small text-secondary">
+                    Sitio guardado en <code>SitiosGenerados/@Model.SiteFolder/</code> (@gen.ToString("dd/MM/yyyy HH:mm")) ·
+                    <a href="/sitios/@Model.SiteFolder/index.html" target="_blank">ver</a> ·
+                    <a asp-action="Download" asp-route-id="@Model.Id">descargar ZIP</a> ·
+                    los cambios se aplican al volver a generar
+                </div>
+            }
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            @if (exists)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Preview" asp-route-id="@Model.Id" target="_blank">Abrir vista previa</a>
+                <a class="btn btn-outline-secondary" asp-action="Video" asp-route-id="@Model.Id" title="Guarda antes los cambios para incluirlos en el video">🎬 Video para redes</a>
+            }
+            <button type="submit" class="btn btn-outline-brand">Guardar</button>
+            <button type="submit" name="generate" value="true" class="btn btn-brand">Guardar y generar sitio</button>
+        </div>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+    <div class="row g-4">
+        <!-- ================= FORMULARIO ================= -->
+        <div class="col-12 col-xl-6 col-xxl-5">
+            <ul class="nav nav-pills admin-tabs mb-3" role="tablist">
+                @foreach (var t in tabs)
+                {
+                    <li class="nav-item">
+                        <button type="button" class="nav-link @(t.Key == tab ? "active" : "")" data-bs-toggle="pill" data-bs-target="#tab-@t.Key" data-tab="@t.Key">@t.Label</button>
+                    </li>
+                }
+            </ul>
+
+            <div class="tab-content panel">
+                <!-- PERFIL -->
+                <div class="tab-pane fade @(tab == "general" ? "show active" : "")" id="tab-general">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label"></label> <span class="req">*</span>
+                            <input asp-for="Name" class="form-control" placeholder="Lic. Ana Pérez" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="BrandName" class="form-label"></label>
+                            <input asp-for="BrandName" class="form-control" placeholder="Pérez Abogados" />
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Profession" class="form-label"></label> <span class="req">*</span>
+                            <input asp-for="Profession" class="form-control" list="professionList" placeholder="Abogada corporativa" />
+                            <datalist id="professionList">
+                                <option>Abogado</option><option>Contador público</option><option>Médico general</option><option>Odontólogo</option>
+                                <option>Psicólogo</option><option>Consultor empresarial</option><option>Arquitecto</option><option>Notario</option>
+                                <option>Nutriólogo</option><option>Asesor financiero</option><option>Ingeniero</option><option>Coach ejecutivo</option>
+                            </datalist>
+                            <span asp-validation-for="Profession" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="YearsOfExperience" class="form-label"></label>
+                            <input asp-for="YearsOfExperience" class="form-control" type="number" min="0" max="80" />
+                            <span asp-validation-for="YearsOfExperience" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Tagline" class="form-label"></label>
+                            <input asp-for="Tagline" class="form-control" placeholder="Soluciones legales con trato humano" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label"></label> <span class="req">*</span>
+                            <textarea asp-for="Description" class="form-control" rows="2" maxlength="600"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Biography" class="form-label"></label>
+                            <textarea asp-for="Biography" class="form-control" rows="6" placeholder="Cada salto de línea crea un párrafo nuevo."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIOS -->
+                <div class="tab-pane fade @(tab == "services" ? "show active" : "")" id="tab-services">
+                    <p class="text-secondary small">Servicios ofrecidos. Las filas vacías se ignoran al guardar.</p>
+                    <div class="repeater" data-prefix="Services">
+                        @for (var i = 0; i < Model.Services.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2">
+                                    <div class="col-8"><input asp-for="Services[i].Title" class="form-control" placeholder="Título del servicio" /><span asp-validation-for="Services[i].Title" class="text-danger small"></span></div>
+                                    <div class="col-4">
+                                        <select asp-for="Services[i].Icon" class="form-select">
+                                            @foreach (var ic in iconOptions) { <option value="@ic.Key">@ic.Label</option> }
+                                        </select>
+                                    </div>
+                                    <div class="col-12"><textarea asp-for="Services[i].Description" class="form-control" rows="2" placeholder="Descripción breve"></textarea></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="Services">
+                        <div class="rep-row">
+                            <div class="row g-2">
+                                <div class="col-8"><input name="Services[__i__].Title" class="form-control" placeholder="Título del servicio" /></div>
+                                <div class="col-4">
+                                    <select name="Services[__i__].Icon" class="form-select">
+                                        @foreach (var ic in iconOptions) { <option value="@ic.Key">@ic.Label</option> }
+                                    </select>
+                                </div>
+                                <div class="col-12"><textarea name="Services[__i__].Description" class="form-control" rows="2" placeholder="Descripción breve"></textarea></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand" data-add="Services">+ Agregar servicio</button>
+                </div>
+
+                <!-- SKILLS Y EXPERIENCIA -->
+                <div class="tab-pane fade @(tab == "skills" ? "show active" : "")" id="tab-skills">
+                    <h2 class="h6">Habilidades y especialidades</h2>
+                    <div class="repeater" data-prefix="Skills">
+                        @for (var i = 0; i < Model.Skills.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-7"><input asp-for="Skills[i].Name" class="form-control" placeholder="Habilidad" /></div>
+                                    <div class="col-5 d-flex align-items-center gap-2"><input asp-for="Skills[i].Level" type="range" min="0" max="100" class="form-range" /><output class="small text-secondary">@Model.Skills[i].Level</output></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="Skills">
+                        <div class="rep-row">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-7"><input name="Skills[__i__].Name" class="form-control" placeholder="Habilidad" /></div>
+                                <div class="col-5 d-flex align-items-center gap-2"><input name="Skills[__i__].Level" type="range" min="0" max="100" value="80" class="form-range" /><output class="small text-secondary">80</output></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand mb-4" data-add="Skills">+ Agregar habilidad</button>
+
+                    <h2 class="h6">Experiencia profesional</h2>
+                    <div class="repeater" data-prefix="Experience">
+                        @for (var i = 0; i < Model.Experience.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2">
+                                    <div class="col-4"><input asp-for="Experience[i].Period" class="form-control" placeholder="2018 – hoy" /></div>
+                                    <div class="col-8"><input asp-for="Experience[i].Role" class="form-control" placeholder="Cargo / título" /><span asp-validation-for="Experience[i].Role" class="text-danger small"></span></div>
+                                    <div class="col-12"><input asp-for="Experience[i].Organization" class="form-control" placeholder="Institución / empresa" /></div>
+                                    <div class="col-12"><textarea asp-for="Experience[i].Description" class="form-control" rows="2" placeholder="Logros o responsabilidades"></textarea></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="Experience">
+                        <div class="rep-row">
+                            <div class="row g-2">
+                                <div class="col-4"><input name="Experience[__i__].Period" class="form-control" placeholder="2018 – hoy" /></div>
+                                <div class="col-8"><input name="Experience[__i__].Role" class="form-control" placeholder="Cargo / título" /></div>
+                                <div class="col-12"><input name="Experience[__i__].Organization" class="form-control" placeholder="Institución / empresa" /></div>
+                                <div class="col-12"><textarea name="Experience[__i__].Description" class="form-control" rows="2" placeholder="Logros o responsabilidades"></textarea></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand" data-add="Experience">+ Agregar experiencia</button>
+                </div>
+
+                <!-- CONTACTO -->
+                <div class="tab-pane fade @(tab == "contact" ? "show active" : "")" id="tab-contact">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" class="form-control" placeholder="55 1234 5678" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="WhatsApp" class="form-label"></label>
+                            <input asp-for="WhatsApp" class="form-control" placeholder="5215512345678" />
+                            <span asp-validation-for="WhatsApp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" type="email" placeholder="contacto@dominio.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-7">
+                            <label asp-for="Address" class="form-label"></label>
+                            <input asp-for="Address" class="form-control" />
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="City" class="form-label"></label>
+                            <input asp-for="City" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="MapUrl" class="form-label"></label>
+                            <input asp-for="MapUrl" class="form-control" placeholder="https://maps.google.com/..." />
+                            <span asp-validation-for="MapUrl" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <h2 class="h6 mt-4">Horarios de atención</h2>
+                    <div class="repeater" data-prefix="Hours">
+                        @for (var i = 0; i < Model.Hours.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2">
+                                    <div class="col-6"><input asp-for="Hours[i].Days" class="form-control" placeholder="Lunes a viernes" /></div>
+                                    <div class="col-6"><input asp-for="Hours[i].Time" class="form-control" placeholder="9:00 – 18:00" /></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="Hours">
+                        <div class="rep-row">
+                            <div class="row g-2">
+                                <div class="col-6"><input name="Hours[__i__].Days" class="form-control" placeholder="Lunes a viernes" /></div>
+                                <div class="col-6"><input name="Hours[__i__].Time" class="form-control" placeholder="9:00 – 18:00" /></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand" data-add="Hours">+ Agregar horario</button>
+                </div>
+
+                <!-- REDES Y CTA -->
+                <div class="tab-pane fade @(tab == "cta" ? "show active" : "")" id="tab-cta">
+                    <h2 class="h6">Redes sociales</h2>
+                    <div class="repeater" data-prefix="SocialLinks">
+                        @for (var i = 0; i < Model.SocialLinks.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <select asp-for="SocialLinks[i].Network" class="form-select">
+                                            @foreach (var s in socialOptions) { <option value="@s.Key">@s.Name</option> }
+                                        </select>
+                                    </div>
+                                    <div class="col-8"><input asp-for="SocialLinks[i].Url" class="form-control" placeholder="https://..." /><span asp-validation-for="SocialLinks[i].Url" class="text-danger small"></span></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="SocialLinks">
+                        <div class="rep-row">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <select name="SocialLinks[__i__].Network" class="form-select">
+                                        @foreach (var s in socialOptions) { <option value="@s.Key">@s.Name</option> }
+                                    </select>
+                                </div>
+                                <div class="col-8"><input name="SocialLinks[__i__].Url" class="form-control" placeholder="https://..." /></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand mb-4" data-add="SocialLinks">+ Agregar red social</button>
+
+                    <h2 class="h6">Llamadas a la acción</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Cta.PrimaryText" class="form-label"></label>
+                            <input asp-for="Cta.PrimaryText" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Cta.PrimaryAction" class="form-label"></label>
+                            <select asp-for="Cta.PrimaryAction" class="form-select" id="ctaAction">
+                                <option value="whatsapp">Abrir WhatsApp</option>
+                                <option value="phone">Llamar por teléfono</option>
+                                <option value="email">Enviar correo</option>
+                                <option value="contact">Ir a la sección de contacto</option>
+                                <option value="url">URL personalizada</option>
+                            </select>
+                        </div>
+                        <div class="col-12" id="ctaUrlGroup">
+                            <label asp-for="Cta.PrimaryUrl" class="form-label"></label>
+                            <input asp-for="Cta.PrimaryUrl" class="form-control" placeholder="https://calendly.com/..." />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Cta.SecondaryText" class="form-label"></label>
+                            <input asp-for="Cta.SecondaryText" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Cta.WhatsAppMessage" class="form-label"></label>
+                            <input asp-for="Cta.WhatsAppMessage" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Cta.BandTitle" class="form-label"></label>
+                            <input asp-for="Cta.BandTitle" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Cta.BandText" class="form-label"></label>
+                            <textarea asp-for="Cta.BandText" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DISEÑO -->
+                <div class="tab-pane fade @(tab == "design" ? "show active" : "")" id="tab-design">
+                    <h2 class="h6">Plantilla (@catalog.All.Count disponibles)</h2>
+                    <div class="template-picker mb-2">
+                        <button type="button" class="btn btn-light" id="tplPrev" title="Anterior">‹</button>
+                        <select asp-for="TemplateId" class="form-select" id="templateSelect">
+                            @foreach (var g in catalog.All.GroupBy(t => t.Style).OrderBy(g => g.Key))
+                            {
+                                <optgroup label="@g.Key">
+                                    @foreach (var t in g)
+                                    {
+                                        <option value="@t.Id" data-desc="@t.Description" data-style="@t.Style" data-head="@t.Fonts.Heading" data-body="@t.Fonts.Body">@t.Id · @t.Name</option>
+                                    }
+                                </optgroup>
+                            }
+                        </select>
+                        <button type="button" class="btn btn-light" id="tplNext" title="Siguiente">›</button>
+                        <button type="button" class="btn btn-outline-brand text-nowrap" id="tplRandom">🎲 Aleatoria</button>
+                    </div>
+                    <p class="small text-secondary mb-1" id="tplDesc">@current.Description</p>
+                    <p class="small mb-4">
+                        @if (exists)
+                        {
+                            <a asp-controller="Templates" asp-action="Index" asp-route-clientId="@Model.Id">Ver las @catalog.All.Count plantillas con los datos de este cliente →</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Templates" asp-action="Index" target="_blank">Explorar galería de plantillas →</a>
+                        }
+                    </p>
+
+                    <h2 class="h6">Colores (regla 60 / 30 / 10)</h2>
+                    <div class="ratio-bar mb-3" aria-hidden="true">
+                        <span id="bar-p" style="flex:6;background:@Model.Design.PrimaryColor">60%</span>
+                        <span id="bar-s" style="flex:3;background:@Model.Design.SecondaryColor">30%</span>
+                        <span id="bar-a" style="flex:1;background:@Model.Design.AccentColor">10%</span>
+                    </div>
+                    @foreach (var (prop, hint) in new[] { ("PrimaryColor", "Encabezados, héroe, bloques principales y títulos."), ("SecondaryColor", "Fondos de secciones alternas y tarjetas."), ("AccentColor", "Botones, enlaces, íconos y detalles.") })
+                    {
+                        var value = (string)typeof(DesignSettings).GetProperty(prop)!.GetValue(Model.Design)!;
+                        <div class="color-field mb-3" data-color-field>
+                            <label class="form-label mb-1" for="Design_@prop">@Html.DisplayName("Design." + prop)</label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color" value="@value" aria-label="Selector visual" />
+                                <input type="text" class="form-control font-monospace" id="Design_@prop" name="Design.@prop" value="@value" placeholder="#14304f o rgb(20, 48, 79)" />
+                                <span class="input-group-text font-monospace small rgb-out">@ColorHelper.ToRgbString(value)</span>
+                            </div>
+                            <div class="form-text">@hint Acepta HEX o RGB.</div>
+                            @Html.ValidationMessage("Design." + prop, null, new { @class = "text-danger small" })
+                        </div>
+                    }
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        @foreach (var p in palettes)
+                        {
+                            <button type="button" class="palette-btn" data-p="@p.P" data-s="@p.S" data-a="@p.A" title="@p.Name">
+                                <span style="background:@p.P"></span><span style="background:@p.S"></span><span style="background:@p.A"></span>
+                                <small>@p.Name</small>
+                            </button>
+                        }
+                    </div>
+
+                    <h2 class="h6">Tipografía</h2>
+                    <div class="form-check form-switch mb-2">
+                        <input asp-for="Design.UseTemplateFonts" class="form-check-input" id="useTplFonts" />
+                        <label asp-for="Design.UseTemplateFonts" class="form-check-label" for="useTplFonts"></label>
+                        <div class="form-text" id="tplFontsHint">Sugeridas: @current.Fonts.Heading / @current.Fonts.Body</div>
+                    </div>
+                    <div class="row g-3" id="fontPickers">
+                        <div class="col-md-6">
+                            <label asp-for="Design.HeadingFont" class="form-label"></label>
+                            <select asp-for="Design.HeadingFont" class="form-select">
+                                @foreach (var g in FontCatalog.All.GroupBy(f => f.Category))
+                                {
+                                    <optgroup label="@g.Key">@foreach (var f in g) { <option value="@f.Name">@f.Name</option> }</optgroup>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Design.BodyFont" class="form-label"></label>
+                            <select asp-for="Design.BodyFont" class="form-select">
+                                @foreach (var g in FontCatalog.All.GroupBy(f => f.Category))
+                                {
+                                    <optgroup label="@g.Key">@foreach (var f in g) { <option value="@f.Name">@f.Name</option> }</optgroup>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input asp-for="Design.LoadWebFonts" class="form-check-input" />
+                        <label asp-for="Design.LoadWebFonts" class="form-check-label"></label>
+                        <div class="form-text">Sin conexión, el sitio usa automáticamente fuentes de respaldo del sistema.</div>
+                    </div>
+                </div>
+
+                <!-- IMÁGENES -->
+                <div class="tab-pane fade @(tab == "images" ? "show active" : "")" id="tab-images">
+                    @if (exists)
+                    {
+                        <div id="imagesPanel" data-url="@Url.Action("Images", new { id = Model.Id })">
+                            <partial name="_Images" model="Model" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info mb-0">Guarda primero la información del cliente para poder cargar imágenes (entre @ImageStorage.MinImages y @ImageStorage.MaxImages).</div>
+                    }
+                </div>
+
+                <!-- PIE DE PÁGINA -->
+                <div class="tab-pane fade @(tab == "footer" ? "show active" : "")" id="tab-footer">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Footer.DeveloperName" class="form-label"></label>
+                            <input asp-for="Footer.DeveloperName" class="form-control" placeholder="Tu agencia o nombre" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Footer.DeveloperUrl" class="form-label"></label>
+                            <input asp-for="Footer.DeveloperUrl" class="form-control" placeholder="https://..." />
+                            <span asp-validation-for="Footer.DeveloperUrl" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Footer.CopyrightText" class="form-label"></label>
+                            <input asp-for="Footer.CopyrightText" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Footer.Year" class="form-label"></label>
+                            <input asp-for="Footer.Year" class="form-control" type="number" />
+                            <span asp-validation-for="Footer.Year" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Footer.ExtraText" class="form-label"></label>
+                            <input asp-for="Footer.ExtraText" class="form-control" placeholder="Cédula profesional 1234567" />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check"><input asp-for="Footer.ShowContact" class="form-check-input" /><label asp-for="Footer.ShowContact" class="form-check-label"></label></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check"><input asp-for="Footer.ShowSocial" class="form-check-input" /><label asp-for="Footer.ShowSocial" class="form-check-label"></label></div>
+                        </div>
+                    </div>
+
+                    <h2 class="h6 mt-4">Enlaces legales</h2>
+                    <div class="repeater" data-prefix="Footer.LegalLinks">
+                        @for (var i = 0; i < Model.Footer.LegalLinks.Count; i++)
+                        {
+                            <div class="rep-row">
+                                <div class="row g-2">
+                                    <div class="col-5"><input asp-for="Footer.LegalLinks[i].Text" class="form-control" placeholder="Términos" /></div>
+                                    <div class="col-7"><input asp-for="Footer.LegalLinks[i].Url" class="form-control" placeholder="https://..." /></div>
+                                </div>
+                                <button type="button" class="btn-remove" title="Quitar">×</button>
+                            </div>
+                        }
+                    </div>
+                    <template data-for="Footer.LegalLinks">
+                        <div class="rep-row">
+                            <div class="row g-2">
+                                <div class="col-5"><input name="Footer.LegalLinks[__i__].Text" class="form-control" placeholder="Términos" /></div>
+                                <div class="col-7"><input name="Footer.LegalLinks[__i__].Url" class="form-control" placeholder="https://..." /></div>
+                            </div>
+                            <button type="button" class="btn-remove" title="Quitar">×</button>
+                        </div>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-brand mb-3" data-add="Footer.LegalLinks">+ Agregar enlace</button>
+
+                    <div>
+                        <label asp-for="Footer.PrivacyNotice" class="form-label"></label>
+                        <textarea asp-for="Footer.PrivacyNotice" class="form-control" rows="6" placeholder="Si se captura, se agrega el enlace «Aviso de privacidad» con una ventana modal."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VISTA PREVIA ================= -->
+        <div class="col-12 col-xl-6 col-xxl-7">
+            <div class="preview-shell">
+                <div class="preview-toolbar">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    <span class="small text-secondary ms-2 text-truncate" id="previewLabel">Vista previa en vivo · @current.Id · @current.Name</span>
+                    <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="Dispositivo">
+                        <button type="button" class="btn btn-light active" data-device="100%">Escritorio</button>
+                        <button type="button" class="btn btn-light" data-device="820px">Tablet</button>
+                        <button type="button" class="btn btn-light" data-device="390px">Móvil</button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-light" id="refreshPreview" title="Actualizar">⟳</button>
+                </div>
+                <div class="preview-stage">
+                    <div class="preview-frame-wrap" id="frameWrap">
+                        <iframe id="previewFrame" title="Vista previa del sitio"></iframe>
+                    </div>
+                    <div class="preview-loading" id="previewLoading">Actualizando…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        window.EDITOR = {
+            liveUrl: '@Url.Action("LivePreview")',
+            randomUrl: '@Url.Action("Random", "Templates")',
+            clientId: '@Model.Id'
+        };
+    </script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

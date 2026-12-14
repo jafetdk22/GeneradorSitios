@@ -1,0 +1,91 @@
+@model SiteRenderModel
+@{
+    // Vista base del motor "cinema": experiencia cinematográfica (GSAP + ScrollTrigger + Lenis;
+    // Three.js solo en las escenas que lo usan). Compone, en el orden de la plantilla, las
+    // escenas Views/Site/Cinema/{tipo}/{variante}.cshtml. Todo el contenido es HTML semántico
+    // visible sin JavaScript; cinema.js solo añade la capa de movimiento.
+    Layout = null;
+    var c = Model.Client;
+    var blocks = Model.Template.Blocks.ToList();
+    var chrome = new HashSet<string> { "intro", "nav", "footer" };
+    var dark = Model.Theme.Surface != "paper" && Model.Theme.Surface != "light";
+    // Tono: dark (casi negro), light (papel) o vivid (el color de la marca como fondo).
+    var tone = Model.Theme.Surface == "vivid" ? "vivid" : dark ? "dark" : "light";
+    var uses3d = blocks.Any(b => b.Kind == "hero" && (b.Variant == "particles" || b.Variant == "orbit"));
+}
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@c.DisplayBrand · @c.Profession</title>
+    <meta name="description" content="@c.Description" />
+    <meta property="og:title" content="@c.DisplayBrand" />
+    <meta property="og:description" content="@c.Description" />
+    <meta property="og:image" content="@Model.CoverImage" />
+    <meta name="theme-color" content="@(dark ? "#0b0b0c" : "#f1ece3")" />
+    <meta name="generator" content="Generador de Sitios · plantilla cinematográfica @Model.Template.Id" />
+    <script>document.documentElement.className = 'js';</script>
+    @if (Model.GoogleFontsUrl is string fonts)
+    {
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="@fonts" />
+    }
+    <link rel="preload" as="image" href="@Model.CoverImage" />
+    <link rel="stylesheet" href="@Model.CinemaCss" />
+    <style>@Html.Raw(Model.CssVariables)</style>
+</head>
+<body class="cn" id="top" data-template="@Model.Template.Id" data-tone="@tone" data-world="@Model.Theme.World" data-btn="@Model.Theme.Button">
+    <a class="cn-skip" href="#contenido">Saltar al contenido</a>
+    <div class="cn-grain" aria-hidden="true"></div>
+    <div class="cn-progress" aria-hidden="true"><span></span></div>
+    <div class="cn-cursor" aria-hidden="true"><span class="cn-cursor-dot"></span><span class="cn-cursor-ring"></span></div>
+
+    @foreach (var b in blocks.Where(b => b.Kind is "intro" or "nav"))
+    {
+        @await Html.PartialAsync($"~/Views/Site/Cinema/{b.Kind}/{b.Variant}.cshtml", Model)
+    }
+
+    <main id="contenido" class="cn-main">
+        @{ var n = 0; }
+        @foreach (var b in blocks.Where(b => !chrome.Contains(b.Kind)))
+        {
+            if (b.Kind != "hero" && b.Kind != "cta" && !Model.HasData(b.Kind)) { continue; }
+            if (b.Kind != "hero" && b.Kind != "cta") { n++; }
+            Model.SectionNumber = n;
+            @await Html.PartialAsync($"~/Views/Site/Cinema/{b.Kind}/{b.Variant}.cshtml", Model)
+        }
+    </main>
+
+    @foreach (var b in blocks.Where(b => b.Kind == "footer"))
+    {
+        @await Html.PartialAsync($"~/Views/Site/Cinema/footer/{b.Variant}.cshtml", Model)
+    }
+
+    @if (Model.WhatsAppLink is string wa)
+    {
+        <a class="cn-wa" href="@wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-magnetic>@Model.Icon("whatsapp", 24)</a>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice))
+    {
+        <dialog class="cn-dialog" id="cn-privacy" aria-labelledby="cn-privacy-title">
+            <div class="cn-dialog-head"><h2 id="cn-privacy-title">Aviso de privacidad</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+            <div class="cn-dialog-body">@foreach (var p in c.Footer.PrivacyNotice.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@p</p> }</div>
+        </dialog>
+    }
+
+    <dialog class="cn-lightbox" id="cn-lightbox" aria-label="Imagen ampliada"><button type="button" data-close aria-label="Cerrar">×</button><img alt="" /></dialog>
+
+    @* Librerías por CDN con versión fija. Sin ellas (o sin conexión) el sitio queda estático y completo. *@
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.2.3/dist/lenis.min.js" defer></script>
+    @if (uses3d)
+    {
+        <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+    }
+    <script src="@Model.CinemaJs" defer></script>
+</body>
+</html>

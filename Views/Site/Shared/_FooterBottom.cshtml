@@ -1,0 +1,24 @@
+@model SiteRenderModel
+@{ var f = Model.Client.Footer; }
+<div class="ft-bottom">
+    <div class="ft-copy">© @f.Year @Model.Client.DisplayBrand. @f.CopyrightText
+        @if (!string.IsNullOrWhiteSpace(f.ExtraText)) { <span class="ft-extra">@f.ExtraText</span> }
+    </div>
+    <ul class="ft-legal">
+        @foreach (var l in f.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text)))
+        {
+            <li><a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a></li>
+        }
+        @if (!string.IsNullOrWhiteSpace(f.PrivacyNotice))
+        {
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Aviso de privacidad</a></li>
+        }
+    </ul>
+    @if (!string.IsNullOrWhiteSpace(f.DeveloperName))
+    {
+        <div class="ft-dev">Sitio desarrollado por
+            @if (!string.IsNullOrWhiteSpace(f.DeveloperUrl)) { <a href="@f.DeveloperUrl" target="_blank" rel="noopener">@f.DeveloperName</a> }
+            else { <span>@f.DeveloperName</span> }
+        </div>
+    }
+</div>

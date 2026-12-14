@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sg-photocards @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Cómo podemos ayudarle", c.Description, true)
+        <div class="row g-4 justify-content-center">
+            @for (var i = 0; i < c.Services.Count; i++)
+            {
+                var s = c.Services[i];
+                <div class="col-md-6 col-lg-4">
+                    <article class="card-x sg-pc-card h-100">
+                        <div class="sg-pc-img"><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /></div>
+                        <div class="sg-pc-body"><h3>@s.Title</h3><p>@s.Description</p></div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

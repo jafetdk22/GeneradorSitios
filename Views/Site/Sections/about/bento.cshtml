@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec ab-bento @Model.AltClass">
+    <div class="container">
+        @Model.Head("Perfil", "Quién está detrás", null, true)
+        <div class="ab-bn">
+            <div class="ab-bn-photo" style="background-image:url('@Model.ProfileImage')" role="img" aria-label="@c.Name"></div>
+            <div class="ab-bn-bio card-x">
+                <h3>@c.Name</h3>
+                <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+            </div>
+            @if (c.YearsOfExperience is > 0) { <div class="ab-bn-years"><strong>@c.YearsOfExperience+</strong><span>años de experiencia</span></div> }
+            <div class="ab-bn-tags card-x">
+                <span class="eyebrow">Especialidades</span>
+                <ul>@foreach (var t in (c.Skills.Count > 0 ? c.Skills.Select(s => s.Name) : c.Services.Select(s => s.Title)).Take(6)) { <li>@t</li> }</ul>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sg-chips @Model.AltClass">
+    <div class="container">
+        @Model.Head("Especialidades", "Áreas de dominio", null, true)
+        <ul class="sg-chip-list">
+            @foreach (var s in c.Skills.OrderByDescending(s => s.Level))
+            {
+                var size = s.Level >= 90 ? "xl" : s.Level >= 80 ? "lg" : "md";
+                <li class="sg-chip sg-chip-@size"><span>@s.Name</span><small>@s.Level%</small></li>
+            }
+        </ul>
+    </div>
+</section>

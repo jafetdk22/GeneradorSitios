@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="cn-nav cn-nav-overlay">
+    <a class="cn-brand" href="#top"><span class="cn-mono">@Model.Initials</span><span class="cn-brand-name">@c.DisplayBrand</span></a>
+    <button class="cn-menu-btn" type="button" aria-expanded="false" aria-controls="cn-menu"><span class="cn-menu-txt">Menú</span><span class="cn-burger" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="cn-menu" id="cn-menu" aria-label="Principal">
+        <ol class="cn-menu-list">
+            @{ var items = Model.NavItems.ToList(); }
+            @for (var i = 0; i < items.Count; i++)
+            {
+                <li><a href="#@items[i].Anchor"><span class="cn-menu-n">@((i + 1).ToString("00"))</span><span class="cn-menu-l">@items[i].Label</span></a></li>
+            }
+        </ol>
+        <div class="cn-menu-foot">
+            @if (Model.MailLink != null) { <a href="@Model.MailLink">@c.Email</a> }
+            @if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@c.Phone</a> }
+        </div>
+    </nav>
+</header>

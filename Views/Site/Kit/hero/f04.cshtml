@@ -1,0 +1,11 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d4-bento">
+    <div class="d4-t d4-t-title"><h1>@Model.HeroTitle</h1><a class="k-btn" href="#reservar">@c.Cta.PrimaryText</a></div>
+    <figure class="d4-t d4-t-img"><img src="@Model.CoverImage" alt="" /><span class="d4-sticker">¡Hola!</span></figure>
+    <div class="d4-t d4-t-num"><b>@(c.YearsOfExperience ?? 10)</b><span>años de colitas felices</span></div>
+    <div class="d4-t d4-t-text"><p>@c.Description</p></div>
+    <figure class="d4-t d4-t-img2"><img src="@Model.SecondaryImage" alt="" /></figure>
+    <div class="d4-t d4-t-chip">@foreach (var s in c.Skills.Take(3)) { <span>@s.Name</span> }</div>
+</section>

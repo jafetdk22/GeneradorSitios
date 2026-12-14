@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d19-groups" id="servicios"><h2>@Model.Title("services", "Grupos por edad")</h2><div class="d19-g">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <a class="d19-blob" href="#inscripcion" data-pick="@s.Title" style="--n:@i" data-reveal><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /><b>@s.Title</b><small>@s.Description</small></a> }</div></section>

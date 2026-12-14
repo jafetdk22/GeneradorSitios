@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d20-km"><h2>@Model.Title("schedule", "Horarios")</h2><div class="d20-km-row">@foreach (var h in Model.Hours) { <div class="d20-post"><span>@h.Days</span><b>@h.Time</b></div> }</div></section>

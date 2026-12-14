@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec-flush co-photo @Model.AltClass">
+    <div class="row g-0">
+        <div class="col-lg-5 co-photo-img" style="background-image:url('@Model.SecondaryImage')" role="img" aria-label="@c.DisplayBrand"></div>
+        <div class="col-lg-7">
+            <div class="co-photo-body">
+                @Model.Head("Contacto", "Agende una cita", c.Cta.BandText)
+                <div class="row g-4">
+                    <div class="col-md-5">@await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)</div>
+                    <div class="col-md-7">@await Html.PartialAsync("~/Views/Site/Shared/_ContactForm.cshtml", Model)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

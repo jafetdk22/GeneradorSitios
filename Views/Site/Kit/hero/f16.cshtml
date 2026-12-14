@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d16-hero"><div class="d16-iso" aria-hidden="true"><i class="d16-b1"></i><i class="d16-b2"></i><i class="d16-b3"></i><i class="d16-b4"></i></div>
+    <div class="d16-hero-t"><h1>@Model.HeroTitle</h1><p>@c.Description</p><a class="k-btn" href="#servicios">@c.Cta.PrimaryText</a></div></section>

@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d17-board"><h2>@Model.Title("schedule", "Salidas")</h2><table><thead><tr><th scope="col">Curso</th>@foreach (var h in Model.Hours) { <th scope="col">@h.Days</th> }<th scope="col">Estado</th></tr></thead><tbody>@foreach (var s in c.Services) { <tr><th scope="row">@s.Title</th>@foreach (var h in Model.Hours) { <td>@h.Time</td> }<td class="d17-ok">A TIEMPO</td></tr> }</tbody></table></section>

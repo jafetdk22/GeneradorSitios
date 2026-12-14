@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var paras = Model.BioParagraphs.ToList(); var stats = Model.Stats.ToList(); }
+<section id="perfil" class="cn-sec cn-manifesto">
+    <div class="cn-wrap">
+        <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("about")</p>
+        <p class="cn-manifesto-text" data-words>@(paras.FirstOrDefault() ?? c.Description)</p>
+        <div class="cn-manifesto-foot">
+            <figure class="cn-avatar"><img src="@Model.ProfileImage" alt="@c.Name" loading="lazy" /></figure>
+            <div><strong>@c.Name</strong><span>@c.Profession</span></div>
+        </div>
+        @if (stats.Count > 0)
+        {
+            <dl class="cn-stats">@foreach (var s in stats) { <div data-reveal><dt data-count>@s.Value</dt><dd>@s.Label</dd></div> }</dl>
+        }
+    </div>
+</section>

@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(5).ToList(); }
+<section id="galeria" class="cn-sec cn-reel">
+    <div class="cn-wrap"><header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("gallery")</p>
+    <h2 class="cn-title" data-split>@Model.Title("gallery", "Fotogramas")</h2>
+</header></div>
+    <div class="cn-reel-strip" data-reel>
+        <div class="cn-reel-track">
+            @for (var r = 0; r < 2; r++)
+            {
+                foreach (var img in g)
+                {
+                    <figure class="cn-reel-frame"><img src="@img.Url" alt="@(r == 0 ? img.Caption : "")" loading="lazy" data-lightbox @(r == 1 ? "aria-hidden=true" : "") /></figure>
+                }
+            }
+        </div>
+    </div>
+</section>

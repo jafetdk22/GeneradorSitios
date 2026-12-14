@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec k-sec-tint">
+    <div class="k-wrap">
+        <header class="k-head"><p class="k-kicker">Horarios</p><h2 class="k-title">@Model.Title("schedule", "Elige cuándo estudiar")</h2></header>
+        <div class="k-au-table" role="region" aria-label="Horarios" tabindex="0">
+            <table><thead><tr><th scope="col">Curso</th>@foreach (var h in Model.Hours) { <th scope="col">@h.Days</th> }</tr></thead>
+                <tbody>@foreach (var s in c.Services) { <tr><th scope="row">@s.Title</th>@foreach (var h in Model.Hours) { <td>@h.Time</td> }</tr> }</tbody></table>
+        </div>
+    </div>
+</section>

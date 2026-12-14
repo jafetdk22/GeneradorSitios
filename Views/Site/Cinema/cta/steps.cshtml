@@ -1,0 +1,37 @@
+@model SiteRenderModel
+@{
+    // Tres pasos que se marcan con el scroll y un botón final luminoso.
+    var c = Model.Client;
+    var first = c.Services.FirstOrDefault()?.Title ?? c.Profession;
+    var steps = new[]
+    {
+        ("Elige lo que necesitas", $"Por ejemplo: {first}."),
+        (Model.WhatsAppLink != null ? "Escríbenos por WhatsApp" : "Contáctanos", "Te respondemos con disponibilidad y precio."),
+        (c.Cta.PrimaryText, string.IsNullOrWhiteSpace(c.Cta.BandText) ? "Y listo." : c.Cta.BandText!),
+    };
+}
+<section class="cn-sec cn-steps" data-steps>
+    <div class="cn-steps-glow" aria-hidden="true"></div>
+    <div class="cn-wrap cn-steps-grid">
+        <div>
+            <p class="cn-kicker">Así de fácil</p>
+            <h2 class="cn-display cn-display-sm">Solo <span class="cn-glow">3 pasos</span></h2>
+        </div>
+        <ol class="cn-steps-card">
+            <li class="cn-steps-top"><span>@c.DisplayBrand</span><span><b data-steps-count>3</b>/3</span></li>
+            @for (var i = 0; i < steps.Length; i++)
+            {
+                <li class="cn-step is-done" data-step>
+                    <span class="cn-step-n">0@(i + 1)</span>
+                    <span class="cn-step-t"><strong>@steps[i].Item1</strong><small>@steps[i].Item2</small></span>
+                    <span class="cn-step-check" aria-hidden="true">@Model.Icon("check", 18)</span>
+                </li>
+            }
+        </ol>
+    </div>
+    <div class="cn-wrap cn-steps-final" data-reveal>
+        <p class="cn-steps-brand">@c.DisplayBrand</p>
+        <a class="cn-pill-glow" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget)>@c.Cta.PrimaryText @Model.Icon("arrow", 20)</a>
+        @if (!string.IsNullOrWhiteSpace(c.City)) { <p class="cn-steps-note">@c.City</p> }
+    </div>
+</section>

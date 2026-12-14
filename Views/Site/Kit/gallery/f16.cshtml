@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6).Take(6).ToList(); }<section class="d16-gal" id="galeria"><h2>@Model.Title("gallery", "Eventos montados")</h2><div>@for (var i = 0; i < g.Count; i++) { <img class="d16-g@(i % 3)" src="@g[i].Url" alt="@g[i].Caption" loading="lazy" data-lightbox /> }</div></section>

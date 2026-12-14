@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d11-facts" id="servicios"><h2>@Model.Title("services", "Sistemas")</h2><div class="d11-fact-g">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <article data-reveal><b>@((i + 1).ToString("00"))</b><h3>@s.Title</h3><p>@s.Description</p></article> }</div>
+    <ul class="d11-bars">@foreach (var s in c.Skills) { <li><span>@s.Name</span><i style="--v:@(s.Level / 100.0)"></i><b>@s.Level%</b></li> }</ul></section>

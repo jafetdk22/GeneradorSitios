@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<nav class="d2-rail k-hd" aria-label="Secciones"><a class="d2-mark" href="#top">@Model.Initials</a><ul>@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }<li><a href="#reservar">Reservar</a></li></ul></nav>

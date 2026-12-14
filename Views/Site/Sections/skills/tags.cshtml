@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-tags @Model.AltClass">
+    <div class="container text-center">
+        @Model.Head("Especialidades", "Áreas de dominio", null, true)
+        <ul class="sk-tag-cloud">
+            @foreach (var s in c.Skills.OrderByDescending(s => s.Level))
+            {
+                <li style="--lvl:@(s.Level)">@s.Name</li>
+            }
+        </ul>
+    </div>
+</section>

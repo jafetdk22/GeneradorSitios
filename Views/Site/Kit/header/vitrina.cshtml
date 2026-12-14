@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="k-hd k-hd-vitrina">
+    <div class="k-topbar"><div class="k-wrap">@if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@Model.Icon("phone", 14) @c.Phone</a> }<span>@Model.FullAddress</span></div></div>
+    <div class="k-wrap k-hd-row">
+        <a class="k-logo k-logo-square" href="#top"><span class="k-logo-mark">@Model.Initials</span><span>@c.DisplayBrand</span></a>
+        <nav aria-label="Principal"><ul class="k-menu" id="k-menu">@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }</ul></nav>
+        <a class="k-btn k-btn-sm" href="#servicios">@c.Cta.PrimaryText</a>
+        <button class="k-toggle" type="button" aria-expanded="false" aria-controls="k-menu" aria-label="Abrir menú">@Model.Icon("menu")</button>
+    </div>
+</header>

@@ -1,0 +1,6 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d8-hero"><div class="d8-orb" aria-hidden="true"></div><p class="d8-chip">● @c.Profession</p><h1>@Model.HeroTitle</h1>
+    <form class="d8-cmd" data-jump-search role="search"><span aria-hidden="true">⌘K</span><input type="search" aria-label="Buscar equipos" placeholder="@Model.Title("search", "Escribe un modelo…")" /><button type="submit">Enter ↵</button></form>
+    <div class="d8-phone" aria-hidden="true"><img src="@Model.CoverImage" alt="" /></div></section>

@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d13-card"><div class="d13-frame"><p class="d13-pre">@c.DisplayBrand</p><p class="d13-tiny">tiene el honor de invitarle a</p><h1>@Model.HeroTitle</h1><p class="d13-orn" aria-hidden="true">❦</p><p>@c.Description</p><p class="d13-addr">@Model.FullAddress</p><a class="d13-rsvp" href="#servicios">Ver paquetes · R.S.V.P.</a></div></section>

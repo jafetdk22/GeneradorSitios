@@ -1,0 +1,10 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-sec cn-giant">
+    <a class="cn-giant-link" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-giant>
+        <span class="cn-giant-kicker">@c.Cta.BandTitle</span>
+        <span class="cn-giant-word" data-split>@c.Cta.PrimaryText</span>
+        <span class="cn-giant-arrow" aria-hidden="true">@Model.Icon("arrow", 64)</span>
+    </a>
+</section>

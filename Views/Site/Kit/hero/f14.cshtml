@@ -1,0 +1,6 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d14-cover"><p class="d14-mast" aria-hidden="true">@c.DisplayBrand</p><img src="@Model.CoverImage" alt="" />
+    <div class="d14-lines"><p>— @c.Profession —</p><h1>@Model.HeroTitle</h1></div>
+    <ul class="d14-cl">@foreach (var s in c.Services.Take(3)) { <li>@s.Title</li> }</ul><span class="d14-issue">N.º @(c.YearsOfExperience ?? 10)</span></section>

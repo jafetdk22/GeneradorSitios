@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec k-sec-accent">
+    <div class="k-wrap">
+        <header class="k-head"><p class="k-kicker">Cómo trabajamos</p><h2 class="k-title">@Model.Title("process", "De la cotización al trabajo terminado")</h2></header>
+        <ol class="k-ct-steps">
+            <li data-reveal><b>1</b><h3>Cotizas en línea</h3><p>Nos cuentas qué necesitas en menos de un minuto.</p></li>
+            <li data-reveal><b>2</b><h3>Te confirmamos</h3><p>Recibes precio y disponibilidad por WhatsApp.</p></li>
+            <li data-reveal><b>3</b><h3>Llegamos puntuales</h3><p>Personal identificado y con todo lo necesario.</p></li>
+            <li data-reveal><b>4</b><h3>Revisas y pagas</h3><p>Pagas cuando el trabajo quedó como esperabas.</p></li>
+        </ol>
+    </div>
+</section>

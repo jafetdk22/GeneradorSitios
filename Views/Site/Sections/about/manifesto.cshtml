@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var paras = Model.BioParagraphs.ToList(); var stats = Model.Stats.ToList(); }
+<section id="perfil" class="sec sg-manifesto @Model.AltClass">
+    <div class="container">
+        <div class="sg-mf-who">
+            <img src="@Model.ProfileImage" alt="@c.Name" />
+            <div><strong>@c.Name</strong><span>@c.Profession</span></div>
+        </div>
+        <span class="eyebrow" data-num="@Model.SectionNumber.ToString("00")">Perfil profesional</span>
+        <p class="sg-mf-text">@(paras.FirstOrDefault() ?? c.Description)</p>
+        @if (paras.Count > 1)
+        {
+            <div class="sg-mf-more">@foreach (var p in paras.Skip(1)) { <p>@p</p> }</div>
+        }
+        @if (stats.Count > 0)
+        {
+            <dl class="sg-stats">@foreach (var s in stats) { <div><dt>@s.Value</dt><dd>@s.Label</dd></div> }</dl>
+        }
+    </div>
+</section>

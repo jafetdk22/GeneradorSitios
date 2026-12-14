@@ -1,0 +1,34 @@
+@model SiteRenderModel
+@{
+    // Inmersión: tres escenas que la "cámara" atraviesa con el scroll
+    // (exterior → plano en perspectiva → interior). Sin JS: tres bloques apilados.
+    var c = Model.Client;
+    var g = Model.Gallery(1);
+    var third = g.Count > 0 && g[0].Url != Model.SecondaryImage ? g[0].Url : Model.ProfileImage;
+}
+<section class="cn-hero cn-hero-dive" data-hero data-dive>
+    <div class="cn-dive-stage">
+        <div class="cn-dive-scene s1" data-dive-scene>
+            <figure class="cn-dive-media"><img src="@Model.CoverImage" alt="" fetchpriority="high" /></figure>
+            <div class="cn-dive-cap cn-wrap">
+                <p class="cn-eyebrow" data-hero-item>@c.Profession</p>
+                <h1 class="cn-display cn-display-md" data-split="hero">@Model.HeroTitle</h1>
+            </div>
+        </div>
+        <div class="cn-dive-scene s2" data-dive-scene>
+            <figure class="cn-dive-media"><img src="@Model.SecondaryImage" alt="" loading="lazy" /></figure>
+            <div class="cn-dive-cap cn-wrap"><p class="cn-dive-quote">@c.Description</p></div>
+        </div>
+        <div class="cn-dive-scene s3" data-dive-scene>
+            <figure class="cn-dive-media"><img src="@third" alt="" loading="lazy" /></figure>
+            <div class="cn-dive-cap cn-wrap">
+                <h2 class="cn-display cn-display-sm">@c.Cta.BandTitle</h2>
+                <div class="cn-actions"><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a></div>
+            </div>
+        </div>
+        <div class="cn-dive-hud" aria-hidden="true">
+            <span class="is-on" data-dive-dot>01</span><span data-dive-dot>02</span><span data-dive-dot>03</span>
+            <em>Desliza</em>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-scroller @Model.AltClass">
+    <div class="container">
+        <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap">
+            @Model.Head("Servicios", "Lo que ofrecemos")
+            <div class="sv-sc-arrows mb-4">
+                <button type="button" data-scroll-target="#svScroll" data-dir="-1" aria-label="Anterior">‹</button>
+                <button type="button" data-scroll-target="#svScroll" data-dir="1" aria-label="Siguiente">›</button>
+            </div>
+        </div>
+    </div>
+    <div class="sv-sc-track" id="svScroll">
+        @for (var i = 0; i < c.Services.Count; i++)
+        {
+            var s = c.Services[i];
+            <article class="sv-sc-card card-x">
+                <span class="sv-sc-num">@((i + 1).ToString("00"))</span>
+                <span class="ico-badge">@Model.Icon(s.Icon, 26)</span>
+                <h3>@s.Title</h3>
+                <p>@s.Description</p>
+            </article>
+        }
+    </div>
+</section>

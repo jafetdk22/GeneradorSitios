@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-split pattern-bg">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="hero-eyebrow">@c.Profession</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hr-split-media">
+                    <img src="@Model.CoverImage" alt="@c.DisplayBrand" />
+                    @if (c.YearsOfExperience is > 0) { <span class="hr-badge"><strong>@c.YearsOfExperience+</strong> años de experiencia</span> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

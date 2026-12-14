@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{
+    var c = Model.Client;
+    var items = Model.NavItems.ToList();
+    var half = (items.Count + 1) / 2;
+}
+<header class="hd hd-split">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container hs-grid">
+            <ul class="navbar-nav hs-left d-none d-lg-flex">
+                @foreach (var i in items.Take(half)) { <li class="nav-item"><a class="nav-link" href="#@i.Anchor">@i.Label</a></li> }
+            </ul>
+            <a class="hs-brand" href="#top">@Model.Monogram("mono-lg")<span>@c.DisplayBrand</span></a>
+            <ul class="navbar-nav hs-right d-none d-lg-flex">
+                @foreach (var i in items.Skip(half)) { <li class="nav-item"><a class="nav-link" href="#@i.Anchor">@i.Label</a></li> }
+            </ul>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main" aria-controls="nav-main" aria-expanded="false" aria-label="Abrir menú">@Model.Icon("menu")</button>
+            <div class="collapse d-lg-none w-100" id="nav-main">
+                <ul class="navbar-nav text-center py-2">@Model.NavLinks()</ul>
+            </div>
+        </div>
+    </nav>
+</header>

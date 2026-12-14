@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d7-about" id="perfil"><p class="d7-since">Desde @(c.Experience.LastOrDefault()?.Period)</p>@foreach (var p in Model.BioParagraphs) { <p class="d7-about-p">@p</p> }</section>

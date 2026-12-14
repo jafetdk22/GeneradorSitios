@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d4-about" id="perfil"><figure><img src="@Model.ProfileImage" alt="@c.Name" loading="lazy" /></figure><div><h2>@Model.Title("about", "El equipo")</h2>@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div></section>

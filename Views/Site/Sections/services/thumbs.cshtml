@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-thumbs @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">@Model.Head("Servicios", "Áreas en las que le acompañamos", c.Description) @Model.PrimaryButton()</div>
+            <div class="col-lg-8">
+                @for (var i = 0; i < c.Services.Count; i++)
+                {
+                    var s = c.Services[i];
+                    <a class="sv-th-row" href="#contacto">
+                        <img src="@Model.ServiceImage(i)" alt="" loading="lazy" />
+                        <div><h3>@s.Title</h3><p>@s.Description</p></div>
+                        <span class="sv-th-arrow">@Model.Icon("arrow", 22)</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

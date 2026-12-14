@@ -1,0 +1,8 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6).ToList(); }
+<section class="k-sec k-sec-tint" id="galeria">
+    <div class="k-wrap"><header class="k-head k-head-c"><p class="k-kicker">@Model.Label("gallery")</p><h2 class="k-title">@Model.Title("gallery", "Momentos que hemos vivido")</h2></header>
+        <div class="k-cb-masonry">@foreach (var img in g) { <img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox data-reveal /> }</div></div>
+</section>

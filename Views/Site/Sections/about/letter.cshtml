@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec ab-letter @Model.AltClass">
+    <div class="container">
+        <div class="ab-letter-inner mx-auto">
+            @Model.Head("Carta de presentación", "Un mensaje personal", null, true)
+            <div class="ab-letter-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+            <div class="ab-letter-sign">
+                @Model.Monogram()
+                <div><span class="sign-name">@c.Name</span><small>@c.Profession</small></div>
+            </div>
+        </div>
+    </div>
+</section>

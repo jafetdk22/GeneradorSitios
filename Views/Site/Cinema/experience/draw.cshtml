@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="cn-sec cn-draw">
+    <div class="cn-wrap cn-draw-grid">
+        <header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("experience")</p>
+    <h2 class="cn-title" data-split>@Model.Title("experience", "Una carrera en escenas")</h2>
+</header>
+        <ol class="cn-draw-list" data-draw>
+            <li class="cn-draw-line" aria-hidden="true"><span></span></li>
+            @foreach (var e in c.Experience)
+            {
+                <li class="cn-draw-item" data-reveal>
+                    <span class="cn-draw-period">@e.Period</span>
+                    <h3>@e.Role</h3>
+                    @if (!string.IsNullOrWhiteSpace(e.Organization)) { <p class="cn-draw-org">@e.Organization</p> }
+                    @if (!string.IsNullOrWhiteSpace(e.Description)) { <p>@e.Description</p> }
+                </li>
+            }
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(2); }
+<section class="hero hr-stack">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="hero-eyebrow">@c.DisplayBrand</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-6">
+                <div class="st-cards">
+                    <img class="st-c1" src="@(g.Count > 1 ? g[1].Url : Model.SecondaryImage)" alt="" />
+                    <img class="st-c2" src="@(g.Count > 0 ? g[0].Url : Model.SecondaryImage)" alt="" />
+                    <img class="st-c3" src="@Model.CoverImage" alt="@c.DisplayBrand" />
+                    @if (c.YearsOfExperience is > 0) { <span class="st-tag">@c.YearsOfExperience+ años</span> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

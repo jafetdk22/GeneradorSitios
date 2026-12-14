@@ -1,0 +1,330 @@
+﻿@model IReadOnlyList<TemplateDefinition>
+@{
+    ViewData["Title"] = "Plantillas";
+    ViewData["Fluid"] = true;
+    var client = ViewBag.Client as ClientSite;
+    var styles = (IReadOnlyList<string>)ViewBag.Styles;
+}
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+    <div class="me-auto">
+        <h1 class="h3 mb-1">@Model.Count plantillas</h1>
+        <p class="text-secondary mb-0">
+            @if (client != null)
+            {
+                <text>Vista previa con los datos de <strong>@client.DisplayBrand</strong>. Al aplicar una plantilla se conserva toda la información.</text>
+            }
+            else
+            {
+                <text>Cada plantilla combina distinta estructura, encabezado, menú, héroe, tarjetas, galería, botones y pie de página. Con «🎬 Video» creas un video para redes y con «📸 Capturas» descargas imágenes para Instagram de cada plantilla.</text>
+            }
+        </p>
+    </div>
+    @if (client != null)
+    {
+        <form asp-controller="Clients" asp-action="UseTemplate" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@client.Id" />
+            <input type="hidden" name="templateId" value="random" />
+            <button class="btn btn-outline-brand">🎲 Aplicar una al azar</button>
+        </form>
+        <a class="btn btn-outline-brand" asp-controller="Clients" asp-action="Video" asp-route-id="@client.Id">🎬 Video para redes</a>
+        <a class="btn btn-light" asp-controller="Clients" asp-action="Edit" asp-route-id="@client.Id">Volver al cliente</a>
+    }
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4" id="styleFilter">
+    <button type="button" class="btn btn-sm btn-brand" data-style="">Todas</button>
+    @if (Model.Any(t => t.Collection == "scroll"))
+    {
+        <button type="button" class="btn btn-sm btn-light" data-collection="scroll" title="Landing pages inmersivas: la cámara atraviesa la escena al hacer scroll, la marca se abre para mostrar el producto, galería con zoom de profundidad y pasos que se marcan solos">🌀 Scroll inmersivo (@Model.Count(t => t.Collection == "scroll"))</button>
+    }
+    @if (Model.Any(t => t.Collection == "funcionales"))
+    {
+        <button type="button" class="btn btn-sm btn-light" data-collection="funcionales" title="Sitios funcionales: agenda de citas, catálogo con buscador, cotizador, eventos y escuelas">🧩 Funcionales (@Model.Count(t => t.Collection == "funcionales"))</button>
+    }
+    @if (Model.Any(t => t.Collection == "negocios"))
+    {
+        <button type="button" class="btn btn-sm btn-light" data-collection="negocios" title="Experiencias interactivas para negocios: bebidas, cafeterías, cine, bares, gimnasios, moda…">🛍️ Negocios (@Model.Count(t => t.Collection == "negocios"))</button>
+    }
+    @if (Model.Any(t => t.Collection == "cinema"))
+    {
+        <button type="button" class="btn btn-sm btn-light" data-collection="cinema" title="Experiencias cinematográficas con scroll suave, GSAP y escenas 3D">🎬 Cinematográficas (@Model.Count(t => t.Collection == "cinema"))</button>
+    }
+    @if (Model.Any(t => t.MadeWithSkills))
+    {
+        <button type="button" class="btn btn-sm btn-light" data-collection="skills" title="Plantillas diseñadas con las skills emil-design-eng, impeccable y design-taste-frontend">✨ Hechas con skills (@Model.Count(t => t.MadeWithSkills))</button>
+    }
+    @foreach (var s in styles)
+    {
+        <button type="button" class="btn btn-sm btn-light" data-style="@s">@s (@Model.Count(t => t.Style == s))</button>
+    }
+</div>
+
+<div class="row g-4" id="tplGrid">
+    @foreach (var t in Model)
+    {
+        var previewUrl = Url.Action("Preview", new { id = t.Id, clientId = client?.Id });
+        <div class="col-12 col-sm-6 col-lg-4 col-xxl-3" data-style="@t.Style" data-collection="@t.Collection">
+            <div class="tpl-card h-100">
+                <a class="thumb tall" href="@previewUrl" target="_blank" title="Abrir vista previa completa">
+                    @* Las cinematográficas se muestran en su estado final para no ejecutar 20 escenas animadas a la vez. *@
+                    <iframe data-src="@((t.IsCinema || t.IsKit) ? previewUrl + (previewUrl!.Contains('?') ? "&" : "?") + "static=1" : previewUrl)" tabindex="-1" title="@t.Name"></iframe>
+                </a>
+                <div class="p-3">
+                    <div class="d-flex align-items-center mb-1">
+                        <span class="badge text-bg-dark me-2">@t.Id</span>
+                        <span class="badge text-bg-light">@t.Style</span>
+                        @if (t.IsKit) { <span class="badge ms-1" style="background:#ecfeff;color:#155e75" title="Sitio funcional con widget interactivo">🧩 @(t.Kit switch { "booking" => "Agenda", "catalog" => "Vitrina", "quote" => "Cotizador", "events" => "Eventos", "academy" => "Escuela", _ => "Funcional" })</span> }
+                        @if (t.IsCinema) { <span class="badge ms-1" style="background:#111827;color:#fbbf24" title="Experiencia cinematográfica (GSAP, scroll suave y escenas 3D)">🎬 Cine</span> }
+                        @if (t.MadeWithSkills) { <span class="badge ms-1" style="background:#ede9fe;color:#5b21b6" title="Diseñada con skills de diseño">✨ Skills</span> }
+                    </div>
+                    <h2 class="h6 mb-1">@t.Name</h2>
+                    <p class="small text-secondary mb-2">@t.Description</p>
+                    <div class="small text-secondary mb-2"><strong class="text-body">🎯 Perfecta para:</strong> @string.Join(" · ", t.RecommendedFor)</div>
+                    @{
+                        var price = PriceAdvisor.For(t);
+                        var priceJson = System.Text.Json.JsonSerializer.Serialize(new
+                        {
+                            name = t.Id + " · " + t.Name, price.Suggested, price.Min, price.Max, price.Tier, price.TierColor,
+                            price.Justification, price.Delivery,
+                            factors = price.Factors.Select(f => new { f.Label, f.Detail, f.Amount }),
+                            upsells = price.Upsells.Select(u => new { u.Name, u.Detail, u.Min, u.Max, u.Monthly }),
+                        });
+                    }
+                    <div class="tpl-price" title="@price.Justification">
+                        <span class="tier" style="background:@price.TierColor">@price.Tier</span>
+                        <span><b>@PriceSuggestion.Mxn(price.Suggested)</b> MXN</span>
+                        <button type="button" data-price="@priceJson">Ver precio</button>
+                    </div>
+                    @{
+                        var primary = client?.Design.PrimaryColor ?? t.DemoPalette?.Primary ?? "#14304f";
+                        var accent = client?.Design.AccentColor ?? t.DemoPalette?.Accent ?? "#c9a24b";
+                        var shotKicker = client != null ? client.Profession : $"Plantilla {t.Name} · {t.Style}";
+                        var shotTitle = client != null ? client.DisplayBrand : "Tu sitio web profesional, listo para tus clientes";
+                        var shotFooter = client != null
+                            ? string.Join(" · ", new[] { client.Phone, client.Email }.Where(x => !string.IsNullOrWhiteSpace(x)))
+                            : string.Join(" · ", t.RecommendedFor.Take(3));
+                        var shotFile = (client != null ? client.Id + "-" : "") + t.Id + "-" + t.Name.ToLowerInvariant();
+                    }
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-light" href="@previewUrl" target="_blank">Vista previa</a>
+                        <button type="button" class="btn btn-sm btn-light" title="Descargar 3 imágenes para Instagram con el diseño de esta plantilla"
+                                data-shots="@previewUrl" data-name="Capturas · @t.Id @t.Name" data-file="@shotFile"
+                                data-primary="@primary" data-accent="@accent" data-kicker="@shotKicker"
+                                data-title="@shotTitle" data-footer="@shotFooter" data-domain="@(client != null ? "www." + System.Text.RegularExpressions.Regex.Replace(client.DisplayBrand.ToLowerInvariant(), "[^a-z0-9]", "") + ".com" : "www.tusitio.com")">📸 Capturas</button>
+                        <a class="btn btn-sm btn-light" href="/Guias?plantilla=@t.Id@(client != null ? "&clientId=" + client.Id : "")" title="Guía paso a paso para publicar este sitio en Internet">🚀 Publicar</a>
+                        <button type="button" class="btn btn-sm btn-light" title="Texto para publicar en redes: para quién es perfecta, qué incluye y hashtags"
+                                data-caption="@GeneradorSitios.Services.SocialCaption.For(t, client)" data-name="@t.Id @t.Name">📝 Texto</button>
+                        @if (client != null)
+                        {
+                            <a class="btn btn-sm btn-light" asp-controller="Clients" asp-action="Video" asp-route-id="@client.Id" asp-route-template="@t.Id" title="Video promocional para redes con el estilo de esta plantilla">🎬 Video</a>
+                            <form asp-controller="Clients" asp-action="UseTemplate" method="post" class="ms-auto">
+                                <input type="hidden" name="id" value="@client.Id" />
+                                <input type="hidden" name="templateId" value="@t.Id" />
+                                <button class="btn btn-sm btn-brand">Aplicar</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-sm btn-light" asp-action="Video" asp-route-id="@t.Id" title="Video promocional para redes con el diseño de esta plantilla">🎬 Video</a>
+                            <a class="btn btn-sm btn-brand ms-auto" asp-controller="Clients" asp-action="Create" asp-route-template="@t.Id">Usar</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="shotsModal" tabindex="-1" aria-labelledby="shotsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="shotsTitle">Capturas</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Formato">
+                        <button type="button" class="btn btn-outline-secondary active" data-format="post">Post 4:5</button>
+                        <button type="button" class="btn btn-outline-secondary" data-format="square">Cuadrado 1:1</button>
+                        <button type="button" class="btn btn-outline-secondary" data-format="story">Historia 9:16</button>
+                    </div>
+                    <span class="small text-secondary ms-2" id="shotsStatus"></span>
+                </div>
+                <div class="row g-3" id="shotsGrid"></div>
+            </div>
+            <div class="modal-footer">
+                <span class="small text-secondary me-auto">Portada en escritorio, una sección interior y la vista en celular, listas para un carrusel de Instagram.</span>
+                <button type="button" class="btn btn-brand" id="shotsAll" disabled>⬇ Descargar las 3</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="priceModal" tabindex="-1" aria-labelledby="priceTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="priceTitle">Precio sugerido</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                    <div>
+                        <span class="badge mb-2" id="pmTier"></span>
+                        <div class="pm-big" id="pmPrice"></div>
+                        <div class="small text-secondary">MXN, precio de venta sugerido sin IVA</div>
+                    </div>
+                    <div class="ms-md-4">
+                        <div class="small text-secondary">Rango competitivo</div>
+                        <div class="fw-semibold" id="pmRange"></div>
+                        <div class="small text-secondary">Entrega estimada: <span id="pmDelivery"></span></div>
+                    </div>
+                </div>
+                <p class="mb-3" id="pmWhy"></p>
+                <h3 class="h6">Cómo se calcula</h3>
+                <table class="table table-sm pm-factors mb-4"><tbody id="pmFactors"></tbody><tfoot><tr><td>Precio sugerido (redondeado)</td><td id="pmTotal"></td></tr></tfoot></table>
+                <h3 class="h6 mb-1">Personalizaciones que aumentan el valor</h3>
+                <p class="small text-secondary mb-2">Marca las que quieras ofrecer para ver el total de la propuesta.</p>
+                <div id="pmUpsells"></div>
+                <div class="panel mt-3 p-3 d-flex flex-wrap gap-3 align-items-center" style="background:#fafafa">
+                    <div><div class="small text-secondary">Total de la propuesta</div><div class="h4 mb-0" id="pmQuote"></div></div>
+                    <div class="small text-secondary" id="pmMonthly"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="small text-secondary me-auto">Precios de referencia para el mercado mexicano (freelance / estudio pequeño). Ajústalos a tu experiencia y ciudad.</span>
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-brand" id="pmCopy">📋 Copiar propuesta</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="captionModal" tabindex="-1" aria-labelledby="captionTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="captionTitle">Texto para redes</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small text-secondary mb-2">Puedes editarlo antes de copiarlo. Úsalo junto con las capturas en Instagram o Facebook.</p>
+                <textarea id="captionText" class="form-control" rows="16" spellcheck="false"></textarea>
+                <div class="small text-secondary mt-1" id="captionCount"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-brand" id="captionCopy">📋 Copiar texto</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/site-capture.js" asp-append-version="true"></script>
+    <script src="~/js/social-shots.js" asp-append-version="true"></script>
+    <script>
+        // Carga diferida de miniaturas (una por plantilla) solo cuando entran en pantalla.
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+            if (e.isIntersecting) { const f = e.target; f.src = f.dataset.src; io.unobserve(f); }
+        }), { rootMargin: '300px' });
+        document.querySelectorAll('iframe[data-src]').forEach(f => io.observe(f));
+
+        // Texto para redes: abrir, editar y copiar.
+        (() => {
+            const el = document.getElementById('captionModal'), modal = new bootstrap.Modal(el);
+            const text = document.getElementById('captionText'), count = document.getElementById('captionCount');
+            const copyBtn = document.getElementById('captionCopy');
+            const update = () => count.textContent = `${text.value.length} / 2200 caracteres (límite de Instagram)`;
+            text.addEventListener('input', update);
+            document.addEventListener('click', e => {
+                const b = e.target.closest('[data-caption]');
+                if (!b) return;
+                document.getElementById('captionTitle').textContent = 'Texto para redes · ' + b.dataset.name;
+                text.value = b.dataset.caption;
+                copyBtn.textContent = '📋 Copiar texto';
+                update();
+                modal.show();
+            });
+            copyBtn.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText(text.value); }
+                catch { text.select(); document.execCommand('copy'); }
+                copyBtn.textContent = '✔ Copiado';
+                setTimeout(() => copyBtn.textContent = '📋 Copiar texto', 2000);
+            });
+        })();
+
+        // Precio sugerido: desglose, personalizaciones y propuesta para copiar.
+        (() => {
+            const el = document.getElementById('priceModal'), modal = new bootstrap.Modal(el);
+            const $ = id => document.getElementById(id);
+            const mxn = n => '$' + Math.round(n).toLocaleString('es-MX');
+            const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const mid = u => Math.round((u.Min + u.Max) / 2 / 100) * 100;
+            let cur = null;
+            const total = () => {
+                const picked = [...el.querySelectorAll('[data-up]:checked')].map(i => cur.upsells[+i.dataset.up]);
+                const once = picked.filter(u => !u.Monthly), monthly = picked.filter(u => u.Monthly);
+                const sum = cur.Suggested + once.reduce((a, u) => a + mid(u), 0);
+                $('pmQuote').textContent = mxn(sum) + ' MXN';
+                $('pmMonthly').textContent = monthly.length ? '+ ' + monthly.map(u => u.Name + ': ' + mxn(mid(u)) + '/mes').join(' · ') : '';
+                return { sum, once, monthly };
+            };
+            document.addEventListener('click', e => {
+                const b = e.target.closest('[data-price]');
+                if (!b) return;
+                cur = JSON.parse(b.dataset.price);
+                $('priceTitle').textContent = 'Precio sugerido · ' + cur.name;
+                $('pmTier').textContent = cur.Tier; $('pmTier').style.background = cur.TierColor;
+                $('pmPrice').textContent = mxn(cur.Suggested);
+                $('pmRange').textContent = mxn(cur.Min) + ' – ' + mxn(cur.Max);
+                $('pmDelivery').textContent = cur.Delivery;
+                $('pmWhy').textContent = cur.Justification;
+                $('pmFactors').innerHTML = cur.factors.map(f =>
+                    '<tr><td><strong>' + esc(f.Label) + '</strong><br><span class="small text-secondary">' + esc(f.Detail) + '</span></td><td>' + (f.Amount < 0 ? '−' : '+') + mxn(Math.abs(f.Amount)) + '</td></tr>').join('');
+                $('pmTotal').textContent = mxn(cur.Suggested);
+                $('pmUpsells').innerHTML = cur.upsells.map((u, i) =>
+                    '<label class="pm-upsell"><input class="form-check-input" type="checkbox" data-up="' + i + '"><span>' + esc(u.Name) + '<small>' + esc(u.Detail) + '</small></span><b>' + mxn(u.Min) + ' – ' + mxn(u.Max) + (u.Monthly ? '/mes' : '') + '</b></label>').join('');
+                $('pmCopy').textContent = '📋 Copiar propuesta';
+                total();
+                modal.show();
+            });
+            el.addEventListener('change', e => { if (e.target.matches('[data-up]')) total(); });
+            $('pmCopy').addEventListener('click', async () => {
+                const t = total();
+                const lines = [
+                    'Propuesta: sitio web «' + cur.name.split(' · ')[1] + '» (' + cur.Tier + ')', '',
+                    'Diseño y desarrollo del sitio: ' + mxn(cur.Suggested) + ' MXN',
+                    ...t.once.map(u => u.Name + ': ' + mxn(mid(u)) + ' MXN'),
+                    '', 'Total: ' + mxn(t.sum) + ' MXN + IVA',
+                    ...t.monthly.map(u => u.Name + ': ' + mxn(mid(u)) + ' MXN al mes (opcional)'),
+                    'Entrega estimada: ' + cur.Delivery + '.', '', 'Incluye:',
+                    ...cur.factors.filter(f => f.Amount > 0).map(f => '• ' + f.Label + ': ' + f.Detail),
+                ];
+                const text = lines.join('\n');
+                try { await navigator.clipboard.writeText(text); }
+                catch { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+                $('pmCopy').textContent = '✔ Copiada';
+            });
+        })();
+
+        // Filtro por estilo o por colección ("Hechas con skills").
+        const applyFilter = btn => {
+            document.querySelectorAll('#styleFilter button').forEach(b => b.className = 'btn btn-sm btn-light');
+            btn.className = 'btn btn-sm btn-brand';
+            const style = btn.dataset.style, col = btn.dataset.collection;
+            document.querySelectorAll('#tplGrid > [data-style]').forEach(c =>
+                c.classList.toggle('d-none', col ? c.dataset.collection !== col : (!!style && c.dataset.style !== style)));
+            try { sessionStorage.setItem('tplFilter', col ? 'c:' + col : 's:' + (style || '')); } catch { }
+        };
+        document.querySelectorAll('#styleFilter button').forEach(btn => btn.addEventListener('click', () => applyFilter(btn)));
+        try {
+            const saved = sessionStorage.getItem('tplFilter');
+            const btn = saved && (saved.startsWith('c:')
+                ? document.querySelector(`#styleFilter [data-collection="${saved.slice(2)}"]`)
+                : document.querySelector(`#styleFilter [data-style="${saved.slice(2)}"]`));
+            if (btn) applyFilter(btn);
+        } catch { }
+    </script>
+}

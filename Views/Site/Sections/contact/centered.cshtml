@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-centered @Model.AltClass">
+    <div class="container text-center">
+        @Model.Head("Contacto", "Conversemos", c.Cta.BandText, true)
+        @if (Model.MailLink != null) { <a class="co-big" href="@Model.MailLink">@c.Email</a> }
+        @if (Model.PhoneLink != null) { <a class="co-big sm" href="@Model.PhoneLink">@c.Phone</a> }
+        @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <p class="co-addr"><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></p> }
+        @if (Model.Hours.Any())
+        {
+            <ul class="co-hours-inline">@foreach (var h in Model.Hours) { <li><strong>@h.Days</strong> @h.Time</li> }</ul>
+        }
+        <div class="mt-4">@Model.PrimaryButton()</div>
+        @Model.SocialList("justify-content-center mt-4")
+    </div>
+</section>

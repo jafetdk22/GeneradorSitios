@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d15-about" id="perfil"><h2>@Model.Title("about", "La cocina")</h2>@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</section>

@@ -1,0 +1,6 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d12-hero"><svg class="d12-route" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path d="M40 440 C 260 440, 260 120, 520 160 S 860 420, 1160 70" pathLength="100" /></svg>
+    <span class="d12-pin d12-a">A</span><span class="d12-pin d12-b">B</span><span class="d12-truck" aria-hidden="true">🚚</span>
+    <div class="d12-hero-t"><p>@c.Profession</p><h1>@Model.HeroTitle</h1><a class="k-btn" href="#cotizar">@c.Cta.PrimaryText</a></div></section>

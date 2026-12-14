@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-split @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="sk-split-media">
+                    <img src="@Model.SecondaryImage" alt="" />
+                    @if (c.YearsOfExperience is > 0) { <div class="sk-split-badge"><strong>@c.YearsOfExperience+</strong> años</div> }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                @Model.Head("Habilidades", "Preparación y especialidad")
+                @foreach (var s in c.Skills)
+                {
+                    <div class="sk-bar-label"><span>@s.Name</span><span>@s.Level%</span></div>
+                    <div class="sk-bar thin mb-3"><span style="width:@(s.Level)%"></span></div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

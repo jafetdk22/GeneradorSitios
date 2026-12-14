@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var highlights = (c.Skills.Count > 0 ? c.Skills.Select(s => s.Name) : c.Services.Select(s => s.Title)).Take(4).ToList(); }
+<section id="perfil" class="sec sg-collage @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="sg-cl-media">
+                    <img class="sg-cl-a" src="@Model.ProfileImage" alt="@c.Name" />
+                    <img class="sg-cl-b" src="@Model.SecondaryImage" alt="" loading="lazy" />
+                    @if (c.YearsOfExperience is > 0) { <span class="sg-cl-years"><strong>@c.YearsOfExperience+</strong> años</span> }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                @Model.Head("Perfil profesional", c.Name, c.Profession)
+                <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+                @if (highlights.Count > 0)
+                {
+                    <ul class="checks two">@foreach (var h in highlights) { <li>@Model.Icon("check", 20) @h</li> }</ul>
+                }
+            </div>
+        </div>
+    </div>
+</section>

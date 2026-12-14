@@ -1,0 +1,12 @@
+@model SiteRenderModel
+<form class="contact-form" data-contact-form data-wa="@Model.WhatsAppDigits" data-mail="@Model.Client.Email" novalidate>
+    <div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="cf-nombre">Nombre</label><input class="form-control" id="cf-nombre" name="nombre" required /></div>
+        <div class="col-md-6"><label class="form-label" for="cf-tel">Teléfono</label><input class="form-control" id="cf-tel" name="telefono" type="tel" /></div>
+        <div class="col-12"><label class="form-label" for="cf-msg">¿En qué podemos ayudarle?</label><textarea class="form-control" id="cf-msg" name="mensaje" rows="4" required></textarea></div>
+        <div class="col-12">
+            <button class="btn-x w-100" type="submit">Enviar mensaje</button>
+            <small class="form-note">Al enviar se abrirá @(Model.WhatsAppDigits != null ? "WhatsApp" : "su correo") con su mensaje.</small>
+        </div>
+    </div>
+</form>

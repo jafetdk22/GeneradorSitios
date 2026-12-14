@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(3); var pics = new List<string> { Model.CoverImage, g.Count > 0 ? g[0].Url : Model.SecondaryImage, Model.SecondaryImage }; }
+<section class="hero sg-hero sg-triptych">
+    <div class="container">
+        <div class="sg-tp-head text-center">
+            <span class="hero-eyebrow sg-in">@c.Profession</span>
+            <h1 class="hero-title sg-in">@Model.HeroTitle</h1>
+            <p class="hero-lead mx-auto sg-in">@c.Description</p>
+            <div class="hero-actions justify-content-center sg-in">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+        </div>
+        <div class="sg-tp-row sg-in">
+            @for (var i = 0; i < 3; i++) { <figure class="sg-tp-@i"><img src="@pics[i]" alt="" /></figure> }
+        </div>
+    </div>
+</section>

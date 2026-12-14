@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6); }
+<section id="galeria" class="sec ga-polaroid @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Detrás de cada caso", null, true)
+        <div class="ga-pol">
+            @foreach (var img in g)
+            {
+                <figure class="ga-pol-item"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /><figcaption>@(string.IsNullOrWhiteSpace(img.Caption) ? c.DisplayBrand : img.Caption)</figcaption></figure>
+            }
+        </div>
+    </div>
+</section>

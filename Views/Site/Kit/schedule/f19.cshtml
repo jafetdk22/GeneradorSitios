@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d19-day"><h2>@Model.Title("schedule", "Un día con nosotros")</h2><ol><li><span>☀</span><b>Llegada y desayuno</b></li><li><span>🎨</span><b>Juego y estimulación</b></li><li><span>🍲</span><b>Comida nutritiva</b></li><li><span>🌙</span><b>Siesta</b></li><li><span>🎈</span><b>Juego al aire libre</b></li><li><span>🏡</span><b>¡A casa!</b></li></ol><dl>@foreach (var h in Model.Hours) { <div><dt>@h.Days</dt><dd>@h.Time</dd></div> }</dl></section>

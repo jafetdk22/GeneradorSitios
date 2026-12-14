@@ -1,0 +1,917 @@
+[
+  {
+    "id": "c01",
+    "name": "Ópera Prima",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Intro con contador, foto a pantalla completa con barras de cine y servicios que avanzan en horizontal.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Arquitectos",
+      "Asesores financieros"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:mask",
+      "about:manifesto",
+      "services:horizontal",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#1a1410",
+      "secondary": "#2a221b",
+      "accent": "#d4b072"
+    }
+  },
+  {
+    "id": "c02",
+    "name": "Plano Secuencia",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. La fotografía crece desde una ventana hasta llenar la pantalla mientras el titular se disuelve.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Diseñadores",
+      "Agencias",
+      "Consultores"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:window",
+      "services:stack",
+      "about:portrait",
+      "skills:counters",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#0f1a24",
+      "secondary": "#16242f",
+      "accent": "#ff6a3d"
+    }
+  },
+  {
+    "id": "c03",
+    "name": "Polvo de Estrellas",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Campo de partículas 3D que reacciona al cursor y al scroll, con cifras que cuentan.",
+    "recommendedFor": [
+      "Ingenieros",
+      "Consultores",
+      "Agencias",
+      "Auditores"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:split",
+      "hero:particles",
+      "services:hover",
+      "skills:counters",
+      "experience:draw",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0a1030",
+      "secondary": "#111a3d",
+      "accent": "#7cc4ff"
+    }
+  },
+  {
+    "id": "c04",
+    "name": "Claroscuro",
+    "style": "Elegante",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Pantalla dividida que se abre con una cortina, manifiesto que se ilumina palabra por palabra.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Médicos",
+      "Odontólogos",
+      "Terapeutas"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:split",
+      "about:manifesto",
+      "services:stack",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1b1512",
+      "secondary": "#261e19",
+      "accent": "#c8a27a"
+    }
+  },
+  {
+    "id": "c05",
+    "name": "Travelling",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Nombre gigante en movimiento con retrato que se inclina con el cursor.",
+    "recommendedFor": [
+      "Coaches",
+      "Diseñadores",
+      "Agencias",
+      "Nutriólogos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:split",
+      "hero:marquee",
+      "services:hover",
+      "about:portrait",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1d1027",
+      "secondary": "#27163a",
+      "accent": "#f5c04a"
+    }
+  },
+  {
+    "id": "c06",
+    "name": "Contraplano",
+    "style": "Editorial",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Papel cálido, titulares de revista, imagen que se revela y servicios en lista con imagen flotante.",
+    "recommendedFor": [
+      "Abogados",
+      "Consultores",
+      "Arquitectos",
+      "Coaches"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:split",
+      "about:portrait",
+      "services:hover",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#2a2017",
+      "secondary": "#efe6d6",
+      "accent": "#b6452c"
+    }
+  },
+  {
+    "id": "c07",
+    "name": "Noche Americana",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Foto a pantalla completa con barras de cine, tarjetas que se apilan y créditos finales.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Arquitectos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:mask",
+      "services:stack",
+      "about:manifesto",
+      "experience:draw",
+      "gallery:reel",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Gloock",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#08121c",
+      "secondary": "#0f1e2b",
+      "accent": "#e0b25b"
+    }
+  },
+  {
+    "id": "c08",
+    "name": "Gran Angular",
+    "style": "Corporativo",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. La fotografía se expande desde una ventana, servicios en horizontal y trayectoria que se dibuja.",
+    "recommendedFor": [
+      "Contadores",
+      "Despachos",
+      "Consultores",
+      "Auditores"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:window",
+      "services:horizontal",
+      "about:portrait",
+      "experience:draw",
+      "skills:counters",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Sora",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0b1d33",
+      "secondary": "#112a46",
+      "accent": "#3ad6c5"
+    }
+  },
+  {
+    "id": "c09",
+    "name": "Celuloide",
+    "style": "Clásico",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Tira de película, papel antiguo y créditos que suben como al final de una función.",
+    "recommendedFor": [
+      "Notarios",
+      "Abogados",
+      "Contadores",
+      "Despachos"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:mask",
+      "about:manifesto",
+      "services:stack",
+      "gallery:reel",
+      "experience:draw",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Libre Caslon Text",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#2b2219",
+      "secondary": "#efe5d2",
+      "accent": "#8e5a2a"
+    }
+  },
+  {
+    "id": "c10",
+    "name": "Primer Plano",
+    "style": "Profesional",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Retrato protagonista con nombre en movimiento, especialidades en cifras y contacto editorial.",
+    "recommendedFor": [
+      "Médicos",
+      "Psicólogos",
+      "Nutriólogos",
+      "Odontólogos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:marquee",
+      "about:manifesto",
+      "services:hover",
+      "skills:counters",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#13261f",
+      "secondary": "#1a332a",
+      "accent": "#f2a65a"
+    }
+  },
+  {
+    "id": "c11",
+    "name": "Cámara Lenta",
+    "style": "Minimalista",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Pantalla dividida y mucho silencio visual; cada bloque aparece con calma.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Diseñadores",
+      "Psicólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:split",
+      "about:manifesto",
+      "services:hover",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Hanken Grotesk",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#1b1b1b",
+      "secondary": "#ecebe7",
+      "accent": "#d4492c"
+    }
+  },
+  {
+    "id": "c12",
+    "name": "Montaje",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Partículas 3D, servicios en horizontal y galería en tira de película.",
+    "recommendedFor": [
+      "Agencias",
+      "Coaches",
+      "Consultores",
+      "Ingenieros"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:particles",
+      "services:horizontal",
+      "about:portrait",
+      "skills:counters",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#16112b",
+      "secondary": "#20193d",
+      "accent": "#ff7ab6"
+    }
+  },
+  {
+    "id": "c13",
+    "name": "Fotograma",
+    "style": "Elegante",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. La foto se abre desde una ventana redondeada, títulos en cursiva y galería en columnas con parallax.",
+    "recommendedFor": [
+      "Odontólogos",
+      "Clínicas",
+      "Médicos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:window",
+      "about:manifesto",
+      "services:stack",
+      "gallery:parallax",
+      "experience:draw",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1a1716",
+      "secondary": "#26211e",
+      "accent": "#e3b18f"
+    }
+  },
+  {
+    "id": "c14",
+    "name": "Neón Noir",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Campo de partículas, nombre en movimiento y foco de luz que sigue al cursor.",
+    "recommendedFor": [
+      "Ingenieros",
+      "Agencias",
+      "Auditores",
+      "Asesores financieros"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:split",
+      "hero:particles",
+      "about:manifesto",
+      "services:hover",
+      "experience:draw",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Space Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#070b14",
+      "secondary": "#0e1424",
+      "accent": "#22e3d3"
+    }
+  },
+  {
+    "id": "c15",
+    "name": "Horizonte Rojo",
+    "style": "Ejecutivo",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Barras de cine, servicios en horizontal y una llamada final a pantalla completa.",
+    "recommendedFor": [
+      "Consultores",
+      "Asesores financieros",
+      "Despachos",
+      "Auditores"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:split",
+      "hero:mask",
+      "services:horizontal",
+      "about:portrait",
+      "experience:draw",
+      "skills:counters",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1c0f0d",
+      "secondary": "#2a1613",
+      "accent": "#ff4d2e"
+    }
+  },
+  {
+    "id": "c16",
+    "name": "Luz de Estudio",
+    "style": "Institucional",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Papel claro, pantalla dividida y tarjetas que se apilan con orden.",
+    "recommendedFor": [
+      "Clínicas",
+      "Despachos",
+      "Contadores",
+      "Notarios"
+    ],
+    "layout": [
+      "nav:overlay",
+      "hero:split",
+      "services:stack",
+      "about:portrait",
+      "experience:draw",
+      "skills:counters",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#13315c",
+      "secondary": "#e9eef5",
+      "accent": "#00a3a3"
+    }
+  },
+  {
+    "id": "c17",
+    "name": "Corte Final",
+    "style": "Editorial",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Nombre gigante en movimiento, manifiesto que se ilumina y créditos finales.",
+    "recommendedFor": [
+      "Abogados",
+      "Coaches",
+      "Consultores",
+      "Diseñadores"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:marquee",
+      "about:manifesto",
+      "services:stack",
+      "gallery:reel",
+      "experience:draw",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Newsreader",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#161410",
+      "secondary": "#221e18",
+      "accent": "#e8c37a"
+    }
+  },
+  {
+    "id": "c18",
+    "name": "Atardecer",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Ventana que se expande sobre tonos cálidos, servicios con imagen flotante y galería en columnas.",
+    "recommendedFor": [
+      "Nutriólogos",
+      "Terapeutas",
+      "Coaches",
+      "Diseñadores"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:split",
+      "hero:window",
+      "about:portrait",
+      "services:hover",
+      "skills:counters",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#2a1410",
+      "secondary": "#3a1c15",
+      "accent": "#ffb259"
+    }
+  },
+  {
+    "id": "c19",
+    "name": "Blanco y Negro",
+    "style": "Minimalista",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Contraste puro: foto con barras de cine, índice de servicios y tira de película.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Abogados",
+      "Consultores"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:mask",
+      "about:manifesto",
+      "services:hover",
+      "experience:draw",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Hanken Grotesk",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#111111",
+      "secondary": "#1b1b1b",
+      "accent": "#f2f2f2"
+    }
+  },
+  {
+    "id": "c20",
+    "name": "Gran Estreno",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "cinema",
+    "description": "Experiencia cinematográfica con scroll suave y animación GSAP. Partículas doradas, tarjetas que se apilan, foco de luz y créditos de cierre.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Arquitectos",
+      "Odontólogos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:particles",
+      "about:manifesto",
+      "services:stack",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#0e0b08",
+      "secondary": "#1a1510",
+      "accent": "#e6c27a"
+    }
+  }
+]

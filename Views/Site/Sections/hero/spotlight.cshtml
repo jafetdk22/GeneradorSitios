@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-spotlight tone">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <div class="sp-photo"><span class="sp-ring r1"></span><span class="sp-ring r2"></span><img src="@Model.ProfileImage" alt="@c.Name" /></div>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <span class="hero-eyebrow">@c.Name · @c.Profession</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+                @Model.SocialList("mt-4")
+            </div>
+        </div>
+    </div>
+</section>

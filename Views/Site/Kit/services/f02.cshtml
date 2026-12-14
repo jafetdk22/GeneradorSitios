@@ -1,0 +1,6 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d2-slides" id="servicios" aria-label="@Model.Label("services")">
+    @for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <article class="d2-slide"><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /><div class="d2-slide-card"><span>@((i + 1).ToString("00")) / @c.Services.Count.ToString("00")</span><h2>@s.Title</h2><p>@s.Description</p><a href="#reservar" data-pick="@s.Title">Reservar este tratamiento</a></div></article> }
+</section>

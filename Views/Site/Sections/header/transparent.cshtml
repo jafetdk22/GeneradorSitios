@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="hd hd-transparent" data-scroll-solid>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            @await Html.PartialAsync("~/Views/Site/Shared/_Brand.cshtml", Model)
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main" aria-controls="nav-main" aria-expanded="false" aria-label="Abrir menú">@Model.Icon("menu")</button>
+            <div class="collapse navbar-collapse" id="nav-main">
+                <ul class="navbar-nav ms-auto align-items-lg-center">@Model.NavLinks()</ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">@Model.PrimaryButton("btn-sm")</div>
+            </div>
+        </div>
+    </nav>
+</header>

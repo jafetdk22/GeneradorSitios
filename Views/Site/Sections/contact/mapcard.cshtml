@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-map @Model.AltClass">
+    <div class="container">
+        <div class="co-map-panel">
+            <div class="co-map-art" aria-hidden="true"><span class="co-pin">@Model.Icon("pin", 34)</span></div>
+            <div class="co-map-card">
+                @Model.Head("Contacto", "Visítenos")
+                @await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)
+                @await Html.PartialAsync("~/Views/Site/Shared/_Hours.cshtml", Model)
+                <div class="hero-actions mt-3">
+                    @Model.PrimaryButton()
+                    @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <a class="btn-y" href="@Model.MapHref" target="_blank" rel="noopener">Cómo llegar</a> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

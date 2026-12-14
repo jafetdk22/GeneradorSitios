@@ -1,0 +1,78 @@
+@model ClientSite
+@{
+    var errors = ViewBag.Errors as List<string> ?? new();
+    var count = Model.Images.Count;
+    var roles = Enum.GetValues<ImageRole>();
+    string RoleLabel(ImageRole r) => r switch
+    {
+        ImageRole.Perfil => "Fotografía del profesionista",
+        ImageRole.Portada => "Portada principal",
+        ImageRole.Servicio => "Servicios",
+        ImageRole.Instalaciones => "Instalaciones",
+        ImageRole.Galeria => "Galería profesional",
+        _ => "Complementaria"
+    };
+}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <div class="me-auto">
+        <strong>@count / @ImageStorage.MaxImages imágenes</strong>
+        @if (count < ImageStorage.MinImages)
+        {
+            <span class="badge text-bg-warning ms-1">Faltan @(ImageStorage.MinImages - count) para generar</span>
+        }
+        else
+        {
+            <span class="badge text-bg-success ms-1">Listo para generar</span>
+        }
+    </div>
+</div>
+
+@foreach (var e in errors)
+{
+    <div class="alert alert-warning py-1 small mb-2">@e</div>
+}
+
+@if (count < ImageStorage.MaxImages)
+{
+    <div class="upload-box mb-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-7">
+                <label class="form-label small mb-1">Archivos (JPG, PNG, WEBP · máx. 6 MB c/u)</label>
+                <input type="file" id="imgFiles" class="form-control" accept="image/*" multiple />
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small mb-1">Uso de la imagen</label>
+                <select id="imgRole" class="form-select">
+                    @foreach (var r in roles) { <option value="@r">@RoleLabel(r)</option> }
+                </select>
+            </div>
+        </div>
+        <button type="button" class="btn btn-brand btn-sm mt-2" data-img-upload>Cargar imágenes</button>
+    </div>
+}
+
+<div class="row g-3">
+    @foreach (var img in Model.Images.OrderBy(i => i.Order))
+    {
+        <div class="col-6 col-md-4">
+            <div class="img-card" data-image-id="@img.Id">
+                <img src="/uploads/@Model.Id/@img.FileName" alt="@img.Caption" loading="lazy" />
+                <div class="p-2">
+                    <select class="form-select form-select-sm mb-1" data-img-field="role">
+                        @foreach (var r in roles) { <option value="@r" selected="@(r == img.Role)">@RoleLabel(r)</option> }
+                    </select>
+                    <input class="form-control form-control-sm mb-2" data-img-field="caption" value="@img.Caption" placeholder="Pie de foto (opcional)" />
+                    <div class="d-flex gap-1">
+                        <button type="button" class="btn btn-light btn-sm" data-img-move="-1" title="Mover antes">←</button>
+                        <button type="button" class="btn btn-light btn-sm" data-img-move="1" title="Mover después">→</button>
+                        <label class="btn btn-light btn-sm mb-0 ms-auto" title="Reemplazar">
+                            Reemplazar<input type="file" accept="image/*" class="d-none" data-img-replace />
+                        </label>
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-img-delete title="Eliminar">✕</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<p class="form-text mt-3 mb-0">Sugerencia: 1 fotografía de perfil, 1 portada y el resto para servicios, instalaciones y galería. Las plantillas toman cada imagen según su uso.</p>

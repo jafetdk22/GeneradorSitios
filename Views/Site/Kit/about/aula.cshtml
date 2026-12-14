@@ -1,0 +1,9 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec" id="perfil">
+    <div class="k-wrap k-au-about">
+        <div data-reveal><header class="k-head"><p class="k-kicker">@Model.Label("about")</p><h2 class="k-title">@Model.Title("about", "Por qué aprender aquí")</h2></header>@foreach (var p in Model.BioParagraphs) { <p class="k-text">@p</p> }</div>
+        <ul class="k-au-perks">@for (var i = 0; i < c.Skills.Count; i++) { <li style="--n:@i" data-reveal><b>@c.Skills[i].Level%</b><span>@c.Skills[i].Name</span></li> }</ul>
+    </div>
+</section>

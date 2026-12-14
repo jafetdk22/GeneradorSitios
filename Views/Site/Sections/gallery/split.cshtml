@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(4).Take(4).ToList(); }
+<section id="galeria" class="sec ga-split @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-4">
+                @Model.Head("Galería", "Espacios pensados para usted", "Instalaciones cómodas, equipo profesional y atención personalizada en cada visita.")
+                @Model.PrimaryButton()
+            </div>
+            <div class="col-lg-8">
+                <div class="ga-split-grid">
+                    @foreach (var img in g) { <figure class="ga-item"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /></figure> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

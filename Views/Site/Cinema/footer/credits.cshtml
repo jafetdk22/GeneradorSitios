@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<footer class="cn-foot cn-credits">
+    <div class="cn-wrap">
+        <dl class="cn-credits-roll" data-credits>
+            <div><dt>Una producción de</dt><dd>@c.DisplayBrand</dd></div>
+            <div><dt>Dirección</dt><dd>@c.Name</dd></div>
+            <div><dt>Especialidad</dt><dd>@c.Profession</dd></div>
+            @foreach (var s in c.Services.Take(4)) { <div><dt>Servicio</dt><dd>@s.Title</dd></div> }
+            @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <div><dt>Locación</dt><dd>@Model.FullAddress</dd></div> }
+            @if (Model.MailLink != null) { <div><dt>Contacto</dt><dd><a href="@Model.MailLink">@c.Email</a></dd></div> }
+        </dl>
+        <p class="cn-credits-brand" aria-hidden="true">@c.DisplayBrand</p>
+        @if (c.Footer.ShowSocial) { @Model.SocialList("cn-social") }
+        <div class="cn-foot-bottom">
+            <span>© @c.Footer.Year @c.DisplayBrand. @c.Footer.CopyrightText</span>
+            <span class="cn-foot-legal">
+                @foreach (var l in c.Footer.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text))) { <a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a> }
+                @if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice)) { <a href="#cn-privacy" data-dialog="cn-privacy">Aviso de privacidad</a> }
+            </span>
+            @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperName)) { <span>Sitio desarrollado por @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperUrl)) { <a href="@c.Footer.DeveloperUrl" target="_blank" rel="noopener">@c.Footer.DeveloperName</a> } else { @c.Footer.DeveloperName }</span> }
+        </div>
+    </div>
+</footer>

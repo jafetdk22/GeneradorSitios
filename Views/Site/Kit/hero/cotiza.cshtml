@@ -1,0 +1,33 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var svc = c.Services.ToList(); var types = Model.Opt("tipos", "Casa", "Departamento", "Oficina", "Local comercial"); var freq = Model.Opt("frecuencia", "Una sola vez", "Semanal", "Quincenal", "Mensual"); var unit = Model.Opt("unidad", "m²")[0]; var range = Model.Opt("rango", "20", "1000", "80"); }
+<section class="k-hero-cotiza" id="cotizar">
+    <div class="k-wrap k-ct-grid">
+        <div class="k-ct-text">
+            <p class="k-pill">@c.Profession</p>
+            <h1 class="k-h1">@Model.HeroTitle</h1>
+            <p class="k-lead">@c.Description</p>
+            <ul class="k-ct-trust">@foreach (var s in c.Skills.Take(4)) { <li>@Model.Icon("shield", 18) @s.Name</li> }</ul>
+        </div>
+        <form class="k-quote" data-quote data-unit="@unit" aria-labelledby="k-q-t">
+            <div class="k-q-head"><h2 id="k-q-t">@Model.Title("quote", "Cotiza en 3 pasos")</h2><div class="k-q-progress" aria-hidden="true"><span data-progress></span></div><p class="k-q-step" data-step-label>Paso 1 de 3</p></div>
+            <fieldset class="k-q-panel" data-step="1"><legend>¿Qué necesitas?</legend>
+                <div class="k-q-options">@for (var i = 0; i < svc.Count; i++) { <label class="k-opt k-opt-tile"><input type="radio" name="servicio" value="@svc[i].Title" @(i == 0 ? "checked" : "") /><span>@Model.Icon(svc[i].Icon, 26)<b>@svc[i].Title</b></span></label> }</div>
+            </fieldset>
+            <fieldset class="k-q-panel" data-step="2"><legend>Cuéntanos del lugar</legend>
+                <label class="k-field"><span>@Model.Title("type", "Tipo de espacio")</span><select name="tipo">@foreach (var t in types) { <option>@t</option> }</select></label>
+                <label class="k-field"><span>@Model.Title("size", "Tamaño aproximado")</span><input type="range" name="tamano" min="@range[0]" max="@range[1]" value="@range[2]" step="1" data-size /><output data-size-out>@range[2] @unit</output></label>
+                <div class="k-field"><span>@Model.Title("freq", "Frecuencia")</span><div class="k-chips">@for (var i = 0; i < freq.Count; i++) { <label class="k-opt k-opt-chip"><input type="radio" name="frecuencia" value="@freq[i]" @(i == 0 ? "checked" : "") /><span>@freq[i]</span></label> }</div></div>
+            </fieldset>
+            <fieldset class="k-q-panel" data-step="3"><legend>¿Dónde y cuándo?</legend>
+                <label class="k-field"><span>Colonia o ciudad</span><input name="zona" autocomplete="address-level2" /></label>
+                <label class="k-field"><span>Fecha deseada</span><input name="fecha" type="date" /></label>
+                <label class="k-field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label>
+                <p class="k-q-sum" data-summary aria-live="polite"></p>
+            </fieldset>
+            <p class="k-error" role="alert" hidden>Escribe tu nombre para enviar la cotización.</p>
+            <div class="k-q-nav"><button type="button" class="k-btn k-btn-ghost" data-prev>Atrás</button><button type="button" class="k-btn" data-next>Siguiente @Model.Icon("arrow", 18)</button><button type="submit" class="k-btn" data-send>@Model.Icon("whatsapp", 18) Recibir cotización</button></div>
+        </form>
+    </div>
+</section>

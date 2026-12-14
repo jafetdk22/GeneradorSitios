@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(5).Take(5).ToList(); }
+<section id="galeria" class="sec ga-mosaic @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Momentos y espacios")
+        <div class="ga-mos ga-mos-@g.Count">
+            @foreach (var img in g)
+            {
+                <figure class="ga-item"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /></figure>
+            }
+        </div>
+    </div>
+</section>

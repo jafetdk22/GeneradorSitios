@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="hd hd-minimal">
+    <div class="container d-flex align-items-center">
+        <a class="hm-brand" href="#top">@c.DisplayBrand</a>
+        <button class="hm-toggle ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#nav-overlay" aria-controls="nav-overlay">
+            <span>Menú</span> @Model.Icon("menu")
+        </button>
+    </div>
+</header>
+<div class="offcanvas offcanvas-top hm-overlay" tabindex="-1" id="nav-overlay" aria-label="Menú">
+    <div class="offcanvas-header container">
+        <span class="hm-brand">@c.DisplayBrand</span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body container">
+        <ul class="hm-links">@Model.NavLinks("", "hm-link")</ul>
+        <div class="hm-meta">
+            @if (Model.MailLink != null) { <a href="@Model.MailLink">@c.Email</a> }
+            @if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@c.Phone</a> }
+            @Model.SocialList()
+        </div>
+    </div>
+</div>

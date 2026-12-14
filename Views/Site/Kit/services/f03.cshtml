@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d3-board" id="servicios"><h2>@Model.Title("services", "La carta")</h2>
+    <table><tbody>@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <tr data-reveal><th scope="row">@s.Title</th><td>@s.Description</td><td><a href="#reservar" data-pick="@s.Title">Quiero este →</a></td></tr> }</tbody></table></section>

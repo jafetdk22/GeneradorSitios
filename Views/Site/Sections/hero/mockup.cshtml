@@ -1,0 +1,24 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-mockup pattern-bg">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <span class="hero-eyebrow">@c.Profession</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-7">
+                <div class="mk-wrap">
+                    <div class="mk-browser">
+                        <div class="mk-bar"><i></i><i></i><i></i><span>@c.DisplayBrand</span></div>
+                        <img src="@Model.CoverImage" alt="@c.DisplayBrand" />
+                    </div>
+                    <div class="mk-phone"><img src="@Model.ProfileImage" alt="@c.Name" /><span>@c.Name</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

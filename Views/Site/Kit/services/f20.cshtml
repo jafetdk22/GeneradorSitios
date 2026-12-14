@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d20-signs" id="servicios"><h2>@Model.Title("services", "Cursos")</h2><div class="d20-sg">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <a class="d20-sign d20-sh@(i % 4)" href="#inscripcion" data-pick="@s.Title" data-reveal><span class="d20-shape" aria-hidden="true"><b>@(i + 1)</b></span><strong>@s.Title</strong><small>@s.Description</small></a> }</div></section>

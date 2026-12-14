@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(2); }
+<section id="galeria" class="sec ga-duo @Model.AltClass">
+    <div class="container">
+        <div class="row g-4 align-items-end">
+            <div class="col-lg-7"><figure class="ga-item ga-duo-a"><img src="@g[0].Url" alt="@g[0].Caption" loading="lazy" data-lightbox /></figure></div>
+            <div class="col-lg-5">
+                @Model.Head("Galería", "Espacios y momentos", "Un vistazo a la forma en que trabajamos y al lugar donde le atendemos.")
+                <figure class="ga-item ga-duo-b"><img src="@(g.Count > 1 ? g[1].Url : g[0].Url)" alt="" loading="lazy" data-lightbox /></figure>
+            </div>
+        </div>
+        @if (g.Count > 2)
+        {
+            <div class="row g-3 mt-1">
+                @foreach (var img in g.Skip(2).Take(4)) { <div class="col-6 col-md-3"><figure class="ga-item ga-duo-s"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /></figure></div> }
+            </div>
+        }
+    </div>
+</section>

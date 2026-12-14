@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6).ToList(); }
+<section id="galeria" class="cn-sec cn-drag">
+    <div class="cn-wrap"><header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("gallery")</p>
+    <h2 class="cn-title" data-split>@Model.Title("gallery", "Arrastra y descubre")</h2>
+</header></div>
+    <div class="cn-drag-view" data-drag tabindex="0" aria-label="Galería: desliza o arrastra para ver más">
+        <div class="cn-drag-track">
+            @for (var i = 0; i < g.Count; i++) { <figure class="cn-drag-item" style="--r:@((i % 3 - 1) * 2)deg"><img src="@g[i].Url" alt="@g[i].Caption" loading="lazy" draggable="false" data-lightbox /></figure> }
+        </div>
+    </div>
+</section>

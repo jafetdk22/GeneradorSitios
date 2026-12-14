@@ -1,0 +1,6 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d6-hero"><img src="@Model.CoverImage" alt="" /><div class="d6-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>@Model.HeroTitle</h1><p class="d6-coord">@c.Profession — @c.City</p>
+    <form class="d6-search" data-jump-search role="search"><input type="search" aria-label="Buscar propiedades" placeholder="@Model.Title("search", "Colonia, recámaras…")" /><button type="submit">→</button></form></section>

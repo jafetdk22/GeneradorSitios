@@ -1,0 +1,9 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var items = Model.NavItems.ToList(); var half = (items.Count + 1) / 2; }
+<header class="cn-nav cn-nav-split">
+    <nav class="cn-split-l" aria-label="Secciones">@foreach (var it in items.Take(half)) { <a href="#@it.Anchor">@it.Label</a> }</nav>
+    <a class="cn-brand cn-brand-center" href="#top"><span class="cn-brand-name">@c.DisplayBrand</span></a>
+    <nav class="cn-split-r" aria-label="Más secciones">@foreach (var it in items.Skip(half)) { <a href="#@it.Anchor">@it.Label</a> }<a class="cn-split-cta" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget)>@c.Cta.PrimaryText</a></nav>
+</header>

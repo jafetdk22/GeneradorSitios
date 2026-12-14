@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-centered pattern-bg">
+    <div class="container text-center">
+        @Model.Monogram("mono-hero")
+        <span class="hero-eyebrow d-block">@c.DisplayBrand · @c.Profession</span>
+        <h1 class="hero-title mx-auto">@Model.HeroTitle</h1>
+        <p class="hero-lead mx-auto">@c.Description</p>
+        <div class="hero-actions justify-content-center">@Model.PrimaryButton() @Model.SecondaryButton("on-dark")</div>
+        @if (Model.Stats.Any())
+        {
+            <div class="hr-stats">
+                @foreach (var s in Model.Stats) { <div><strong>@s.Value</strong><span>@s.Label</span></div> }
+            </div>
+        }
+    </div>
+</section>

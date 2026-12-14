@@ -1,0 +1,13 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<div class="cn-intro cn-intro-leader" aria-hidden="true">
+    <svg class="cn-leader" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" class="cn-leader-ring" />
+        <circle cx="100" cy="100" r="70" class="cn-leader-ring" />
+        <line x1="100" y1="0" x2="100" y2="200" /><line x1="0" y1="100" x2="200" y2="100" />
+        <circle cx="100" cy="100" r="92" class="cn-leader-sweep" pathLength="100" />
+        <text x="100" y="100" data-leader>3</text>
+    </svg>
+    <div class="cn-intro-brand">@c.DisplayBrand</div>
+</div>

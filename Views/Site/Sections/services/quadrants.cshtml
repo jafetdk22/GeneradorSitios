@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var main = c.Services.Take(4).ToList(); var rest = c.Services.Skip(4).ToList(); }
+<section id="servicios" class="sec sv-quadrants @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Nuestras áreas de práctica")
+        <div class="sv-q-grid sv-q-@main.Count">
+            @for (var i = 0; i < main.Count; i++)
+            {
+                var s = main[i];
+                <article class="sv-q q@(i % 4)">
+                    <span class="sv-q-num">@((i + 1).ToString("00"))</span>
+                    @Model.Icon(s.Icon, 40)
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                </article>
+            }
+        </div>
+        @if (rest.Count > 0)
+        {
+            <ul class="checks two mt-4">@foreach (var s in rest) { <li>@Model.Icon("check", 20) <span><strong>@s.Title.</strong> @s.Description</span></li> }</ul>
+        }
+    </div>
+</section>

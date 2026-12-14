@@ -1,0 +1,9 @@
+@model SiteRenderModel
+@if (Model.Hours.Any())
+{
+    <table class="hours">
+        <tbody>
+            @foreach (var h in Model.Hours) { <tr><th scope="row">@h.Days</th><td>@h.Time</td></tr> }
+        </tbody>
+    </table>
+}

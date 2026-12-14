@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var f = c.Footer; }
+<footer class="ft sg-ftled">
+    <div class="container">
+        <div class="sg-fl-row">
+            <div class="sg-fl-brand"><strong>@c.DisplayBrand</strong><span>@c.Profession</span></div>
+            <ul class="sg-fl-nav">@Model.NavLinks("", "")</ul>
+            @if (f.ShowSocial) { @Model.SocialList() }
+        </div>
+        @if (f.ShowContact)
+        {
+            <div class="sg-fl-contact">
+                @if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@c.Phone</a> }
+                @if (Model.MailLink != null) { <a href="@Model.MailLink">@c.Email</a> }
+                @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <span>@Model.FullAddress</span> }
+            </div>
+        }
+        @await Html.PartialAsync("~/Views/Site/Shared/_FooterBottom.cshtml", Model)
+    </div>
+</footer>

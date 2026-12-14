@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(4); }
+<section id="galeria" class="sec ga-carousel @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Conozca nuestras instalaciones", null, true)
+        <div id="gaCarousel" class="carousel slide ga-car" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @for (var i = 0; i < g.Count; i++) { <button type="button" data-bs-target="#gaCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-label="Imagen @(i + 1)"></button> }
+            </div>
+            <div class="carousel-inner">
+                @for (var i = 0; i < g.Count; i++)
+                {
+                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                        <img src="@g[i].Url" class="d-block w-100" alt="@g[i].Caption" />
+                        @if (!string.IsNullOrWhiteSpace(g[i].Caption)) { <div class="carousel-caption"><p>@g[i].Caption</p></div> }
+                    </div>
+                }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#gaCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#gaCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>
+        </div>
+    </div>
+</section>

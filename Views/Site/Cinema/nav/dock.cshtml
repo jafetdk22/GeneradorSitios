@@ -1,0 +1,10 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="cn-nav cn-nav-dock">
+    <a class="cn-brand" href="#top"><span class="cn-mono">@Model.Initials</span><span class="cn-brand-name">@c.DisplayBrand</span></a>
+    <nav class="cn-dock" aria-label="Principal">
+        @foreach (var it in Model.NavItems) { <a href="#@it.Anchor">@it.Label</a> }
+        <a class="cn-dock-cta" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget)>@c.Cta.PrimaryText</a>
+    </nav>
+</header>

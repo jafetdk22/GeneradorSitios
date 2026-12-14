@@ -1,0 +1,647 @@
+[
+  {
+    "id": "s01",
+    "name": "Torre Alta",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "inmobiliaria",
+    "description": "Scroll inmersivo. La cámara atraviesa tres escenas con el scroll: exterior, plano en perspectiva e interior. Incluye texto que se enfoca al bajar, servicios en recorrido horizontal, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Inmobiliarias",
+      "Desarrolladoras",
+      "Arquitectos",
+      "Hoteles"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:dive",
+      "about:focus",
+      "services:horizontal",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Desarrollos",
+      "gallery": "Recorrido"
+    },
+    "titles": {
+      "services": "Espacios que se viven",
+      "gallery": "Entra y recórrelo"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#0e1726",
+      "secondary": "#e9edf2",
+      "accent": "#9b7bff"
+    }
+  },
+  {
+    "id": "s02",
+    "name": "Tueste",
+    "style": "Elegante",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "cafeteria",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, carta con línea de puntos, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Cafeterías",
+      "Tostadurías",
+      "Panaderías",
+      "Brunch"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:lockup",
+      "about:focus",
+      "services:menu",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "services": "Menú",
+      "gallery": "La barra",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "La carta",
+      "gallery": "Un día en la barra"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#1b120d",
+      "secondary": "#f2e8dc",
+      "accent": "#e0a458"
+    }
+  },
+  {
+    "id": "s03",
+    "name": "Espejo",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "detallado",
+    "description": "Scroll inmersivo. La cámara atraviesa tres escenas con el scroll: exterior, plano en perspectiva e interior. Incluye texto que se enfoca al bajar, tarjetas apiladas, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Detallado automotriz",
+      "Talleres",
+      "Agencias de autos",
+      "Car wash"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:dock",
+      "hero:dive",
+      "about:focus",
+      "services:stack",
+      "skills:counters",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "gallery": "Antes y después"
+    },
+    "titles": {
+      "services": "Brillo de agencia",
+      "gallery": "Cada detalle cuenta"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0b0d12",
+      "secondary": "#151922",
+      "accent": "#33d1ff"
+    }
+  },
+  {
+    "id": "s04",
+    "name": "Sonrisa",
+    "style": "Profesional",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "dental",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, lista con imagen que sigue al cursor, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Clínicas dentales",
+      "Ortodoncistas",
+      "Estética",
+      "Consultorios"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:lockup",
+      "about:focus",
+      "services:hover",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "services": "Tratamientos"
+    },
+    "titles": {
+      "services": "Sonríe sin esconderte",
+      "gallery": "Nuestra clínica"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#123c5a",
+      "secondary": "#eef4f8",
+      "accent": "#2fb6c9"
+    }
+  },
+  {
+    "id": "s05",
+    "name": "Navaja",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "barberia",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, tarjetas con inclinación 3D, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Barberías",
+      "Estéticas",
+      "Tatuajes",
+      "Salones"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:lockup",
+      "about:focus",
+      "services:tilt",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Cortes"
+    },
+    "titles": {
+      "services": "Corte, barba y ritual",
+      "gallery": "La silla"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#111111",
+      "secondary": "#1b1b1b",
+      "accent": "#d4b072"
+    }
+  },
+  {
+    "id": "s06",
+    "name": "Horno 450",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "pizzeria",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, carta con línea de puntos, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Pizzerías",
+      "Restaurantes",
+      "Trattorias",
+      "Panaderías"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:lockup",
+      "about:focus",
+      "services:menu",
+      "skills:marquee",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "services": "Menú",
+      "contact": "Pide ya"
+    },
+    "titles": {
+      "services": "Recién salidas del horno",
+      "gallery": "Fuego y masa"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Gloock",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1d0f0a",
+      "secondary": "#2a1810",
+      "accent": "#ff5a36"
+    }
+  },
+  {
+    "id": "s07",
+    "name": "Veredicto",
+    "style": "Ejecutivo",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "abogado",
+    "description": "Scroll inmersivo. La cámara atraviesa tres escenas con el scroll: exterior, plano en perspectiva e interior. Incluye texto que se enfoca al bajar, tarjetas apiladas, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Consultores"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:overlay",
+      "hero:dive",
+      "about:focus",
+      "services:stack",
+      "skills:counters",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Áreas"
+    },
+    "titles": {
+      "services": "Defensa que da tranquilidad",
+      "gallery": "El despacho"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#141821",
+      "secondary": "#e7e3dc",
+      "accent": "#c8a45c"
+    }
+  },
+  {
+    "id": "s08",
+    "name": "Cremoso",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "heladeria",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, tarjetas con inclinación 3D, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Heladerías",
+      "Paleterías",
+      "Postres",
+      "Cafeterías"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:lockup",
+      "about:focus",
+      "services:tilt",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "services": "Sabores"
+    },
+    "titles": {
+      "services": "Sabores de la semana",
+      "gallery": "Cucharada a cucharada"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "vivid",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#e2458f",
+      "secondary": "#fff0f6",
+      "accent": "#ffe066"
+    }
+  },
+  {
+    "id": "s09",
+    "name": "Smash",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "hamburgueseria",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, servicios en recorrido horizontal, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Hamburgueserías",
+      "Comida rápida",
+      "Food trucks",
+      "Bares"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:dock",
+      "hero:lockup",
+      "about:focus",
+      "services:horizontal",
+      "skills:marquee",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Menú",
+      "contact": "Pide ya"
+    },
+    "titles": {
+      "services": "Directo de la plancha",
+      "gallery": "Hechas al momento"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#120606",
+      "secondary": "#1c0b0b",
+      "accent": "#ffd21f"
+    }
+  },
+  {
+    "id": "s10",
+    "name": "Huella",
+    "style": "Profesional",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "petshop",
+    "description": "Scroll inmersivo. La cámara atraviesa tres escenas con el scroll: exterior, plano en perspectiva e interior. Incluye texto que se enfoca al bajar, lista con imagen que sigue al cursor, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Pet shops",
+      "Veterinarias",
+      "Estéticas caninas",
+      "Guarderías"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:dive",
+      "about:focus",
+      "services:hover",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "services": "Servicios"
+    },
+    "titles": {
+      "services": "Consentidos como en casa",
+      "gallery": "Clientes peludos"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#1a2b3c",
+      "secondary": "#f4efe7",
+      "accent": "#ff7a59"
+    }
+  },
+  {
+    "id": "s11",
+    "name": "Bahía",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "hotel",
+    "description": "Scroll inmersivo. La cámara atraviesa tres escenas con el scroll: exterior, plano en perspectiva e interior. Incluye texto que se enfoca al bajar, servicios en recorrido horizontal, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Hoteles",
+      "Casas de huéspedes",
+      "Spas",
+      "Restaurantes"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:dive",
+      "about:focus",
+      "services:horizontal",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Experiencias",
+      "contact": "Reservas"
+    },
+    "titles": {
+      "services": "Días que no se olvidan",
+      "gallery": "Entra a tu habitación"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#0c2a35",
+      "secondary": "#e8f3f3",
+      "accent": "#f2b880"
+    }
+  },
+  {
+    "id": "s12",
+    "name": "Forja",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "scroll",
+    "demoProfile": "gimnasio",
+    "description": "Scroll inmersivo. La marca se parte en dos con el producto en medio; al bajar, las palabras se abren y la foto llena la pantalla. Incluye texto que se enfoca al bajar, tarjetas apiladas, galería con zoom de profundidad.",
+    "recommendedFor": [
+      "Gimnasios",
+      "Estudios de yoga",
+      "Entrenadores",
+      "Box"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:dock",
+      "hero:lockup",
+      "about:focus",
+      "services:stack",
+      "skills:counters",
+      "gallery:zoom",
+      "cta:steps",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "services": "Programas"
+    },
+    "titles": {
+      "services": "Entrena con método",
+      "gallery": "El piso de pesas"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#111111",
+      "secondary": "#1b1b1b",
+      "accent": "#ff3b1f"
+    }
+  }
+]

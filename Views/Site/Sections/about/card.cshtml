@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="perfil" class="sec ab-card" style="background-image:url('@Model.SecondaryImage')">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-lg-7 col-xl-6">
+                <div class="ab-card-box card-x">
+                    @Model.Head("Quiénes somos", c.DisplayBrand)
+                    <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+                    <div class="d-flex align-items-center gap-3 mt-4">
+                        <img class="ab-card-avatar" src="@Model.ProfileImage" alt="@c.Name" />
+                        <div><strong>@c.Name</strong><div class="text-muted-x small">@c.Profession</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

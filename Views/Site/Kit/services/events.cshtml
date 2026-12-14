@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var pk = c.Services.ToList(); var extras = Model.Opt("extras", "DJ y audio", "Fotografía", "Mesa de postres", "Decoración floral"); }
+<section class="k-sec" id="servicios">
+    <div class="k-wrap">
+        <header class="k-head k-head-c"><p class="k-kicker">@Model.Label("services")</p><h2 class="k-title">@Model.Title("services", "Elige tu paquete")</h2></header>
+        <form class="k-events" data-events>
+            <div class="k-ev-packs">@for (var i = 0; i < pk.Count; i++) { <label class="k-ev-pack" data-reveal><input type="radio" name="paquete" value="@pk[i].Title" @(i == Math.Min(1, pk.Count - 1) ? "checked" : "") /><span class="k-ev-card"><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /><b>@pk[i].Title</b><small>@pk[i].Description</small>@if (i == 1) { <em>Más elegido</em> }</span></label> }</div>
+            <div class="k-ev-config">
+                <label class="k-field"><span>Número de invitados: <output data-guests-out>120</output></span><input type="range" name="invitados" min="10" max="600" step="10" value="120" data-guests /></label>
+                <label class="k-field"><span>Fecha del evento</span><input type="date" name="fecha" /></label>
+                <div class="k-field k-field-full"><span>Agrega extras</span><div class="k-chips">@foreach (var x in extras) { <label class="k-opt k-opt-chip"><input type="checkbox" name="extras" value="@x" /><span>@x</span></label> }</div></div>
+                <label class="k-field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label>
+                <p class="k-ev-sum" data-summary aria-live="polite"></p>
+                <p class="k-error" role="alert" hidden>Escribe tu nombre para enviar la solicitud.</p>
+                <button class="k-btn k-btn-block" type="submit">@Model.Icon("whatsapp", 18) Consultar disponibilidad</button>
+            </div>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec sg-copanel @Model.AltClass">
+    <div class="container">
+        <div class="sg-cp-wrap">
+            <div class="sg-cp-dark">
+                @Model.Head("Contacto", "Hablemos de su caso", c.Cta.BandText)
+                @await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)
+                @await Html.PartialAsync("~/Views/Site/Shared/_Hours.cshtml", Model)
+                @Model.SocialList("mt-4")
+            </div>
+            <div class="sg-cp-form">
+                <h3 class="h4 mb-4">Envíenos un mensaje</h3>
+                @await Html.PartialAsync("~/Views/Site/Shared/_ContactForm.cshtml", Model)
+            </div>
+        </div>
+    </div>
+</section>

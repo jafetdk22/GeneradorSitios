@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec ex-alt @Model.AltClass">
+    <div class="container">
+        @Model.Head("Trayectoria", "Una carrera construida con constancia", null, true)
+        <div class="ex-alt-line">
+            @for (var i = 0; i < c.Experience.Count; i++)
+            {
+                var e = c.Experience[i];
+                <div class="ex-alt-item @(i % 2 == 0 ? "left" : "right")">
+                    <div class="card-x">
+                        <span class="ex-period">@e.Period</span>
+                        <h3>@e.Role</h3>
+                        @if (!string.IsNullOrWhiteSpace(e.Organization)) { <div class="ex-org">@e.Organization</div> }
+                        @if (!string.IsNullOrWhiteSpace(e.Description)) { <p>@e.Description</p> }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

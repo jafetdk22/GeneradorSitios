@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-tiles @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Áreas de atención")
+        <div class="row g-3">
+            @for (var i = 0; i < c.Services.Count; i++)
+            {
+                var s = c.Services[i];
+                <div class="col-sm-6 col-lg-@(c.Services.Count % 3 == 0 || c.Services.Count > 4 ? "4" : "6")">
+                    <article class="sv-tile" style="background-image:url('@Model.ServiceImage(i)')">
+                        <div class="sv-tile-body">
+                            <span>@Model.Icon(s.Icon, 26)</span>
+                            <h3>@s.Title</h3>
+                            <p>@s.Description</p>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var items = c.Services.Select(s => s.Title).Take(6).ToList(); if (items.Count == 0) { items.Add(c.Profession); } }
+<section class="cta sg-marquee">
+    <div class="sg-mq-track" aria-hidden="true">
+        @for (var r = 0; r < 2; r++)
+        {
+            <div class="sg-mq-group">@foreach (var it in items) { <span>@it</span><span class="sg-mq-dot">✦</span> }</div>
+        }
+    </div>
+    <div class="container text-center">
+        <h2 class="ct-title mx-auto">@c.Cta.BandTitle</h2>
+        @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="lead-text mx-auto">@c.Cta.BandText</p> }
+        <div class="hero-actions justify-content-center mt-4">@Model.PrimaryButton()</div>
+    </div>
+</section>

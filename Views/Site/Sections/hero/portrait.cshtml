@@ -1,0 +1,13 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-portrait">
+    <div class="container text-center">
+        <div class="hr-portrait-photo"><img src="@Model.ProfileImage" alt="@c.Name" /></div>
+        <h1 class="hero-title">@c.Name</h1>
+        <span class="hero-eyebrow d-block">@c.Profession</span>
+        <p class="hero-lead mx-auto">@Model.HeroTitle</p>
+        <div class="hero-actions justify-content-center">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+        @Model.SocialList("justify-content-center mt-4")
+    </div>
+</section>

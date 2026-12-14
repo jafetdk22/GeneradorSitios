@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d10-contact" id="contacto"><h2>@Model.Title("contact", "Atención 24 h")</h2><ul>@if (Model.PhoneLink != null) { <li><a href="@Model.PhoneLink">@c.Phone</a></li> }
+@if (Model.WhatsAppLink != null) { <li><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+@if (Model.MailLink != null) { <li><a href="@Model.MailLink">@c.Email</a></li> }
+@if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul></section>

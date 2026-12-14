@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sg-grid @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Cómo podemos ayudarle", c.Description)
+        <div class="sg-gr-cells">
+            @for (var i = 0; i < c.Services.Count; i++)
+            {
+                var s = c.Services[i];
+                <article class="sg-gr-cell">
+                    <div class="sg-gr-top"><span class="sg-gr-n">@((i + 1).ToString("00"))</span>@Model.Icon(s.Icon, 24)</div>
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

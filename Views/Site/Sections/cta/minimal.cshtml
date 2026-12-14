@@ -1,0 +1,9 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-minimal @Model.AltClass">
+    <div class="container text-center">
+        <h2 class="ct-title mx-auto">@c.Cta.BandTitle</h2>
+        <a class="link-arrow big" href="@Model.PrimaryCtaHref" target="@(Model.PrimaryCtaIsExternal ? "_blank" : null)">@c.Cta.PrimaryText @Model.Icon("arrow", 26)</a>
+    </div>
+</section>

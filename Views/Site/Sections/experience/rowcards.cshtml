@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec sg-rowcards @Model.AltClass">
+    <div class="container">
+        @Model.Head("Trayectoria", "Experiencia profesional")
+        <div class="sg-rc-row">
+            @foreach (var e in c.Experience)
+            {
+                <article class="card-x sg-rc-card">
+                    <span class="sg-rc-period">@e.Period</span>
+                    <h3>@e.Role</h3>
+                    @if (!string.IsNullOrWhiteSpace(e.Organization)) { <div class="sg-rc-org">@e.Organization</div> }
+                    @if (!string.IsNullOrWhiteSpace(e.Description)) { <p>@e.Description</p> }
+                </article>
+            }
+        </div>
+    </div>
+</section>

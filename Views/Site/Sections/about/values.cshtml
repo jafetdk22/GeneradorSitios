@@ -1,0 +1,35 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{
+    var pillars = new List<(string Icon, string Title, string Text)>
+    {
+        ("award", "Experiencia", c.YearsOfExperience is > 0 ? $"{c.YearsOfExperience}+ años de trayectoria profesional" : "Trayectoria profesional comprobable"),
+        ("target", "Especialidad", c.Profession),
+        ("pin", "Atención", string.IsNullOrWhiteSpace(c.City) ? "Atención personalizada" : $"Atención personalizada en {c.City}"),
+    };
+}
+<section id="perfil" class="sec ab-values @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                @Model.Head("Perfil", c.Name, c.Profession)
+                <div class="ab-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div>
+            </div>
+            <div class="col-lg-7">
+                <div class="vl-grid">
+                    @for (var i = 0; i < pillars.Count; i++)
+                    {
+                        <div class="vl-item card-x">
+                            <span class="vl-num">@((i + 1).ToString("00"))</span>
+                            <span class="ico-badge">@Model.Icon(pillars[i].Icon, 26)</span>
+                            <h3>@pillars[i].Title</h3>
+                            <p>@pillars[i].Text</p>
+                        </div>
+                    }
+                    <img class="vl-photo" src="@Model.ProfileImage" alt="@c.Name" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

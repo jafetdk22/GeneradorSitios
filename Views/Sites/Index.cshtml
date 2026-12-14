@@ -1,0 +1,74 @@
+@model IReadOnlyList<GeneratedSite>
+@{
+    ViewData["Title"] = "Sitios generados";
+    var catalog = (ITemplateCatalog)ViewBag.Catalog;
+}
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Sitios generados</h1>
+        <p class="text-secondary mb-0">
+            Cada sitio se guarda con el nombre del cliente en <code class="text-break">@ViewBag.Root</code>.
+            Ábrelo con «Editar» para cambiar datos, imágenes, colores o plantilla y vuelve a generarlo.
+        </p>
+    </div>
+</div>
+
+<div class="panel mb-4">
+    <form asp-action="Import" method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+        <div class="col-md-8">
+            <label class="form-label" for="zip">Importar un sitio (.zip creado con este generador) para volver a editarlo</label>
+            <input class="form-control" type="file" id="zip" name="zip" accept=".zip" required />
+        </div>
+        <div class="col-md-4"><button class="btn btn-outline-brand w-100">Importar y editar</button></div>
+    </form>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state text-center p-5">
+        <div class="h4 mb-2">Todavía no hay sitios generados</div>
+        <p class="text-secondary mb-0">Genera el sitio de un cliente y aparecerá aquí con su nombre.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var s in Model)
+        {
+            var t = catalog.Get(s.TemplateId);
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="client-card h-100">
+                    <a class="thumb" href="/sitios/@s.Folder/index.html" target="_blank" aria-label="Ver sitio de @s.Brand">
+                        <iframe src="/sitios/@s.Folder/index.html" loading="lazy" tabindex="-1" title="@s.Brand"></iframe>
+                    </a>
+                    <div class="p-3">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <code class="small">@s.Folder/</code>
+                            <span class="badge text-bg-light ms-auto">@t.Id · @t.Name</span>
+                        </div>
+                        <h2 class="h5 mb-0">@s.Brand</h2>
+                        <div class="text-secondary small mb-3">
+                            @s.Profession · generado el @s.GeneratedAt.ToString("dd/MM/yyyy HH:mm")
+                            @if (!s.ClientExists) { <span class="badge text-bg-warning ms-1">cliente no registrado</span> }
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <form asp-action="Edit" method="post">
+                                <input type="hidden" name="folder" value="@s.Folder" />
+                                <button class="btn btn-sm btn-brand">@(s.ClientExists ? "Editar" : "Recuperar y editar")</button>
+                            </form>
+                            <a class="btn btn-sm btn-outline-secondary" href="/sitios/@s.Folder/index.html" target="_blank">Ver sitio</a>
+                            @if (s.ClientExists)
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Clients" asp-action="Video" asp-route-id="@s.ClientId">🎬 Video</a>
+                            }
+                            @if (s.HasZip)
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Download" asp-route-folder="@s.Folder">⬇ ZIP</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

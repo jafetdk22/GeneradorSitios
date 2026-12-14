@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-ribbons @Model.AltClass">
+    <div class="container">
+        @Model.Head("Habilidades", "Fortalezas profesionales")
+        <div class="sk-rb-list">
+            @for (var i = 0; i < c.Skills.Count; i++)
+            {
+                var s = c.Skills[i];
+                <div class="sk-rb" style="--w:@(Math.Max(s.Level, 35))%; --o:@((1 - i * 0.12).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))">
+                    <span>@s.Name</span><b>@s.Level%</b>
+                </div>
+            }
+        </div>
+    </div>
+</section>

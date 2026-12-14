@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<footer class="d15-foot"><p><span>© @c.Footer.Year @c.DisplayBrand</span>@foreach (var l in c.Footer.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text))) { <a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a> }@if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice)) { <a href="#k-privacy" data-dialog="k-privacy">Aviso de privacidad</a> }@if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperName)) { <span>Sitio por @c.Footer.DeveloperName</span> }</p></footer>

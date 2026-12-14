@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-stats-hero">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-eyebrow">@c.DisplayBrand</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hr-stat-grid">
+                    <div class="hr-stat-photo"><img src="@Model.ProfileImage" alt="@c.Name" /><span>@c.Name<small>@c.Profession</small></span></div>
+                    @foreach (var s in Model.Stats.Take(3)) { <div class="hr-stat"><strong>@s.Value</strong><span>@s.Label</span></div> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var f = c.Footer; }
+<footer class="ft ft-stacked">
+    <div class="container">
+        <div class="ft-st-row">
+            <div class="ft-brand">@Model.Monogram() <span><strong>@c.DisplayBrand</strong><small>@c.Profession</small></span></div>
+            <ul class="ft-inline">@Model.NavLinks("", "")</ul>
+        </div>
+        <div class="ft-st-row">
+            @if (f.ShowContact)
+            {
+                <div class="ft-contact-inline">
+                    @if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@Model.Icon("phone", 16) @c.Phone</a> }
+                    @if (Model.MailLink != null) { <a href="@Model.MailLink">@Model.Icon("mail", 16) @c.Email</a> }
+                    @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <span>@Model.Icon("pin", 16) @Model.FullAddress</span> }
+                </div>
+            }
+            @if (f.ShowSocial) { @Model.SocialList() }
+        </div>
+        @await Html.PartialAsync("~/Views/Site/Shared/_FooterBottom.cshtml", Model)
+    </div>
+</footer>

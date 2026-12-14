@@ -1,0 +1,24 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var f = c.Footer; }
+<footer class="ft ft-ctacard">
+    <div class="container">
+        <div class="ft-cc-card">
+            <div><h2 class="ft-cc-title">@c.Cta.BandTitle</h2><p class="mb-0">@c.Cta.BandText</p></div>
+            @Model.PrimaryButton()
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="ft-brand">@Model.Monogram() <strong>@c.DisplayBrand</strong></div>
+                <p class="ft-desc">@c.Description</p>
+            </div>
+            <div class="col-6 col-lg-3"><h4>Secciones</h4><ul class="ft-links">@Model.NavLinks("", "")</ul></div>
+            <div class="col-6 col-lg-4">
+                @if (f.ShowContact) { <h4>Contacto</h4>@await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model) }
+                @if (f.ShowSocial) { @Model.SocialList("mt-3") }
+            </div>
+        </div>
+        @await Html.PartialAsync("~/Views/Site/Shared/_FooterBottom.cshtml", Model)
+    </div>
+</footer>

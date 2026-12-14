@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var f = c.Footer; }
+<footer class="ft sg-invite">
+    <div class="container">
+        <div class="sg-iv-top">
+            <p class="sg-iv-kicker">¿Listo para empezar?</p>
+            <a class="sg-iv-link" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget)>@c.Cta.PrimaryText @Model.Icon("arrow", 30)</a>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-4"><div class="ft-brand">@Model.Monogram() <strong>@c.DisplayBrand</strong></div>@if (f.ShowSocial) { <div class="mt-3">@Model.SocialList()</div> }</div>
+            <div class="col-6 col-lg-3"><h4>Navegación</h4><ul class="ft-links">@Model.NavLinks("", "")</ul></div>
+            @if (f.ShowContact) { <div class="col-lg-5"><h4>Contacto</h4>@await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)</div> }
+        </div>
+        @await Html.PartialAsync("~/Views/Site/Shared/_FooterBottom.cshtml", Model)
+    </div>
+</footer>

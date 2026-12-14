@@ -1,0 +1,71 @@
+@model SiteRenderModel
+@{
+    // Vista base del motor "kit": sitios funcionales por giro (agenda, vitrina, cotizador,
+    // eventos y escuela). Compone, en el orden de la plantilla, Views/Site/Kit/{tipo}/{variante}.cshtml.
+    // Sin dependencias externas: kit.js añade los widgets (reservas, filtros, cotizador…) y los
+    // envía por WhatsApp o correo. Sin JavaScript, todo el contenido y los contactos siguen visibles.
+    Layout = null;
+    var c = Model.Client;
+    var blocks = Model.Template.Blocks.ToList();
+    var kit = Model.Template.Kit ?? "booking";
+    // Diseño propio: si la plantilla usa variantes con su mismo Id (p. ej. "hero:f01"), tiene una
+    // composición exclusiva y no hereda la piel genérica de su estructura (data-kit="custom").
+    var bespoke = blocks.Any(b => b.Variant == Model.Template.Id.ToLowerInvariant());
+    var n = 0;
+}
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@c.DisplayBrand · @c.Profession</title>
+    <meta name="description" content="@c.Description" />
+    <meta property="og:title" content="@c.DisplayBrand" />
+    <meta property="og:description" content="@c.Description" />
+    <meta property="og:image" content="@Model.CoverImage" />
+    <meta name="theme-color" content="@c.Design.PrimaryColor" />
+    <meta name="generator" content="Generador de Sitios · plantilla funcional @Model.Template.Id" />
+    <script>document.documentElement.className = 'js';</script>
+    @if (Model.GoogleFontsUrl is string fonts)
+    {
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="@fonts" />
+    }
+    <link rel="stylesheet" href="@Model.KitCss" />
+    <style>@Html.Raw(Model.CssVariables)</style>
+</head>
+<body class="k" id="top" data-kit="@(bespoke ? "custom" : kit)" data-design="@Model.Template.Id" data-template="@Model.Template.Id" data-wa="@Model.WhatsAppDigits" data-mail="@c.Email" data-brand="@c.DisplayBrand">
+    <a class="k-skip" href="#contenido">Saltar al contenido</a>
+    @foreach (var b in blocks.Where(b => b.Kind == "header"))
+    {
+        @await Html.PartialAsync($"~/Views/Site/Kit/header/{b.Variant}.cshtml", Model)
+    }
+    <main id="contenido">
+        @foreach (var b in blocks.Where(b => b.Kind is not "header" and not "footer"))
+        {
+            if (Model.SectionInfoHas(b.Kind) && !Model.HasData(b.Kind)) { continue; }
+            if (Model.SectionInfoHas(b.Kind)) { n++; }
+            Model.SectionNumber = n;
+            @await Html.PartialAsync($"~/Views/Site/Kit/{b.Kind}/{b.Variant}.cshtml", Model)
+        }
+    </main>
+    @foreach (var b in blocks.Where(b => b.Kind == "footer"))
+    {
+        @await Html.PartialAsync($"~/Views/Site/Kit/footer/{b.Variant}.cshtml", Model)
+    }
+    @if (Model.WhatsAppLink is string wa)
+    {
+        <a class="k-wa" href="@wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">@Model.Icon("whatsapp", 26)</a>
+    }
+    @if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice))
+    {
+        <dialog class="k-dialog" id="k-privacy" aria-labelledby="k-privacy-t">
+            <div class="k-dialog-head"><h2 id="k-privacy-t">Aviso de privacidad</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+            <div class="k-dialog-body">@foreach (var p in c.Footer.PrivacyNotice.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@p</p> }</div>
+        </dialog>
+    }
+    <dialog class="k-lightbox" id="k-lightbox" aria-label="Imagen ampliada"><button type="button" data-close aria-label="Cerrar">×</button><img alt="" /></dialog>
+    <script src="@Model.KitJs" defer></script>
+</body>
+</html>

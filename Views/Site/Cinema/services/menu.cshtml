@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="cn-sec cn-hoverlist cn-menu-sec">
+    <div class="cn-wrap">
+        <header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("services")</p>
+    <h2 class="cn-title" data-split>@Model.Title("services", "La carta")</h2>
+</header>
+        <ol class="cn-menu-items">
+            @for (var i = 0; i < c.Services.Count; i++)
+            {
+                var s = c.Services[i];
+                <li class="cn-hl-row cn-mi" data-img="@Model.ServiceImage(i)" data-reveal>
+                    <div class="cn-mi-top"><h3>@s.Title</h3><span class="cn-mi-dots" aria-hidden="true"></span><span class="cn-mi-mark" aria-hidden="true">✦</span></div>
+                    <p>@s.Description</p>
+                    <figure class="cn-hl-thumb"><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /></figure>
+                </li>
+            }
+        </ol>
+    </div>
+    <figure class="cn-hl-float" aria-hidden="true"><img alt="" /></figure>
+</section>

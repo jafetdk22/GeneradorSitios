@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d8-feat" id="perfil">@for (var i = 0; i < c.Skills.Count; i++) { var s = c.Skills[i]; <div class="d8-stat" data-reveal><b>@s.Level%</b><span>@s.Name</span><i style="--v:@(s.Level / 100.0)"></i></div> }<div class="d8-feat-text">@foreach (var p in Model.BioParagraphs) { <p>@p</p> }</div></section>

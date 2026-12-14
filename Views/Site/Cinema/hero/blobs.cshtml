@@ -1,0 +1,13 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-hero cn-hero-blobs" data-hero>
+    <svg class="cn-goo-defs" aria-hidden="true" width="0" height="0"><filter id="cn-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b" /><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12" /></filter></svg>
+    <div class="cn-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="cn-blob-cursor"></i></div>
+    <div class="cn-wrap cn-hero-inner cn-hero-center">
+        <p class="cn-eyebrow" data-hero-item>@c.Profession</p>
+        <h1 class="cn-display" data-split="hero">@Model.HeroTitle</h1>
+        <p class="cn-lead" data-hero-item>@c.Description</p>
+        <div class="cn-actions cn-actions-center" data-hero-item><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a> <a class="cn-link" href="@Model.SecondaryCtaHref">@c.Cta.SecondaryText</a></div>
+    </div>
+</section>

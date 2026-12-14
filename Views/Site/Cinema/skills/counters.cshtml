@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="cn-sec cn-counters">
+    <div class="cn-wrap">
+        <header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("skills")</p>
+    <h2 class="cn-title" data-split>@Model.Title("skills", "Dominio en cifras")</h2>
+</header>
+        <ul class="cn-ct-grid">
+            @foreach (var s in c.Skills)
+            {
+                <li data-reveal><span class="cn-ct-v"><span data-count>@s.Level</span><small>%</small></span><span class="cn-ct-l">@s.Name</span><span class="cn-ct-bar"><i style="--v:@(s.Level / 100.0)"></i></span></li>
+            }
+        </ul>
+    </div>
+</section>

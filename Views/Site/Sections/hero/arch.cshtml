@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero sg-hero sg-arch">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <span class="hero-eyebrow sg-in">@c.Profession</span>
+                <h1 class="hero-title sg-in">@Model.HeroTitle</h1>
+                <p class="hero-lead sg-in">@c.Description</p>
+                <div class="hero-actions sg-in">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="sg-arch-media sg-in">
+                    <img src="@Model.CoverImage" alt="@c.DisplayBrand" />
+                    @if (c.YearsOfExperience is > 0) { <span class="sg-arch-badge"><strong>@c.YearsOfExperience</strong>años de<br />experiencia</span> }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

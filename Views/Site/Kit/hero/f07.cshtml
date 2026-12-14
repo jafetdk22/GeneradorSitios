@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d7-hero"><p class="d7-brand">@c.DisplayBrand</p><h1>@Model.HeroTitle</h1><figure class="d7-plinth"><img src="@Model.CoverImage" alt="@c.DisplayBrand" /></figure><p class="d7-cap">@c.Description</p></section>

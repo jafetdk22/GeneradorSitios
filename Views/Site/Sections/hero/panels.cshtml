@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-panels">
+    <div class="row g-0">
+        <div class="col-lg-6 hr-panel-text pattern-bg">
+            <div class="hr-panel-inner">
+                @Model.Monogram("mono-hero")
+                <span class="hero-eyebrow d-block">@c.Profession</span>
+                <h1 class="hero-title">@Model.HeroTitle</h1>
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton("on-dark")</div>
+            </div>
+        </div>
+        <div class="col-lg-6 hr-panel-img" style="background-image:url('@Model.CoverImage')" role="img" aria-label="@c.DisplayBrand"></div>
+    </div>
+</section>

@@ -1,0 +1,29 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="cn-sec cn-contact">
+    <div class="cn-wrap cn-contact-grid">
+        <div>
+            <header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("contact")</p>
+    <h2 class="cn-title" data-split>@Model.Title("contact", "Hablemos")</h2>
+</header>
+            @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="cn-lead" data-reveal>@c.Cta.BandText</p> }
+            <dl class="cn-contact-rows">
+                @if (Model.PhoneLink != null) { <div data-reveal><dt>Teléfono</dt><dd><a href="@Model.PhoneLink">@c.Phone</a></dd></div> }
+                @if (Model.WhatsAppLink != null) { <div data-reveal><dt>WhatsApp</dt><dd><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">@c.WhatsApp</a></dd></div> }
+                @if (Model.MailLink != null) { <div data-reveal><dt>Correo</dt><dd><a href="@Model.MailLink">@c.Email</a></dd></div> }
+                @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <div data-reveal><dt>Dirección</dt><dd><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></dd></div> }
+                @foreach (var h in Model.Hours) { <div data-reveal><dt>@h.Days</dt><dd>@h.Time</dd></div> }
+            </dl>
+        </div>
+        <form class="cn-form" data-contact-form data-wa="@Model.WhatsAppDigits" data-mail="@c.Email" novalidate>
+            <div class="cn-field"><input id="cn-nombre" name="nombre" required placeholder=" " autocomplete="name" /><label for="cn-nombre">Nombre</label></div>
+            <div class="cn-field"><input id="cn-tel" name="telefono" type="tel" placeholder=" " autocomplete="tel" /><label for="cn-tel">Teléfono</label></div>
+            <div class="cn-field"><textarea id="cn-msg" name="mensaje" rows="4" required placeholder=" "></textarea><label for="cn-msg">@Model.Title("form", "¿En qué podemos ayudarle?")</label></div>
+            <p class="cn-form-error" role="alert" hidden>Escriba su nombre y su mensaje.</p>
+            <button class="cn-btn" type="submit" data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">Enviar mensaje</span>@Model.Icon("arrow", 18)</button>
+            <p class="cn-form-note">@(Model.WhatsAppDigits != null ? "Al enviar se abrirá WhatsApp con su mensaje." : "Al enviar se abrirá su correo con el mensaje.")</p>
+        </form>
+    </div>
+</section>

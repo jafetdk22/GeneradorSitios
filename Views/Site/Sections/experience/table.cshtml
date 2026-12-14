@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec ex-table @Model.AltClass">
+    <div class="container">
+        @Model.Head("Trayectoria", "Experiencia profesional")
+        <div class="ex-rows">
+            @foreach (var e in c.Experience)
+            {
+                <div class="ex-row">
+                    <div class="ex-period">@e.Period</div>
+                    <div><h3>@e.Role</h3><div class="ex-org">@e.Organization</div></div>
+                    <p>@e.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>

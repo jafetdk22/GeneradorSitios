@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-card-wrap @Model.AltClass">
+    <div class="container">
+        <div class="ct-card text-center">
+            <h2 class="ct-title">@c.Cta.BandTitle</h2>
+            @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="ct-text mx-auto">@c.Cta.BandText</p> }
+            <div class="hero-actions justify-content-center">@Model.PrimaryButton() @Model.SecondaryButton("on-dark", "Ver contacto")</div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var navItems = Model.NavItems.ToList(); }
+<header class="hd hd-numbered">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="hn-brand" href="#top"><span class="hn-name">@c.DisplayBrand</span><span class="hn-sub">@c.Profession</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main" aria-controls="nav-main" aria-expanded="false" aria-label="Abrir menú">@Model.Icon("menu")</button>
+            <div class="collapse navbar-collapse" id="nav-main">
+                <ul class="navbar-nav ms-auto align-items-lg-center hn-nav">
+                    @for (var i = 0; i < navItems.Count; i++)
+                    {
+                        <li class="nav-item"><a class="nav-link" href="#@navItems[i].Anchor"><span class="hn-num">@((i + 1).ToString("00"))</span>@navItems[i].Label</a></li>
+                    }
+                </ul>
+                <div class="ms-lg-4 mt-3 mt-lg-0">@Model.PrimaryButton("btn-sm")</div>
+            </div>
+        </div>
+    </nav>
+</header>

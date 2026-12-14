@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-hero-vitrina">
+    <img class="k-vt-bg" src="@Model.CoverImage" alt="" />
+    <div class="k-wrap k-vt-inner">
+        <p class="k-pill">@c.Profession</p>
+        <h1 class="k-h1">@Model.HeroTitle</h1>
+        <p class="k-lead">@c.Description</p>
+        <form class="k-vt-search" role="search" data-jump-search>
+            <label class="visually-hidden" for="k-q-hero">Buscar</label>
+            <input id="k-q-hero" type="search" placeholder="@Model.Title("search", "¿Qué estás buscando?")" />
+            <button class="k-btn" type="submit">@Model.Icon("arrow", 18) Buscar</button>
+        </form>
+        <ul class="k-vt-badges">@foreach (var s in c.Skills.Take(4)) { <li>@Model.Icon("check", 16) @s.Name</li> }</ul>
+    </div>
+</section>

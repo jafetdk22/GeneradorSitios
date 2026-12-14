@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var f = c.Footer; }
+<footer class="ft ft-bar tone">
+    <div class="container">
+        <div class="ft-bar-row">
+            <strong class="ft-bar-brand">@c.DisplayBrand</strong>
+            <ul class="ft-inline">@Model.NavLinks("", "")</ul>
+            @if (f.ShowSocial) { @Model.SocialList() }
+        </div>
+        @await Html.PartialAsync("~/Views/Site/Shared/_FooterBottom.cshtml", Model)
+    </div>
+</footer>

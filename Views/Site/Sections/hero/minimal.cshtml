@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-minimal">
+    <div class="container">
+        <div class="hr-min-who"><img src="@Model.ProfileImage" alt="@c.Name" /><span>@c.Name — @c.Profession</span></div>
+        <h1 class="hero-title">@Model.HeroTitle</h1>
+        <hr class="hr-min-rule" />
+        <div class="row g-4">
+            <div class="col-lg-6"><p class="hero-lead">@c.Description</p></div>
+            <div class="col-lg-6 d-flex align-items-start justify-content-lg-end gap-4 flex-wrap">
+                <a class="link-arrow" href="@Model.PrimaryCtaHref" target="@(Model.PrimaryCtaIsExternal ? "_blank" : null)">@c.Cta.PrimaryText @Model.Icon("arrow", 18)</a>
+                <a class="link-arrow muted" href="@Model.SecondaryCtaHref">@c.Cta.SecondaryText @Model.Icon("arrow", 18)</a>
+            </div>
+        </div>
+    </div>
+</section>

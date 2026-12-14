@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-stripe">
+    <div class="row g-0">
+        <div class="col-lg-7 ct-st-a">
+            <div class="ct-st-inner">
+                <h2 class="ct-title">@c.Cta.BandTitle</h2>
+                @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="ct-text mb-0">@c.Cta.BandText</p> }
+            </div>
+        </div>
+        <div class="col-lg-5 ct-st-b">
+            <div class="ct-st-inner">
+                <span class="ct-st-label">@(Model.WhatsAppLink != null ? "Escríbanos por WhatsApp" : "Llámenos")</span>
+                @if (Model.WhatsAppLink != null) { <a class="ct-st-big" href="@Model.WhatsAppLink" target="_blank" rel="noopener">@c.WhatsApp</a> }
+                else if (Model.PhoneLink != null) { <a class="ct-st-big" href="@Model.PhoneLink">@c.Phone</a> }
+                else if (Model.MailLink != null) { <a class="ct-st-big" href="@Model.MailLink">@c.Email</a> }
+                <a class="ct-st-link" href="@Model.PrimaryCtaHref" target="@(Model.PrimaryCtaIsExternal ? "_blank" : null)">@c.Cta.PrimaryText →</a>
+            </div>
+        </div>
+    </div>
+</section>

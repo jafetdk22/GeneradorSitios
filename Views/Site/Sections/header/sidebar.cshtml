@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="hd hd-sidebar">
+    <div class="sb-top">
+        <a class="sb-brand" href="#top">
+            <img class="sb-photo" src="@Model.ProfileImage" alt="@c.Name" />
+            <span><strong>@c.DisplayBrand</strong><small>@c.Profession</small></span>
+        </a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main" aria-controls="nav-main" aria-expanded="false" aria-label="Abrir menú">@Model.Icon("menu")</button>
+    </div>
+    <div class="collapse d-lg-block" id="nav-main">
+        <ul class="sb-nav">@Model.NavLinks("", "sb-link")</ul>
+        <div class="sb-foot">
+            @Model.PrimaryButton("w-100 text-center")
+            @Model.SocialList("mt-3")
+        </div>
+    </div>
+</header>

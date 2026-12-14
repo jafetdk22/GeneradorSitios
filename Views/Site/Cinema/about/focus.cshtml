@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{
+    // Texto que pasa de desenfocado a nítido con el scroll; la segunda línea brilla con el acento.
+    var c = Model.Client;
+    var third = c.YearsOfExperience is > 0 ? $"{c.YearsOfExperience} años contigo" : (string.IsNullOrWhiteSpace(c.City) ? "Hecho con detalle" : c.City!);
+}
+<section id="perfil" class="cn-sec cn-focus">
+    <div class="cn-wrap">
+        <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("about")</p>
+        <h2 class="cn-focus-lines">
+            <span data-focus>@c.DisplayBrand</span>
+            <span class="cn-glow" data-focus>@c.Profession</span>
+            <span data-focus>@third</span>
+        </h2>
+        <div class="cn-focus-body">
+            <figure class="cn-focus-photo" data-clip><img src="@Model.ProfileImage" alt="@c.Name" loading="lazy" /></figure>
+            <div class="cn-focus-text" data-reveal>
+                @foreach (var p in Model.BioParagraphs) { <p>@p</p> }
+                <p class="cn-focus-sign">@c.Name</p>
+            </div>
+        </div>
+    </div>
+</section>

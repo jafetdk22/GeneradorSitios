@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-hero cn-hero-marquee" data-hero>
+    <div class="cn-mq-rows" aria-hidden="true">
+        <div class="cn-mq-row" data-mq="-1"><span>@c.DisplayBrand</span><span>@c.DisplayBrand</span><span>@c.DisplayBrand</span></div>
+        <div class="cn-mq-row cn-mq-outline" data-mq="1"><span>@c.Profession</span><span>@c.Profession</span><span>@c.Profession</span></div>
+    </div>
+    <figure class="cn-mq-card" data-tilt><img src="@Model.ProfileImage" alt="@c.Name" fetchpriority="high" /></figure>
+    <div class="cn-wrap cn-mq-text">
+        <h1 class="cn-display cn-display-sm" data-split="hero">@Model.HeroTitle</h1>
+        <div class="cn-actions" data-hero-item><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a></div>
+    </div>
+</section>

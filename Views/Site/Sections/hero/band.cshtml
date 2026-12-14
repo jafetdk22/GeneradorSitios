@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-band">
+    <div class="container">
+        <div class="row g-4 align-items-end mb-4">
+            <div class="col-lg-8">
+                <span class="hero-eyebrow">@c.Profession</span>
+                <h1 class="hero-title mb-0">@Model.HeroTitle</h1>
+            </div>
+            <div class="col-lg-4 text-lg-end"><div class="hero-actions justify-content-lg-end">@Model.PrimaryButton()</div></div>
+        </div>
+    </div>
+    <div class="bd-img" style="background-image:url('@Model.CoverImage')" role="img" aria-label="@c.DisplayBrand"></div>
+    <div class="container">
+        <div class="bd-info">
+            @if (Model.PhoneLink != null) { <div>@Model.Icon("phone", 24)<span><small>Teléfono</small><a href="@Model.PhoneLink">@c.Phone</a></span></div> }
+            @if (Model.Hours.FirstOrDefault() is { } h) { <div>@Model.Icon("clock", 24)<span><small>@h.Days</small>@h.Time</span></div> }
+            @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <div>@Model.Icon("pin", 24)<span><small>Ubicación</small>@(string.IsNullOrWhiteSpace(c.City) ? Model.FullAddress : c.City)</span></div> }
+            <div class="bd-desc">@c.Description</div>
+        </div>
+    </div>
+</section>

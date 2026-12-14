@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{
+    var words = Model.HeroTitle.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var cut = Math.Clamp(words.Length / 2, 1, Math.Max(1, words.Length - 1));
+    var first = string.Join(" ", words.Take(cut));
+    var rest = string.Join(" ", words.Skip(cut));
+}
+<section class="hero sg-hero sg-typeset pattern-bg">
+    <div class="container text-center">
+        <span class="hero-eyebrow sg-in">@c.Profession</span>
+        <h1 class="hero-title sg-ty-title sg-in">@first <span class="sg-ty-pill" aria-hidden="true"><img src="@Model.CoverImage" alt="" /></span> @rest</h1>
+        <p class="hero-lead mx-auto sg-in">@c.Description</p>
+        <div class="hero-actions justify-content-center sg-in">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+    </div>
+</section>

@@ -1,0 +1,991 @@
+[
+  {
+    "id": "n01",
+    "name": "Efervescente",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "bebidas",
+    "description": "Experiencia interactiva para negocios. Burbujas de refresco que suben por la pantalla, esquivan el cursor y estallan en ráfagas al hacer clic.",
+    "recommendedFor": [
+      "Bebidas",
+      "Refresquerías",
+      "Marcas de consumo",
+      "Cafeterías"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:dock",
+      "hero:fizz",
+      "about:manifesto",
+      "services:tilt",
+      "skills:marquee",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Sabores",
+      "skills": "Lo que nos distingue",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Elige tu sabor",
+      "gallery": "Arrastra y antójate",
+      "contact": "Hablemos",
+      "form": "¿Qué se te antoja?",
+      "hint": "Haz clic para soltar burbujas"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "vivid",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#0f5132",
+      "secondary": "#e8f6ea",
+      "accent": "#c6f432"
+    }
+  },
+  {
+    "id": "n02",
+    "name": "Taza Humeante",
+    "style": "Elegante",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "cafeteria",
+    "description": "Experiencia interactiva para negocios. Vapor de café que sube y se mueve con el cursor sobre una taza, y una carta con línea de puntos.",
+    "recommendedFor": [
+      "Cafeterías",
+      "Tostadurías",
+      "Panaderías",
+      "Brunch"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:steam",
+      "about:portrait",
+      "services:menu",
+      "skills:counters",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Menú",
+      "skills": "Lo nuestro",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "La carta",
+      "skills": "Cada taza cuenta",
+      "gallery": "Un día en la barra",
+      "contact": "Ven por un café",
+      "form": "¿Qué te gustaría pedir?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#2b1a12",
+      "secondary": "#f2e8dc",
+      "accent": "#e0a458"
+    }
+  },
+  {
+    "id": "n03",
+    "name": "Función de Medianoche",
+    "style": "Editorial",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "cine",
+    "description": "Experiencia interactiva para negocios. Cuenta regresiva de película, haz de proyector con polvo flotando y créditos al final.",
+    "recommendedFor": [
+      "Cines",
+      "Festivales",
+      "Productoras",
+      "Teatros"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:overlay",
+      "hero:projector",
+      "about:manifesto",
+      "services:horizontal",
+      "experience:draw",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "La sala",
+      "services": "Cartelera",
+      "skills": "La experiencia",
+      "experience": "Historia",
+      "gallery": "Fotogramas",
+      "contact": "Taquilla"
+    },
+    "titles": {
+      "services": "En cartelera",
+      "experience": "Nuestra historia",
+      "gallery": "Detrás de la pantalla",
+      "contact": "Compra tus boletos",
+      "form": "¿Qué función te interesa?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#140a0a",
+      "secondary": "#1e1414",
+      "accent": "#ffcc33"
+    }
+  },
+  {
+    "id": "n04",
+    "name": "Voltaje",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "bar",
+    "description": "Experiencia interactiva para negocios. Letrero de neón que parpadea al encenderse, suelo de rejilla en movimiento y ecualizador.",
+    "recommendedFor": [
+      "Bares",
+      "Antros",
+      "Música en vivo",
+      "Eventos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:dock",
+      "hero:neon",
+      "services:tilt",
+      "skills:marquee",
+      "experience:draw",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "El club",
+      "services": "La noche",
+      "skills": "El ambiente",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Reservas"
+    },
+    "titles": {
+      "services": "Lo que pasa aquí",
+      "experience": "Cómo empezó todo",
+      "gallery": "Noches que no olvidas",
+      "contact": "Aparta tu mesa",
+      "form": "¿Para cuántas personas?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#12051f",
+      "secondary": "#1c0b2d",
+      "accent": "#ff2bd6"
+    }
+  },
+  {
+    "id": "n05",
+    "name": "Hierro",
+    "style": "Ejecutivo",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "gimnasio",
+    "description": "Experiencia interactiva para negocios. Tipografía gigante que entra desde los lados y se inclina con la velocidad del scroll.",
+    "recommendedFor": [
+      "Gimnasios",
+      "Crossfit",
+      "Entrenadores",
+      "Artes marciales"
+    ],
+    "layout": [
+      "nav:overlay",
+      "hero:kinetic",
+      "services:stack",
+      "skills:counters",
+      "experience:draw",
+      "gallery:drag",
+      "cta:giant",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "El box",
+      "services": "Programas",
+      "skills": "Resultados",
+      "experience": "Historia",
+      "gallery": "Entrenando",
+      "contact": "Empieza"
+    },
+    "titles": {
+      "services": "Elige cómo entrenar",
+      "skills": "Lo que vas a lograr",
+      "experience": "De una cochera a dos sedes",
+      "gallery": "Así se entrena aquí",
+      "contact": "Tu primera clase",
+      "form": "¿Cuál es tu objetivo?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#111111",
+      "secondary": "#1b1b1b",
+      "accent": "#ff3b1f"
+    }
+  },
+  {
+    "id": "n06",
+    "name": "Pasarela",
+    "style": "Minimalista",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "moda",
+    "description": "Experiencia interactiva para negocios. Las fotos de la colección aparecen y se desvanecen siguiendo el cursor.",
+    "recommendedFor": [
+      "Tiendas de moda",
+      "Diseñadores",
+      "Fotógrafos",
+      "Joyerías"
+    ],
+    "layout": [
+      "nav:split",
+      "hero:trail",
+      "about:portrait",
+      "services:hover",
+      "gallery:parallax",
+      "experience:draw",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "Atelier",
+      "services": "Colección",
+      "skills": "Valores",
+      "experience": "Historia",
+      "gallery": "Lookbook",
+      "contact": "Tienda"
+    },
+    "titles": {
+      "services": "La colección",
+      "gallery": "Lookbook",
+      "experience": "Cómo llegamos aquí",
+      "contact": "Visita el atelier",
+      "form": "¿Qué pieza te interesa?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#1c1a17",
+      "secondary": "#ece6dc",
+      "accent": "#c56b45"
+    }
+  },
+  {
+    "id": "n07",
+    "name": "Primavera",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "floreria",
+    "description": "Experiencia interactiva para negocios. Pétalos que caen y se desvían con el cursor, sobre tonos de papel.",
+    "recommendedFor": [
+      "Florerías",
+      "Bodas",
+      "Spas",
+      "Eventos"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:dock",
+      "hero:petals",
+      "about:manifesto",
+      "services:menu",
+      "skills:marquee",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Arreglos",
+      "skills": "Nuestra forma",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Pedidos"
+    },
+    "titles": {
+      "services": "Para cada ocasión",
+      "gallery": "Recién cortadas",
+      "contact": "Pide tus flores",
+      "form": "¿Para qué ocasión?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#3a1f2b",
+      "secondary": "#f7ebe8",
+      "accent": "#e8879a"
+    }
+  },
+  {
+    "id": "n08",
+    "name": "Brasa Viva",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "restaurante",
+    "description": "Experiencia interactiva para negocios. Brasas que suben desde abajo con el calor de la parrilla y una carta con línea de puntos.",
+    "recommendedFor": [
+      "Restaurantes",
+      "Parrillas",
+      "Pizzerías",
+      "Taquerías"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:overlay",
+      "hero:embers",
+      "about:portrait",
+      "services:menu",
+      "skills:counters",
+      "experience:draw",
+      "gallery:parallax",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Menú",
+      "skills": "Lo nuestro",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "De la parrilla",
+      "skills": "El fuego manda",
+      "experience": "Tres generaciones",
+      "gallery": "Alrededor del fuego",
+      "contact": "Reserva tu mesa",
+      "form": "¿Para cuántas personas?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Gloock",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#1a0d08",
+      "secondary": "#241410",
+      "accent": "#ff7a1a"
+    }
+  },
+  {
+    "id": "n09",
+    "name": "Algodón",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "heladeria",
+    "description": "Experiencia interactiva para negocios. Manchas de colores que flotan y se fusionan, una de ellas sigue al cursor.",
+    "recommendedFor": [
+      "Heladerías",
+      "Pastelerías",
+      "Dulcerías",
+      "Jugueterías"
+    ],
+    "layout": [
+      "nav:dock",
+      "hero:blobs",
+      "services:tilt",
+      "skills:marquee",
+      "about:portrait",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Sabores",
+      "skills": "Lo que nos distingue",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Sabores de hoy",
+      "gallery": "Para antojarse",
+      "contact": "Ven por uno",
+      "form": "¿Qué sabor se te antoja?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "vivid",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#5b1f6b",
+      "secondary": "#fde9f2",
+      "accent": "#ffb3d1"
+    }
+  },
+  {
+    "id": "n10",
+    "name": "Gravedad Cero",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "tecnologia",
+    "description": "Experiencia interactiva para negocios. Objeto 3D brillante que gira con el scroll y se inclina hacia el cursor.",
+    "recommendedFor": [
+      "Tiendas de tecnología",
+      "Startups",
+      "Agencias digitales",
+      "Videojuegos"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:split",
+      "hero:orbit",
+      "services:tilt",
+      "skills:counters",
+      "experience:draw",
+      "gallery:reel",
+      "cta:spotlight",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Productos",
+      "skills": "Lo que nos distingue",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Lo que encuentras",
+      "skills": "Por qué comprar aquí",
+      "experience": "Cómo crecimos",
+      "gallery": "La tienda",
+      "contact": "Escríbenos",
+      "form": "¿Qué equipo buscas?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#05070f",
+      "secondary": "#0b1020",
+      "accent": "#5b8cff"
+    }
+  },
+  {
+    "id": "n11",
+    "name": "Horno de Leña",
+    "style": "Clásico",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "panaderia",
+    "description": "Experiencia interactiva para negocios. Vapor tibio sobre el pan recién horneado, en tonos de papel y trigo.",
+    "recommendedFor": [
+      "Panaderías",
+      "Cafeterías",
+      "Pastelerías",
+      "Mercados"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:steam",
+      "about:manifesto",
+      "services:menu",
+      "experience:draw",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Menú",
+      "skills": "Lo nuestro",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "Del horno",
+      "experience": "Nuestra masa madre",
+      "gallery": "Recién salido",
+      "contact": "Aparta tu pan",
+      "form": "¿Qué pan quieres apartar?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Libre Caslon Text",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#3b2416",
+      "secondary": "#f6ecdf",
+      "accent": "#e9a03b"
+    }
+  },
+  {
+    "id": "n12",
+    "name": "Espuma",
+    "style": "Creativo",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "cerveceria",
+    "description": "Experiencia interactiva para negocios. Burbujas doradas que suben como en un tarro recién servido.",
+    "recommendedFor": [
+      "Cervecerías",
+      "Taprooms",
+      "Bares",
+      "Destilerías"
+    ],
+    "layout": [
+      "intro:counter",
+      "nav:dock",
+      "hero:fizz",
+      "services:menu",
+      "skills:marquee",
+      "about:portrait",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "Nosotros",
+      "services": "Grifos",
+      "skills": "Lo nuestro",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "Lo que hay en los grifos",
+      "gallery": "En el taproom",
+      "contact": "Ven al taproom",
+      "form": "¿Cuándo nos visitas?",
+      "hint": "Haz clic para servir"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1f1205",
+      "secondary": "#2a1a0a",
+      "accent": "#f5b72a"
+    }
+  },
+  {
+    "id": "n13",
+    "name": "Frecuencia",
+    "style": "Tecnológico",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "musica",
+    "description": "Experiencia interactiva para negocios. Letrero de neón, ecualizador en movimiento y servicios que avanzan en horizontal.",
+    "recommendedFor": [
+      "Estudios de música",
+      "Productoras",
+      "DJs",
+      "Podcasts"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:overlay",
+      "hero:neon",
+      "services:horizontal",
+      "skills:counters",
+      "experience:draw",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "El estudio",
+      "services": "Servicios",
+      "skills": "El equipo",
+      "experience": "Historia",
+      "gallery": "Sesiones",
+      "contact": "Reservas"
+    },
+    "titles": {
+      "services": "Del demo al disco",
+      "experience": "Nuestra historia",
+      "gallery": "En el estudio",
+      "contact": "Reserva tu sesión",
+      "form": "¿Qué quieres grabar?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0a0a14",
+      "secondary": "#12121f",
+      "accent": "#00f0ff"
+    }
+  },
+  {
+    "id": "n14",
+    "name": "Round Uno",
+    "style": "Moderno",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "gimnasio",
+    "description": "Experiencia interactiva para negocios. Tipografía cinética roja, tarjetas que se inclinan y galería para arrastrar.",
+    "recommendedFor": [
+      "Boxeo",
+      "Gimnasios",
+      "Crossfit",
+      "Entrenadores"
+    ],
+    "layout": [
+      "nav:dock",
+      "hero:kinetic",
+      "services:tilt",
+      "skills:marquee",
+      "experience:draw",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:minimal"
+    ],
+    "labels": {
+      "about": "El box",
+      "services": "Programas",
+      "skills": "Lo que ganas",
+      "experience": "Historia",
+      "gallery": "Entrenando",
+      "contact": "Empieza"
+    },
+    "titles": {
+      "services": "Sube al ring",
+      "experience": "De la calle al ring",
+      "gallery": "Así se entrena",
+      "contact": "Tu primera clase",
+      "form": "¿Qué quieres lograr?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "vivid",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#5e0b0b",
+      "secondary": "#2a0606",
+      "accent": "#ffd400"
+    }
+  },
+  {
+    "id": "n15",
+    "name": "Marea Alta",
+    "style": "Elegante",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "hotel",
+    "description": "Experiencia interactiva para negocios. La foto del mar crece desde una ventana hasta llenar la pantalla, con galería para arrastrar.",
+    "recommendedFor": [
+      "Hoteles",
+      "Hostales",
+      "Restaurantes de playa",
+      "Agencias de viaje"
+    ],
+    "layout": [
+      "intro:curtain",
+      "nav:overlay",
+      "hero:window",
+      "about:manifesto",
+      "services:stack",
+      "skills:marquee",
+      "gallery:drag",
+      "cta:sticker",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "La casa",
+      "services": "Estancias",
+      "skills": "Lo que te espera",
+      "experience": "Historia",
+      "gallery": "Galería",
+      "contact": "Reservas"
+    },
+    "titles": {
+      "services": "Quédate con nosotros",
+      "gallery": "Días frente al mar",
+      "contact": "Reserva tu estancia",
+      "form": "¿Qué fechas te interesan?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#0c2a35",
+      "secondary": "#e8f3f3",
+      "accent": "#f2b880"
+    }
+  },
+  {
+    "id": "n16",
+    "name": "Estreno",
+    "style": "Premium",
+    "engine": "cinema",
+    "collection": "negocios",
+    "demoProfile": "cine",
+    "description": "Experiencia interactiva para negocios. Cuenta regresiva, rastro de fotogramas que siguen al cursor y créditos finales.",
+    "recommendedFor": [
+      "Festivales",
+      "Cines",
+      "Productoras",
+      "Fotógrafos"
+    ],
+    "layout": [
+      "intro:leader",
+      "nav:split",
+      "hero:trail",
+      "about:manifesto",
+      "services:stack",
+      "experience:draw",
+      "gallery:reel",
+      "cta:giant",
+      "contact:cinema",
+      "footer:credits"
+    ],
+    "labels": {
+      "about": "El festival",
+      "services": "Programa",
+      "skills": "La experiencia",
+      "experience": "Ediciones",
+      "gallery": "Fotogramas",
+      "contact": "Boletos"
+    },
+    "titles": {
+      "services": "El programa",
+      "experience": "Ediciones anteriores",
+      "gallery": "Fotogramas",
+      "contact": "Consigue tu pase",
+      "form": "¿Qué función te interesa?"
+    },
+    "theme": {
+      "radius": 4,
+      "button": "pill",
+      "card": "flat",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#0e0b08",
+      "secondary": "#1a1510",
+      "accent": "#e6c27a"
+    }
+  }
+]

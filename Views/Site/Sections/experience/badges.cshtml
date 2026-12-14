@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec ex-badges @Model.AltClass">
+    <div class="container">
+        @Model.Head("Trayectoria", "Instituciones y cargos", null, true)
+        <div class="row g-4 justify-content-center">
+            @foreach (var e in c.Experience)
+            {
+                var org = string.IsNullOrWhiteSpace(e.Organization) ? e.Role : e.Organization!;
+                var mono = string.Concat(org.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(x => char.IsLetter(x[0])).Take(2).Select(x => char.ToUpperInvariant(x[0])));
+                <div class="col-sm-6 col-lg-4">
+                    <div class="ex-bd">
+                        <span class="ex-bd-mono">@mono</span>
+                        <div><strong>@org</strong><span>@e.Role</span><small>@e.Period</small></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

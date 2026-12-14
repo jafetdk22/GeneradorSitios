@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d5-trust" id="perfil"><h2>@Model.Title("about", "Cómo revisamos cada auto")</h2><ol>@foreach (var e in c.Experience) { <li data-reveal><span>@e.Period</span><b>@e.Role</b><p>@e.Description</p></li> }</ol></section>

@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d2-quote" id="perfil"><p class="d2-q">@(Model.BioParagraphs.FirstOrDefault())</p><p class="d2-sign">@c.DisplayBrand</p></section>

@@ -1,0 +1,92 @@
+@model SiteRenderModel
+@{
+    // Vista base genérica: NO contiene diseño propio. Solo compone, en el orden
+    // declarado por la plantilla, las vistas parciales Sections/{tipo}/{variante}.
+    Layout = null;
+    var c = Model.Client;
+    var contentKinds = new HashSet<string> { "about", "services", "skills", "experience", "gallery", "contact", "cta" };
+    var blocks = Model.Template.Blocks.ToList();
+    var headers = blocks.Where(b => b.Kind == "header").ToList();
+    var body = blocks.Where(b => b.Kind != "header").ToList();
+    int contentIndex = 0;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@c.DisplayBrand · @c.Profession</title>
+    <meta name="description" content="@c.Description" />
+    <meta property="og:title" content="@c.DisplayBrand" />
+    <meta property="og:description" content="@c.Description" />
+    <meta name="generator" content="Generador de Sitios · plantilla @Model.Template.Id" />
+    @if (Model.GoogleFontsUrl is string fonts)
+    {
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="@fonts" />
+    }
+    <link rel="stylesheet" href="@Model.BootstrapCss" />
+    <link rel="stylesheet" href="@Model.TemplatesCss" />
+    <style>@Html.Raw(Model.CssVariables)</style>
+</head>
+<body id="top" data-template="@Model.Template.Id" data-btn="@Model.Theme.Button" data-card="@Model.Theme.Card" data-surface="@Model.Theme.Surface" data-heading="@Model.Theme.Heading" data-density="@Model.Theme.Density" data-divider="@Model.Theme.Divider" data-pattern="@Model.Theme.Pattern" data-world="@Model.Theme.World" data-header="@Model.Template.VariantOf("header")">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    @foreach (var h in headers)
+    {
+        @await Html.PartialAsync($"~/Views/Site/Sections/header/{h.Variant}.cshtml", Model)
+    }
+
+    <div class="site-main" id="contenido">
+        @foreach (var b in body)
+        {
+            if (contentKinds.Contains(b.Kind))
+            {
+                if (!Model.HasData(b.Kind)) { continue; }
+                Model.IsAlt = b.Alt ?? (contentIndex % 2 == 1);
+                if (b.Kind != "cta") { contentIndex++; }
+                Model.SectionNumber = contentIndex;
+            }
+            else
+            {
+                Model.IsAlt = b.Alt ?? false;
+            }
+            @await Html.PartialAsync($"~/Views/Site/Sections/{b.Kind}/{b.Variant}.cshtml", Model)
+        }
+    </div>
+
+    @if (Model.WhatsAppLink is string wa)
+    {
+        <a class="wa-float" href="@wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">@Model.Icon("whatsapp", 26)</a>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice))
+    {
+        <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="privacyTitle">Aviso de privacidad</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        @foreach (var p in c.Footer.PrivacyNotice.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <p>@p</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="lightbox" id="lightbox" hidden>
+        <button type="button" class="lb-close" aria-label="Cerrar">×</button>
+        <img alt="" />
+    </div>
+
+    <script src="@Model.BootstrapJs"></script>
+    <script src="@Model.TemplatesJs"></script>
+</body>
+</html>

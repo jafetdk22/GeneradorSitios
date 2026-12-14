@@ -1,0 +1,93 @@
+@model IReadOnlyList<ClientSite>
+@{
+    ViewData["Title"] = "Clientes";
+    var catalog = (ITemplateCatalog)ViewBag.Catalog;
+}
+
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Clientes</h1>
+        <p class="text-secondary mb-0">Registra un cliente, captura su información, elige una de las @catalog.All.Count plantillas y genera su sitio.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Nuevo con datos de ejemplo</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" asp-action="Create" asp-route-demo="abogado">Abogado / despacho</a></li>
+                <li><a class="dropdown-item" asp-action="Create" asp-route-demo="contador">Contador</a></li>
+                <li><a class="dropdown-item" asp-action="Create" asp-route-demo="medico">Médico</a></li>
+                <li><a class="dropdown-item" asp-action="Create" asp-route-demo="consultor">Consultor</a></li>
+            </ul>
+        </div>
+        <a class="btn btn-brand" asp-action="Create">+ Nuevo cliente</a>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state text-center p-5">
+        <div class="display-6 mb-2">Aún no hay clientes</div>
+        <p class="text-secondary mb-4">Empieza desde cero o con un perfil de ejemplo para explorar las plantillas.</p>
+        <a class="btn btn-brand btn-lg" asp-action="Create">Registrar primer cliente</a>
+        <a class="btn btn-outline-secondary btn-lg ms-2" asp-action="Create" asp-route-demo="abogado">Probar con ejemplo</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var c in Model)
+        {
+            var t = catalog.Get(c.TemplateId);
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="client-card h-100">
+                    <a class="thumb" asp-action="Edit" asp-route-id="@c.Id" aria-label="Editar @c.DisplayBrand">
+                        <iframe src="@Url.Action("Preview", new { id = c.Id })" loading="lazy" tabindex="-1" title="Vista previa"></iframe>
+                    </a>
+                    <div class="p-3">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="swatch" style="background:@c.Design.PrimaryColor"></span>
+                            <span class="swatch" style="background:@c.Design.SecondaryColor"></span>
+                            <span class="swatch" style="background:@c.Design.AccentColor"></span>
+                            <span class="badge text-bg-light ms-auto">@t.Id · @t.Style</span>
+                        </div>
+                        <h2 class="h5 mb-0">@c.DisplayBrand</h2>
+                        <div class="text-secondary small mb-1">@c.Profession · @c.Images.Count imágenes · @c.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                        <div class="small mb-3">
+                            @if (!string.IsNullOrWhiteSpace(c.SiteFolder))
+                            {
+                                <span class="badge text-bg-success">Sitio guardado</span> <a href="/sitios/@c.SiteFolder/index.html" target="_blank"><code>SitiosGenerados/@c.SiteFolder/</code></a>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Sin generar</span>
+                            }
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-sm btn-brand" asp-action="Edit" asp-route-id="@c.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Preview" asp-route-id="@c.Id" target="_blank">Previsualizar</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Generate" asp-route-id="@c.Id">@(string.IsNullOrWhiteSpace(c.SiteFolder) ? "Generar" : "Regenerar")</a>
+                            <div class="dropdown ms-auto">
+                                <button class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-label="Más acciones">⋯</button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <form asp-action="Duplicate" asp-route-id="@c.Id" method="post">
+                                            <button class="dropdown-item">Duplicar</button>
+                                        </form>
+                                    </li>
+                                    <li><a class="dropdown-item" asp-controller="Templates" asp-action="Index" asp-route-clientId="@c.Id">Cambiar plantilla</a></li>
+                                    <li><a class="dropdown-item" asp-action="Video" asp-route-id="@c.Id">🎬 Video para redes sociales</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-action="Delete" asp-route-id="@c.Id" method="post" onsubmit="return confirm('¿Eliminar a @c.DisplayBrand.Replace("'", "") y sus imágenes? Esta acción no se puede deshacer.');">
+                                            <button class="dropdown-item text-danger">Eliminar</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

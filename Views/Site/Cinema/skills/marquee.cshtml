@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="cn-sec cn-skmq">
+    <p class="cn-wrap cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("skills")</p>
+    @for (var r = 0; r < 2; r++)
+    {
+        <div class="cn-skmq-row @(r == 1 ? "is-rev" : "")" data-skmq="@(r == 0 ? -1 : 1)" @(r == 1 ? "aria-hidden=true" : "")>
+            @for (var k = 0; k < 3; k++) { foreach (var s in c.Skills) { <span>@s.Name</span><b aria-hidden="true">✦</b> } }
+        </div>
+    }
+</section>

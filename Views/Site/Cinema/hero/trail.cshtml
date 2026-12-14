@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var pics = Model.Gallery(6).Select(g => g.Url).Prepend(Model.CoverImage).Distinct().Take(8).ToList(); }
+<section class="cn-hero cn-hero-trail" data-hero data-trail="@string.Join("|", pics)">
+    <div class="cn-trail-layer" aria-hidden="true"></div>
+    <div class="cn-trail-static" aria-hidden="true">@foreach (var p in pics.Take(3)) { <img src="@p" alt="" /> }</div>
+    <div class="cn-wrap cn-hero-inner cn-hero-center">
+        <p class="cn-eyebrow" data-hero-item>@c.Profession</p>
+        <h1 class="cn-display" data-split="hero">@Model.HeroTitle</h1>
+        <div class="cn-actions cn-actions-center" data-hero-item><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a> <a class="cn-link" href="@Model.SecondaryCtaHref">@c.Cta.SecondaryText</a></div>
+    </div>
+    <p class="cn-fx-hint" aria-hidden="true" data-hero-item>Mueve el cursor</p>
+</section>

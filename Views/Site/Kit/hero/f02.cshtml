@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d2-hero"><img src="@Model.CoverImage" alt="" /><div class="d2-breath" aria-hidden="true"></div>
+    <div class="d2-hero-text"><p>@c.Profession</p><h1>@Model.HeroTitle</h1><a class="d2-scroll" href="#servicios">Respira y desliza</a></div></section>

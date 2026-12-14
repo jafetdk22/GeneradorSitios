@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d18-contact" id="contacto"><div><h2>@Model.Title("contact", "Inscripciones")</h2><ul>@if (Model.PhoneLink != null) { <li><a href="@Model.PhoneLink">@c.Phone</a></li> }
+@if (Model.WhatsAppLink != null) { <li><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+@if (Model.MailLink != null) { <li><a href="@Model.MailLink">@c.Email</a></li> }
+@if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul></div><form class="k-form" data-kit-form data-enroll-form id="inscripcion"><label class="k-field k-field-full"><span>Curso</span><select name="curso" data-course-select>@foreach (var s in c.Services) { <option>@s.Title</option> }</select></label><label class="k-field"><span>Nombre del alumno</span><input name="nombre" required autocomplete="name" /></label><label class="k-field"><span>Teléfono</span><input name="telefono" type="tel" /></label><label class="k-field k-field-full"><span>Comentarios</span><textarea name="mensaje" rows="2" required>Quiero información para inscribirme.</textarea></label><p class="k-error" role="alert" hidden>Escribe el nombre del alumno.</p><button class="k-btn" type="submit">Enviar inscripción</button></form></section>

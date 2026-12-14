@@ -1,0 +1,26 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-chat @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                @Model.Head("Contacto", "Escríbanos, respondemos pronto", c.Cta.BandText)
+                @await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)
+                @await Html.PartialAsync("~/Views/Site/Shared/_Hours.cshtml", Model)
+            </div>
+            <div class="col-lg-6">
+                <div class="chat-phone">
+                    <div class="chat-head">@Model.Monogram()<div><strong>@c.DisplayBrand</strong><small>en línea</small></div></div>
+                    <div class="chat-body">
+                        <div class="msg in">@c.Cta.WhatsAppMessage</div>
+                        <div class="msg out">¡Hola! Gracias por escribir a @c.DisplayBrand. ¿En qué podemos ayudarle?</div>
+                        @if (c.Services.Count > 0) { <div class="msg in">Me interesa: @c.Services[0].Title</div> }
+                        <div class="msg out">Con gusto. @c.Cta.BandText</div>
+                    </div>
+                    <div class="chat-foot">@Model.PrimaryButton("w-100", Model.WhatsAppLink != null ? "Abrir WhatsApp" : null)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

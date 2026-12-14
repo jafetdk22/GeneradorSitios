@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(3); }
+<section id="galeria" class="sec sg-editorial @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Nuestro espacio y trabajo")
+        <div class="sg-ed-grid">
+            @for (var i = 0; i < g.Count && i < 5; i++)
+            {
+                <figure class="sg-ed-item sg-ed-@i"><img src="@g[i].Url" alt="@g[i].Caption" loading="lazy" data-lightbox /></figure>
+            }
+        </div>
+    </div>
+</section>

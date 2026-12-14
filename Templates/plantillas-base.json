@@ -1,0 +1,2099 @@
+[
+  {
+    "id": "t01",
+    "name": "Atrium",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra superior de contacto, portada dividida con imagen, servicios en tarjetas y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:split",
+      "about:side",
+      "services:cards",
+      "skills:bars",
+      "experience:timeline",
+      "gallery:mosaic",
+      "cta:band",
+      "contact:split",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Montserrat",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#14304f",
+      "secondary": "#eef1f5",
+      "accent": "#c9a24b"
+    }
+  },
+  {
+    "id": "t02",
+    "name": "Meridian",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Menú clásico fijo, panel de cifras, servicios en lista con íconos y pie apilado.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:stats",
+      "services:iconlist",
+      "about:columns",
+      "experience:table",
+      "cta:split",
+      "gallery:grid",
+      "contact:cards",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "compact",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans"
+    },
+    "demoPalette": {
+      "primary": "#1b3a5c",
+      "secondary": "#e8eef4",
+      "accent": "#2f80ed"
+    }
+  },
+  {
+    "id": "t03",
+    "name": "Consorcio",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Encabezado con datos de contacto, tarjeta sobre fotografía, servicios en servicio destacado y pie en columnas.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Abogados"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:card",
+      "services:featured",
+      "about:stats",
+      "skills:checklist",
+      "gallery:carousel",
+      "cta:quick",
+      "contact:hours",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "tinted",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Raleway",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#0d3b66",
+      "secondary": "#f4f7fb",
+      "accent": "#f4a259"
+    }
+  },
+  {
+    "id": "t04",
+    "name": "Bastión",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra sólida de color, corte diagonal, servicios en retícula con bordes y pie con marca gigante.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:diagonal",
+      "about:side",
+      "services:bordered",
+      "experience:cards",
+      "cta:image",
+      "contact:split",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Oswald",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#22313f",
+      "secondary": "#eef0f2",
+      "accent": "#e63946"
+    }
+  },
+  {
+    "id": "t05",
+    "name": "Blanco",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Menú a pantalla completa, titular minimalista, servicios en lista numerada y pie mínimo.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:minimal",
+      "about:letter",
+      "services:numbered",
+      "skills:tags",
+      "gallery:grid",
+      "contact:minimal",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "flat",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#111827",
+      "secondary": "#f4f4f5",
+      "accent": "#e11d48"
+    }
+  },
+  {
+    "id": "t06",
+    "name": "Línea",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Marca centrada con menú inferior, foto enmarcada con firma, servicios en lista con íconos y pie centrado.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:framed",
+      "services:iconlist",
+      "about:quote",
+      "experience:table",
+      "cta:minimal",
+      "contact:centered",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "eyebrow",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "DM Sans",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#2b2b2b",
+      "secondary": "#efebe4",
+      "accent": "#8c6d46"
+    }
+  },
+  {
+    "id": "t07",
+    "name": "Aire",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Menú flotante tipo píldora, retrato circular, servicios en retícula con bordes y pie apilado.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:portrait",
+      "services:bordered",
+      "skills:meter",
+      "gallery:strip",
+      "cta:minimal",
+      "contact:minimal",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 24,
+      "button": "pill",
+      "card": "flat",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Manrope"
+    },
+    "demoPalette": {
+      "primary": "#1e293b",
+      "secondary": "#f1f5f9",
+      "accent": "#0ea5e9"
+    }
+  },
+  {
+    "id": "t08",
+    "name": "Esencia",
+    "style": "Minimalista",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Menú clásico fijo, collage de imágenes, servicios en acordeón y pie mínimo.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:collage",
+      "about:columns",
+      "services:accordion",
+      "gallery:masonry",
+      "contact:centered",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "pill",
+      "card": "border",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Work Sans",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#334155",
+      "secondary": "#f8fafc",
+      "accent": "#14b8a6"
+    }
+  },
+  {
+    "id": "t09",
+    "name": "Gala",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Marca centrada con menú inferior, portada a pantalla completa, servicios en filas alternadas con imagen y pie centrado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:fullbg",
+      "about:quote",
+      "services:zigzag",
+      "skills:circles",
+      "gallery:polaroid",
+      "cta:image",
+      "contact:dark",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#2d1e2f",
+      "secondary": "#f5efe9",
+      "accent": "#b08d57"
+    }
+  },
+  {
+    "id": "t10",
+    "name": "Ópera",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Menú dividido alrededor del logotipo, foto enmarcada con firma, servicios en pestañas y pie bicolor.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:framed",
+      "about:letter",
+      "services:tabs",
+      "experience:alternating",
+      "gallery:carousel",
+      "cta:card",
+      "contact:split",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "outline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Raleway"
+    },
+    "demoPalette": {
+      "primary": "#4a1c2b",
+      "secondary": "#f6f0ea",
+      "accent": "#c5a572"
+    }
+  },
+  {
+    "id": "t11",
+    "name": "Seda",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Menú transparente sobre la portada, tarjeta sobre fotografía, servicios en tarjetas y pie mínimo.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:transparent",
+      "hero:card",
+      "about:side",
+      "services:cards",
+      "skills:tags",
+      "gallery:mosaic",
+      "cta:minimal",
+      "contact:hours",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "pill",
+      "card": "glass",
+      "surface": "tinted",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Lora",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#3d2c4e",
+      "secondary": "#f3eef7",
+      "accent": "#d4a373"
+    }
+  },
+  {
+    "id": "t12",
+    "name": "Monarca",
+    "style": "Elegante",
+    "description": "Refinada, con serifas y detalles finos. Barra lateral fija con fotografía, portada dividida con imagen, servicios en lista numerada y pie mínimo.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:split",
+      "about:stats",
+      "services:numbered",
+      "experience:timeline",
+      "gallery:grid",
+      "cta:band",
+      "contact:dark",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "underline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Cinzel",
+      "body": "EB Garamond"
+    },
+    "demoPalette": {
+      "primary": "#1f2a2e",
+      "secondary": "#f2efe8",
+      "accent": "#a88b4a"
+    }
+  },
+  {
+    "id": "t13",
+    "name": "Pulso",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú flotante tipo píldora, panel de cifras, servicios en tarjetas y pie con marca gigante.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Médicos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:stats",
+      "services:cards",
+      "about:side",
+      "skills:circles",
+      "gallery:strip",
+      "cta:card",
+      "contact:split",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 20,
+      "button": "gradient",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1e1b4b",
+      "secondary": "#eef2ff",
+      "accent": "#f43f5e"
+    }
+  },
+  {
+    "id": "t14",
+    "name": "Nova",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú clásico fijo, dos paneles a pantalla completa, servicios en mosaicos con imagen y pie en columnas.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:panels",
+      "services:tiles",
+      "about:columns",
+      "skills:bars",
+      "experience:steps",
+      "cta:quick",
+      "contact:cards",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 14,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "slant",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#0f172a",
+      "secondary": "#e2e8f0",
+      "accent": "#22c55e"
+    }
+  },
+  {
+    "id": "t15",
+    "name": "Órbita",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú transparente sobre la portada, portada centrada con indicadores, servicios en carrusel horizontal y pie bicolor.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:transparent",
+      "hero:centered",
+      "about:card",
+      "services:scroller",
+      "skills:meter",
+      "gallery:masonry",
+      "cta:split",
+      "contact:centered",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Manrope"
+    },
+    "demoPalette": {
+      "primary": "#312e81",
+      "secondary": "#ede9fe",
+      "accent": "#f59e0b"
+    }
+  },
+  {
+    "id": "t16",
+    "name": "Prisma",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú dividido alrededor del logotipo, collage de imágenes, servicios en acordeón y pie apilado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:collage",
+      "services:accordion",
+      "about:stats",
+      "experience:cards",
+      "gallery:split",
+      "cta:band",
+      "contact:hours",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Montserrat",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#0b3954",
+      "secondary": "#e0f2f1",
+      "accent": "#ff5a5f"
+    }
+  },
+  {
+    "id": "t17",
+    "name": "Directivo",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Encabezado con datos de contacto, dos paneles a pantalla completa, servicios en lista con íconos y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:panels",
+      "about:split",
+      "services:iconlist",
+      "experience:table",
+      "skills:split",
+      "cta:split",
+      "contact:minimal",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#1c2833",
+      "secondary": "#eaecee",
+      "accent": "#b9975b"
+    }
+  },
+  {
+    "id": "t18",
+    "name": "Consejo",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Barra sólida de color, portada dividida con imagen, servicios en lista numerada y pie bicolor.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:split",
+      "services:numbered",
+      "about:columns",
+      "experience:timeline",
+      "gallery:carousel",
+      "cta:band",
+      "contact:cards",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#2c3e50",
+      "secondary": "#ecf0f1",
+      "accent": "#d4ac0d"
+    }
+  },
+  {
+    "id": "t19",
+    "name": "Mando",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Barra superior de contacto, corte diagonal, servicios en pestañas y pie mínimo.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:diagonal",
+      "about:stats",
+      "services:tabs",
+      "skills:bars",
+      "experience:steps",
+      "cta:image",
+      "contact:split",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Roboto",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#102a43",
+      "secondary": "#f0f4f8",
+      "accent": "#f0b429"
+    }
+  },
+  {
+    "id": "t20",
+    "name": "Gabinete",
+    "style": "Ejecutivo",
+    "description": "Formal y directa, orientada a la toma de decisiones. Menú clásico fijo, tarjeta sobre fotografía, servicios en retícula con bordes y pie apilado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:card",
+      "about:letter",
+      "services:bordered",
+      "skills:checklist",
+      "experience:alternating",
+      "cta:quick",
+      "contact:dark",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "outline",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Lora",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#243b53",
+      "secondary": "#e8edf2",
+      "accent": "#c08b3e"
+    }
+  },
+  {
+    "id": "t21",
+    "name": "Platino",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Menú flotante tipo píldora, portada a pantalla completa, servicios en mosaicos con imagen y pie con marca gigante.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:fullbg",
+      "about:quote",
+      "services:tiles",
+      "skills:circles",
+      "gallery:mosaic",
+      "cta:card",
+      "contact:dark",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#111114",
+      "secondary": "#f1e9da",
+      "accent": "#c8a45c"
+    }
+  },
+  {
+    "id": "t22",
+    "name": "Ónix",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Barra lateral fija con fotografía, titular minimalista, servicios en lista numerada y pie mínimo.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:minimal",
+      "services:numbered",
+      "about:side",
+      "experience:timeline",
+      "gallery:strip",
+      "cta:minimal",
+      "contact:centered",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "border",
+      "surface": "dark",
+      "heading": "upper",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Josefin Sans",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#15161a",
+      "secondary": "#ece7df",
+      "accent": "#d4af37"
+    }
+  },
+  {
+    "id": "t23",
+    "name": "Imperial",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Menú transparente sobre la portada, corte diagonal, servicios en filas alternadas con imagen y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:transparent",
+      "hero:diagonal",
+      "about:split",
+      "services:zigzag",
+      "skills:tags",
+      "gallery:polaroid",
+      "cta:image",
+      "contact:hours",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "lifted",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "slant",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Cinzel",
+      "body": "Raleway"
+    },
+    "demoPalette": {
+      "primary": "#1a1423",
+      "secondary": "#f4eee6",
+      "accent": "#b8860b"
+    }
+  },
+  {
+    "id": "t24",
+    "name": "Aurum",
+    "style": "Premium",
+    "description": "Lujosa, con contraste alto y acabados dorados. Marca centrada con menú inferior, retrato circular, servicios en servicio destacado y pie centrado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:portrait",
+      "about:letter",
+      "services:featured",
+      "experience:cards",
+      "gallery:carousel",
+      "cta:band",
+      "contact:split",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "pill",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Montserrat"
+    },
+    "demoPalette": {
+      "primary": "#1b1f2a",
+      "secondary": "#e9e3d5",
+      "accent": "#d6a84a"
+    }
+  },
+  {
+    "id": "t25",
+    "name": "Tradición",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Marca centrada con menú inferior, portada dividida con imagen, servicios en tarjetas y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:split",
+      "about:side",
+      "services:cards",
+      "experience:timeline",
+      "gallery:grid",
+      "cta:split",
+      "contact:split",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "border",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "EB Garamond",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#3b2f2f",
+      "secondary": "#f5f0e6",
+      "accent": "#8b5e34"
+    }
+  },
+  {
+    "id": "t26",
+    "name": "Abolengo",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Barra superior de contacto, foto enmarcada con firma, servicios en lista con íconos y pie centrado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:framed",
+      "about:letter",
+      "services:iconlist",
+      "skills:checklist",
+      "experience:table",
+      "cta:band",
+      "contact:hours",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#4b2e2b",
+      "secondary": "#efe6d8",
+      "accent": "#7a8450"
+    }
+  },
+  {
+    "id": "t27",
+    "name": "Columnata",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Menú dividido alrededor del logotipo, tarjeta sobre fotografía, servicios en acordeón y pie bicolor.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:split",
+      "hero:card",
+      "about:columns",
+      "services:accordion",
+      "experience:alternating",
+      "gallery:polaroid",
+      "cta:minimal",
+      "contact:minimal",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Cinzel",
+      "body": "Lora"
+    },
+    "demoPalette": {
+      "primary": "#2e3b4e",
+      "secondary": "#eee9e0",
+      "accent": "#9c7c38"
+    }
+  },
+  {
+    "id": "t28",
+    "name": "Notarial",
+    "style": "Clásico",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Encabezado con datos de contacto, retrato circular, servicios en retícula con bordes y pie mínimo.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:portrait",
+      "services:bordered",
+      "about:quote",
+      "experience:steps",
+      "gallery:masonry",
+      "cta:quick",
+      "contact:cards",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#283618",
+      "secondary": "#f2f0e6",
+      "accent": "#bc6c25"
+    }
+  },
+  {
+    "id": "t29",
+    "name": "Lienzo",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú flotante tipo píldora, collage de imágenes, servicios en mosaicos con imagen y pie con marca gigante.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:collage",
+      "services:tiles",
+      "about:card",
+      "skills:tags",
+      "gallery:masonry",
+      "cta:card",
+      "contact:centered",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 24,
+      "button": "gradient",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Poppins"
+    },
+    "demoPalette": {
+      "primary": "#3a0ca3",
+      "secondary": "#fdf0f6",
+      "accent": "#ff6b6b"
+    }
+  },
+  {
+    "id": "t30",
+    "name": "Mosaico",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú a pantalla completa, panel de cifras, servicios en carrusel horizontal y pie apilado.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:stats",
+      "services:scroller",
+      "about:side",
+      "skills:circles",
+      "gallery:polaroid",
+      "cta:quick",
+      "contact:split",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 20,
+      "button": "pill",
+      "card": "flat",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#264653",
+      "secondary": "#e9f5f2",
+      "accent": "#e76f51"
+    }
+  },
+  {
+    "id": "t31",
+    "name": "Acuarela",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Menú dividido alrededor del logotipo, retrato circular, servicios en filas alternadas con imagen y pie centrado.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:portrait",
+      "about:letter",
+      "services:zigzag",
+      "skills:meter",
+      "gallery:strip",
+      "cta:image",
+      "contact:hours",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "pill",
+      "card": "glass",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "wave",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#5f0f40",
+      "secondary": "#fbf3ef",
+      "accent": "#fb8b24"
+    }
+  },
+  {
+    "id": "t32",
+    "name": "Kinesis",
+    "style": "Creativo",
+    "description": "Expresiva, con formas orgánicas y composición libre. Barra lateral fija con fotografía, collage de imágenes, servicios en tarjetas y pie mínimo.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:collage",
+      "services:cards",
+      "about:stats",
+      "experience:steps",
+      "gallery:mosaic",
+      "cta:band",
+      "contact:cards",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "gradient",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#003049",
+      "secondary": "#eaf4f4",
+      "accent": "#f77f00"
+    }
+  },
+  {
+    "id": "t33",
+    "name": "Cívico",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Barra superior de contacto, portada centrada con indicadores, servicios en tarjetas y pie en columnas.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:centered",
+      "about:stats",
+      "services:cards",
+      "experience:table",
+      "gallery:grid",
+      "cta:band",
+      "contact:cards",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "solid",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Source Sans 3",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#003366",
+      "secondary": "#eef3f8",
+      "accent": "#c8102e"
+    }
+  },
+  {
+    "id": "t34",
+    "name": "Colegiado",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Encabezado con datos de contacto, portada dividida con imagen, servicios en lista con íconos y pie bicolor.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:split",
+      "services:iconlist",
+      "about:quote",
+      "skills:checklist",
+      "experience:timeline",
+      "gallery:carousel",
+      "cta:split",
+      "contact:hours",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "accentbar",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Merriweather",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#1d3557",
+      "secondary": "#f1faee",
+      "accent": "#e63946"
+    }
+  },
+  {
+    "id": "t35",
+    "name": "Fundación",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Barra sólida de color, tarjeta sobre fotografía, servicios en servicio destacado y pie apilado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:card",
+      "about:side",
+      "services:featured",
+      "skills:bars",
+      "gallery:split",
+      "cta:quick",
+      "contact:split",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "tinted",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Lato",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#0b5345",
+      "secondary": "#eaf2ef",
+      "accent": "#f1c40f"
+    }
+  },
+  {
+    "id": "t36",
+    "name": "Academia",
+    "style": "Institucional",
+    "description": "Clara y confiable, pensada para organizaciones. Menú clásico fijo, retrato circular, servicios en acordeón y pie centrado.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:portrait",
+      "services:accordion",
+      "about:columns",
+      "experience:alternating",
+      "gallery:masonry",
+      "cta:card",
+      "contact:minimal",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "outline",
+      "card": "border",
+      "surface": "light",
+      "heading": "numbered",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#22223b",
+      "secondary": "#f2e9e4",
+      "accent": "#9a031e"
+    }
+  },
+  {
+    "id": "t37",
+    "name": "Circuito",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú flotante tipo píldora, portada centrada con indicadores, servicios en retícula con bordes y pie con marca gigante.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:centered",
+      "services:bordered",
+      "skills:meter",
+      "about:card",
+      "experience:steps",
+      "gallery:strip",
+      "cta:card",
+      "contact:split",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "gradient",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0b1020",
+      "secondary": "#e6edf7",
+      "accent": "#00d4ff"
+    }
+  },
+  {
+    "id": "t38",
+    "name": "Código",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Barra sólida de color, titular minimalista, servicios en carrusel horizontal y pie mínimo.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:minimal",
+      "services:scroller",
+      "skills:bars",
+      "about:columns",
+      "experience:table",
+      "cta:minimal",
+      "contact:minimal",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "outline",
+      "card": "border",
+      "surface": "dark",
+      "heading": "eyebrow",
+      "density": "compact",
+      "divider": "line",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "JetBrains Mono",
+      "body": "IBM Plex Sans"
+    },
+    "demoPalette": {
+      "primary": "#0d1117",
+      "secondary": "#e6edf3",
+      "accent": "#3fb950"
+    }
+  },
+  {
+    "id": "t39",
+    "name": "Nube",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú transparente sobre la portada, portada a pantalla completa, servicios en tarjetas y pie en columnas.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:transparent",
+      "hero:fullbg",
+      "services:cards",
+      "about:stats",
+      "skills:circles",
+      "gallery:mosaic",
+      "cta:quick",
+      "contact:cards",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "pill",
+      "card": "lifted",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "wave",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1e3a8a",
+      "secondary": "#eff6ff",
+      "accent": "#06b6d4"
+    }
+  },
+  {
+    "id": "t40",
+    "name": "Digital",
+    "style": "Tecnológico",
+    "description": "Tecnológica, con retículas y alto contraste. Menú dividido alrededor del logotipo, panel de cifras, servicios en pestañas y pie bicolor.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Médicos"
+    ],
+    "layout": [
+      "header:split",
+      "hero:stats",
+      "services:tabs",
+      "about:side",
+      "skills:tags",
+      "experience:cards",
+      "cta:band",
+      "contact:dark",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 12,
+      "button": "gradient",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "slant",
+      "pattern": "glow"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Roboto"
+    },
+    "demoPalette": {
+      "primary": "#111827",
+      "secondary": "#f3f4f6",
+      "accent": "#8b5cf6"
+    }
+  },
+  {
+    "id": "t41",
+    "name": "Confianza",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Menú clásico fijo, foto enmarcada con firma, servicios en lista con íconos y pie apilado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:classic",
+      "hero:framed",
+      "services:iconlist",
+      "about:stats",
+      "skills:split",
+      "gallery:carousel",
+      "cta:quick",
+      "contact:cards",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 8,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Nunito Sans",
+      "body": "Nunito Sans"
+    },
+    "demoPalette": {
+      "primary": "#0b5c7a",
+      "secondary": "#eef7fa",
+      "accent": "#e4574c"
+    }
+  },
+  {
+    "id": "t42",
+    "name": "Clínica",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Barra superior de contacto, retrato circular, servicios en tarjetas y pie centrado.",
+    "recommendedFor": [
+      "Médicos",
+      "Clínicas",
+      "Odontólogos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:portrait",
+      "services:cards",
+      "about:card",
+      "skills:checklist",
+      "gallery:mosaic",
+      "cta:split",
+      "contact:hours",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 14,
+      "button": "pill",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "curve",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Poppins",
+      "body": "Open Sans"
+    },
+    "demoPalette": {
+      "primary": "#006d77",
+      "secondary": "#edf6f9",
+      "accent": "#e29578"
+    }
+  },
+  {
+    "id": "t43",
+    "name": "Asesor",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Barra sólida de color, panel de cifras, servicios en acordeón y pie en columnas.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:bar",
+      "hero:stats",
+      "services:accordion",
+      "about:letter",
+      "experience:cards",
+      "gallery:split",
+      "cta:card",
+      "contact:split",
+      "footer:columns"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "accentbar",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "dots"
+    },
+    "fonts": {
+      "heading": "Raleway",
+      "body": "Lato"
+    },
+    "demoPalette": {
+      "primary": "#14213d",
+      "secondary": "#f3f4f6",
+      "accent": "#fca311"
+    }
+  },
+  {
+    "id": "t44",
+    "name": "Despacho",
+    "style": "Profesional",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Marca centrada con menú inferior, dos paneles a pantalla completa, servicios en servicio destacado y pie bicolor.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:panels",
+      "about:quote",
+      "services:featured",
+      "skills:meter",
+      "experience:timeline",
+      "cta:image",
+      "contact:minimal",
+      "footer:split"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#283044",
+      "secondary": "#efece6",
+      "accent": "#a37a3f"
+    }
+  },
+  {
+    "id": "t45",
+    "name": "Revista",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Menú a pantalla completa, tipografía editorial gigante, servicios en lista numerada y pie con marca gigante.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:minimal",
+      "hero:editorial",
+      "about:columns",
+      "services:numbered",
+      "experience:table",
+      "gallery:masonry",
+      "cta:minimal",
+      "contact:centered",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1a1a1a",
+      "secondary": "#efe9df",
+      "accent": "#d1495b"
+    }
+  },
+  {
+    "id": "t46",
+    "name": "Crónica",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Marca centrada con menú inferior, tipografía editorial gigante, servicios en filas alternadas con imagen y pie centrado.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Despachos",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:centered",
+      "hero:editorial",
+      "services:zigzag",
+      "about:letter",
+      "skills:tags",
+      "gallery:polaroid",
+      "cta:split",
+      "contact:minimal",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "outline",
+      "card": "border",
+      "surface": "light",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Lora"
+    },
+    "demoPalette": {
+      "primary": "#222222",
+      "secondary": "#f3f3f0",
+      "accent": "#0077b6"
+    }
+  },
+  {
+    "id": "t47",
+    "name": "Gaceta",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Encabezado con datos de contacto, tipografía editorial gigante, servicios en lista con íconos y pie apilado.",
+    "recommendedFor": [
+      "Consultores",
+      "Coaches",
+      "Agencias",
+      "Contadores"
+    ],
+    "layout": [
+      "header:stacked",
+      "hero:editorial",
+      "about:quote",
+      "services:iconlist",
+      "experience:alternating",
+      "gallery:grid",
+      "cta:band",
+      "contact:split",
+      "footer:stacked"
+    ],
+    "theme": {
+      "radius": 4,
+      "button": "sharp",
+      "card": "border",
+      "surface": "tinted",
+      "heading": "numbered",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "lines"
+    },
+    "fonts": {
+      "heading": "Libre Baskerville",
+      "body": "Work Sans"
+    },
+    "demoPalette": {
+      "primary": "#2f3e46",
+      "secondary": "#e9ecef",
+      "accent": "#e76f51"
+    }
+  },
+  {
+    "id": "t48",
+    "name": "Ensayo",
+    "style": "Editorial",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Barra lateral fija con fotografía, foto enmarcada con firma, servicios en pestañas y pie mínimo.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Abogados"
+    ],
+    "layout": [
+      "header:sidebar",
+      "hero:framed",
+      "about:quote",
+      "services:tabs",
+      "skills:checklist",
+      "gallery:strip",
+      "cta:minimal",
+      "contact:centered",
+      "footer:minimal"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "underline",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "line",
+      "pattern": "none"
+    },
+    "fonts": {
+      "heading": "EB Garamond",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#3c2a21",
+      "secondary": "#f4ede4",
+      "accent": "#a0522d"
+    }
+  },
+  {
+    "id": "t49",
+    "name": "Vértice",
+    "style": "Moderno",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Menú flotante tipo píldora, dos paneles a pantalla completa, servicios en retícula con bordes y pie centrado.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Diseñadores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:floating",
+      "hero:panels",
+      "services:bordered",
+      "about:card",
+      "skills:bars",
+      "gallery:carousel",
+      "cta:quick",
+      "contact:dark",
+      "footer:centered"
+    ],
+    "theme": {
+      "radius": 10,
+      "button": "pill",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "circles"
+    },
+    "fonts": {
+      "heading": "Montserrat",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#2b2d42",
+      "secondary": "#edf2f4",
+      "accent": "#ef233c"
+    }
+  },
+  {
+    "id": "t50",
+    "name": "Cúspide",
+    "style": "Corporativo",
+    "description": "Sobria y estructurada para firmas y empresas. Barra superior de contacto, dos paneles a pantalla completa, servicios en mosaicos con imagen y pie con marca gigante.",
+    "recommendedFor": [
+      "Contadores",
+      "Asesores financieros",
+      "Auditores",
+      "Consultores"
+    ],
+    "layout": [
+      "header:topbar",
+      "hero:panels",
+      "services:tiles",
+      "about:split",
+      "experience:steps",
+      "gallery:mosaic",
+      "cta:card",
+      "contact:cards",
+      "footer:big"
+    ],
+    "theme": {
+      "radius": 6,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "grid"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0a2342",
+      "secondary": "#eef2f7",
+      "accent": "#2ca58d"
+    }
+  }
+]

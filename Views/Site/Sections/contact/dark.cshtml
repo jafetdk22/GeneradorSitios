@@ -1,0 +1,19 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-dark s-dark">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                @Model.Head("Contacto", "Agende su cita", c.Cta.BandText)
+                @await Html.PartialAsync("~/Views/Site/Shared/_ContactList.cshtml", Model)
+                @await Html.PartialAsync("~/Views/Site/Shared/_Hours.cshtml", Model)
+            </div>
+            <div class="col-lg-7">
+                <div class="co-dark-card">
+                    @await Html.PartialAsync("~/Views/Site/Shared/_ContactForm.cshtml", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

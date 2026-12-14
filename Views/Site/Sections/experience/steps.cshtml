@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec ex-steps @Model.AltClass">
+    <div class="container">
+        @Model.Head("Trayectoria", "Etapas profesionales", null, true)
+        <ol class="ex-step-list">
+            @for (var i = 0; i < c.Experience.Count; i++)
+            {
+                var e = c.Experience[i];
+                <li>
+                    <span class="ex-step-dot">@(i + 1)</span>
+                    <span class="ex-period">@e.Period</span>
+                    <h3>@e.Role</h3>
+                    <div class="ex-org">@e.Organization</div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>

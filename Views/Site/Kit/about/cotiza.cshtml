@@ -1,0 +1,11 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec" id="perfil">
+    <div class="k-wrap k-ct-about">
+        <figure data-reveal><img src="@Model.SecondaryImage" alt="" loading="lazy" /></figure>
+        <div data-reveal><header class="k-head"><p class="k-kicker">@Model.Label("about")</p><h2 class="k-title">@Model.Title("about", "Quiénes somos")</h2></header>
+            @foreach (var p in Model.BioParagraphs) { <p class="k-text">@p</p> }
+            <dl class="k-ct-stats">@foreach (var s in Model.Stats) { <div><dt>@s.Value</dt><dd>@s.Label</dd></div> }</dl></div>
+    </div>
+</section>

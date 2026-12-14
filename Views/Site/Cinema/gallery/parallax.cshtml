@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6).ToList(); }
+<section id="galeria" class="cn-sec cn-gpar">
+    <div class="cn-wrap"><header class="cn-head">
+    <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("gallery")</p>
+    <h2 class="cn-title" data-split>@Model.Title("gallery", "Nuestro espacio")</h2>
+</header></div>
+    <div class="cn-gpar-cols">
+        @for (var col = 0; col < 3; col++)
+        {
+            <div class="cn-gpar-col" data-parallax="@(col == 1 ? "-0.18" : "0.12")">
+                @for (var i = col; i < g.Count; i += 3)
+                {
+                    <figure class="cn-gpar-item"><img src="@g[i].Url" alt="@g[i].Caption" loading="lazy" data-lightbox /></figure>
+                }
+            </div>
+        }
+    </div>
+</section>

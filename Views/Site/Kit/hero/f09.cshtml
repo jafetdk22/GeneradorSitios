@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d9-compare" data-compare style="--pos:50%"><img class="d9-before" src="@Model.CoverImage" alt="Antes" /><div class="d9-after-w"><img class="d9-after" src="@Model.CoverImage" alt="Después" /></div>
+    <input class="d9-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" data-compare-range /><span class="d9-handle" aria-hidden="true">⟷</span>
+    <span class="d9-lbl d9-lbl-a">Antes</span><span class="d9-lbl d9-lbl-b">Después</span>
+    <div class="d9-hero-text"><h1>@Model.HeroTitle</h1><p>@c.Description</p></div></section>

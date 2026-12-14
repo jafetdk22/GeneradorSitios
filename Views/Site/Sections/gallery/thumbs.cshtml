@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(4); }
+<section id="galeria" class="sec ga-thumbs @Model.AltClass">
+    <div class="container">
+        @Model.Head("Galería", "Recorra nuestras instalaciones")
+        <div class="ga-th" data-thumbs>
+            <figure class="ga-item ga-th-main"><img src="@g[0].Url" alt="@g[0].Caption" data-lightbox data-main /></figure>
+            <div class="ga-th-list">
+                @for (var i = 0; i < g.Count; i++)
+                {
+                    <button type="button" class="@(i == 0 ? "active" : "")" data-src="@g[i].Url" aria-label="Ver imagen @(i + 1)"><img src="@g[i].Url" alt="" loading="lazy" /></button>
+                }
+            </div>
+        </div>
+    </div>
+</section>

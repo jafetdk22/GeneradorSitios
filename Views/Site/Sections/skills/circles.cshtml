@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-circles @Model.AltClass">
+    <div class="container">
+        @Model.Head("Habilidades", "Competencias clave", null, true)
+        <div class="sk-circle-grid">
+            @foreach (var s in c.Skills)
+            {
+                <div class="sk-circle-item">
+                    <div class="sk-circle" style="--p:@(s.Level)"><span>@s.Level%</span></div>
+                    <strong>@s.Name</strong>
+                </div>
+            }
+        </div>
+    </div>
+</section>

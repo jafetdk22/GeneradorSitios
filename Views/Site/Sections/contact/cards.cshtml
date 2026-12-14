@@ -1,0 +1,32 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec co-cards @Model.AltClass">
+    <div class="container">
+        @Model.Head("Contacto", "Estamos para atenderle", null, true)
+        <div class="row g-4 justify-content-center">
+            @if (Model.PhoneLink != null || Model.WhatsAppLink != null)
+            {
+                <div class="col-sm-6 col-lg-3"><div class="card-x co-card h-100">@Model.Icon("phone", 30)<h3>Teléfono</h3>
+                    @if (Model.PhoneLink != null) { <a href="@Model.PhoneLink">@c.Phone</a> }
+                    @if (Model.WhatsAppLink != null) { <a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a> }
+                </div></div>
+            }
+            @if (Model.MailLink != null)
+            {
+                <div class="col-sm-6 col-lg-3"><div class="card-x co-card h-100">@Model.Icon("mail", 30)<h3>Correo</h3><a href="@Model.MailLink">@c.Email</a></div></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.FullAddress))
+            {
+                <div class="col-sm-6 col-lg-3"><div class="card-x co-card h-100">@Model.Icon("pin", 30)<h3>Dirección</h3><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></div></div>
+            }
+            @if (Model.Hours.Any())
+            {
+                <div class="col-sm-6 col-lg-3"><div class="card-x co-card h-100">@Model.Icon("clock", 30)<h3>Horario</h3>
+                    @foreach (var h in Model.Hours) { <span>@h.Days: @h.Time</span> }
+                </div></div>
+            }
+        </div>
+        <div class="text-center mt-5">@Model.PrimaryButton()</div>
+    </div>
+</section>

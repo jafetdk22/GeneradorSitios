@@ -1,0 +1,13 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-hero cn-hero-neon" data-hero>
+    <div class="cn-neon-grid" aria-hidden="true"></div>
+    <div class="cn-wrap cn-hero-inner cn-hero-center">
+        <p class="cn-eyebrow" data-hero-item>@c.Profession</p>
+        <h1 class="cn-display cn-neon-title" data-neon>@Model.HeroTitle</h1>
+        <p class="cn-lead" data-hero-item>@c.Description</p>
+        <div class="cn-actions cn-actions-center" data-hero-item><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a> <a class="cn-link" href="@Model.SecondaryCtaHref">@c.Cta.SecondaryText</a></div>
+    </div>
+    <div class="cn-eq" aria-hidden="true">@for (var i = 0; i < 48; i++) { <i style="--d:@((i * 37 % 100) / 100.0);--h:@(30 + (i * 53 % 70))%"></i> }</div>
+</section>

@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sk-checklist @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                @Model.Head("Especialidades", "Experiencia que respalda cada caso", c.Description)
+            </div>
+            <div class="col-lg-7">
+                <ul class="checks two big">
+                    @foreach (var s in c.Skills) { <li>@Model.Icon("check", 24) <span>@s.Name</span></li> }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

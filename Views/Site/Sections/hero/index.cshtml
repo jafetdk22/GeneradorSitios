@@ -1,0 +1,27 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var items = c.Services.Take(5).ToList(); }
+<section class="hero sg-hero sg-index pattern-bg">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-eyebrow sg-in">@c.Profession</span>
+                <h1 class="hero-title sg-in">@Model.HeroTitle</h1>
+                <p class="hero-lead sg-in">@c.Description</p>
+                <div class="hero-actions sg-in">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            @if (items.Count > 0)
+            {
+                <div class="col-lg-5">
+                    <ol class="sg-idx-list sg-in">
+                        @for (var i = 0; i < items.Count; i++)
+                        {
+                            <li><a href="#servicios"><span class="sg-idx-n">@((i + 1).ToString("00"))</span><span class="sg-idx-t">@items[i].Title</span>@Model.Icon("arrow", 18)</a></li>
+                        }
+                    </ol>
+                </div>
+            }
+        </div>
+    </div>
+</section>

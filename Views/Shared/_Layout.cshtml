@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Generador de Sitios</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+<nav class="navbar navbar-expand-md admin-nav sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Clients" asp-action="Index">
+            <span class="brand-mark">G</span>
+            <span><strong>Generador</strong> de Sitios</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-label="Menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNav">
+            <ul class="navbar-nav ms-auto gap-md-1">
+                <li class="nav-item"><a class="nav-link" asp-controller="Clients" asp-action="Index">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Sites" asp-action="Index">Sitios generados</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Templates" asp-action="Index">Plantillas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Guias">🚀 Publicar mi sitio</a></li>
+                <li class="nav-item ms-md-2"><a class="btn btn-sm btn-brand" asp-controller="Clients" asp-action="Create">+ Nuevo cliente</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="@(ViewData["Fluid"] is true ? "container-fluid px-3 px-lg-4" : "container") py-4">
+    @if (TempData["Ok"] is string ok)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">@ok<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">@err<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @RenderBody()
+</main>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

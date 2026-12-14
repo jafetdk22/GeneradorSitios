@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d3-hero"><p class="d3-vertical" aria-hidden="true">@c.DisplayBrand</p>
+    <div class="d3-hero-main"><h1>@Model.HeroTitle</h1><p>@c.Description</p></div>
+    <figure class="d3-hero-img"><img src="@Model.CoverImage" alt="@c.DisplayBrand" /></figure>
+    <div class="d3-tape" aria-hidden="true">@for (var k = 0; k < 6; k++) { <span>@c.Cta.PrimaryText ★ SIN ESPERAS ★</span> }</div></section>

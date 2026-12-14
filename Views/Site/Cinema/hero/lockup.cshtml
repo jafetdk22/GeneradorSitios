@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{
+    // Logotipo con producto: la marca se parte en dos y la foto aparece entre las palabras
+    // ("Torra ☕ Café"). Con el scroll las palabras se separan y la foto llena la pantalla.
+    var c = Model.Client;
+    var words = c.DisplayBrand.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    string a, b;
+    if (words.Length > 1) { a = words[0]; b = string.Join(' ', words.Skip(1)); }
+    else { var w = c.DisplayBrand; var h = Math.Max(1, w.Length / 2); a = w[..h]; b = w[h..]; }
+}
+<section class="cn-hero cn-hero-lockup" data-hero data-lockup>
+    <div class="cn-lock-stage">
+        <p class="cn-eyebrow cn-lock-eyebrow" data-hero-item>@c.Profession</p>
+        <h1 class="cn-lock-title" aria-label="@c.DisplayBrand">
+            <span class="cn-lock-a" aria-hidden="true" data-lock-a>@a</span>
+            <span class="cn-lock-media" aria-hidden="true" data-lock-media><img src="@Model.CoverImage" alt="" fetchpriority="high" /></span>
+            <span class="cn-lock-b" aria-hidden="true" data-lock-b>@b</span>
+        </h1>
+        <div class="cn-lock-meta" data-hero-item>
+            <p class="cn-lead">@Model.HeroTitle</p>
+            <div class="cn-actions"><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a></div>
+        </div>
+    </div>
+    <div class="cn-wrap cn-lock-after"><p class="cn-lead cn-lead-xl" data-split>@c.Description</p></div>
+</section>

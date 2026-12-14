@@ -1,0 +1,25 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var stats = Model.Stats.ToList(); }
+<section class="hero sg-hero sg-headline pattern-bg">
+    <div class="container">
+        <span class="hero-eyebrow sg-in">@c.Profession</span>
+        <h1 class="hero-title sg-hl-title sg-in">@Model.HeroTitle</h1>
+        <div class="row g-4 g-lg-5 align-items-end">
+            <div class="col-lg-5 sg-in">
+                <p class="hero-lead">@c.Description</p>
+                <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton()</div>
+            </div>
+            <div class="col-lg-7 sg-in">
+                <div class="sg-hl-media"><img src="@Model.CoverImage" alt="@c.DisplayBrand" /></div>
+            </div>
+        </div>
+        @if (stats.Count > 0)
+        {
+            <dl class="sg-stats sg-in">
+                @foreach (var s in stats) { <div><dt>@s.Value</dt><dd>@s.Label</dd></div> }
+            </dl>
+        }
+    </div>
+</section>

@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "t101",
+    "name": "Aurora",
+    "style": "Moderno",
+    "collection": "skills",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Mundo bento: cada sección es un panel redondeado sobre fondo gris, con botones negros en píldora. Menú flotante de cristal, portada de cine a pantalla completa, servicios en mosaico bento y pie con la marca en grande.",
+    "recommendedFor": [
+      "Clínicas",
+      "Odontólogos",
+      "Médicos",
+      "Nutriólogos"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:cinema",
+      "services:bento",
+      "about:portrait",
+      "skills:chips",
+      "gallery:rail",
+      "cta:inset",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "pill",
+      "card": "lifted",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "bento"
+    },
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#0f2a3d",
+      "secondary": "#eef4f6",
+      "accent": "#f2a541"
+    }
+  },
+  {
+    "id": "t102",
+    "name": "Tinta",
+    "style": "Editorial",
+    "collection": "skills",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Mundo revista: dobles filetes, letras capitulares, texto a dos columnas y títulos en serifa. Menú numerado, titular de revista con foto panorámica, servicios en índice con filetes y una declaración como perfil.",
+    "recommendedFor": [
+      "Abogados",
+      "Arquitectos",
+      "Consultores",
+      "Despachos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:headline",
+      "services:ledger",
+      "about:manifesto",
+      "experience:ledger",
+      "gallery:editorial",
+      "cta:statement",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "magazine"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Newsreader"
+    },
+    "demoPalette": {
+      "primary": "#1d1b18",
+      "secondary": "#efe9df",
+      "accent": "#b4532a"
+    }
+  },
+  {
+    "id": "t103",
+    "name": "Bóveda",
+    "style": "Premium",
+    "collection": "skills",
+    "description": "Lujosa, con contraste alto y acabados dorados. Mundo noir: lujo oscuro con grano de película, filetes dorados y serifas ligeras. Fondo oscuro con acentos dorados, foto en arco, servicios con columna fija y pie con marca monumental.",
+    "recommendedFor": [
+      "Abogados",
+      "Notarios",
+      "Arquitectos",
+      "Asesores financieros"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:arch",
+      "services:sticky",
+      "about:portrait",
+      "skills:chips",
+      "gallery:editorial",
+      "cta:inset",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "solid",
+      "card": "border",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "noir"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#12100e",
+      "secondary": "#26221c",
+      "accent": "#c8a96a"
+    }
+  },
+  {
+    "id": "t104",
+    "name": "Índice",
+    "style": "Minimalista",
+    "collection": "skills",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Mundo suizo: retícula estricta, números de sección gigantes y fotografías en blanco y negro. Portada tipográfica con índice de servicios, filetes finos y galería en carrusel deslizable.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Diseñadores",
+      "Ingenieros",
+      "Consultores"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:index",
+      "services:ledger",
+      "about:manifesto",
+      "experience:ledger",
+      "gallery:rail",
+      "cta:statement",
+      "contact:ledger",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "swiss"
+    },
+    "fonts": {
+      "heading": "Hanken Grotesk",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#111418",
+      "secondary": "#f3f3f1",
+      "accent": "#2f6f5e"
+    }
+  },
+  {
+    "id": "t105",
+    "name": "Clínica Norte",
+    "style": "Institucional",
+    "collection": "skills",
+    "description": "Clara y confiable, pensada para organizaciones. Mundo bento: cada sección es un panel redondeado sobre fondo gris, con botones negros en píldora. Menú de cristal, portada con tarjeta superpuesta, servicios en mosaico y contacto en mosaicos de acceso rápido.",
+    "recommendedFor": [
+      "Clínicas",
+      "Médicos",
+      "Odontólogos",
+      "Terapeutas"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:offset",
+      "services:bento",
+      "about:portrait",
+      "experience:ledger",
+      "gallery:rail",
+      "cta:inset",
+      "contact:tiles",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "bento"
+    },
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#0b4f6c",
+      "secondary": "#e8f3f7",
+      "accent": "#20bf9f"
+    }
+  },
+  {
+    "id": "t106",
+    "name": "Sereno",
+    "style": "Elegante",
+    "collection": "skills",
+    "description": "Refinada, con serifas y detalles finos. Mundo noir: lujo oscuro con grano de película, filetes dorados y serifas ligeras. Foto en arco con marco fino, títulos en cursiva, servicios con columna fija y perfil en forma de declaración.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:arch",
+      "services:sticky",
+      "about:manifesto",
+      "skills:chips",
+      "gallery:editorial",
+      "cta:statement",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 2,
+      "button": "solid",
+      "card": "border",
+      "surface": "dark",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "noir"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#3b2f2a",
+      "secondary": "#f4ede6",
+      "accent": "#b07a5b"
+    }
+  },
+  {
+    "id": "t107",
+    "name": "Cénit",
+    "style": "Ejecutivo",
+    "collection": "skills",
+    "description": "Formal y directa, orientada a la toma de decisiones. Mundo suizo: retícula estricta, números de sección gigantes y fotografías en blanco y negro. Titular a gran escala con cifras clave, servicios en índice y trayectoria en tabla de filetes.",
+    "recommendedFor": [
+      "Asesores financieros",
+      "Auditores",
+      "Consultores",
+      "Contadores"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:headline",
+      "services:ledger",
+      "about:portrait",
+      "experience:ledger",
+      "cta:inset",
+      "contact:ledger",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "light",
+      "heading": "upper",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none",
+      "world": "swiss"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0e1b2c",
+      "secondary": "#edf0f4",
+      "accent": "#d4a017"
+    }
+  },
+  {
+    "id": "t108",
+    "name": "Marea",
+    "style": "Creativo",
+    "collection": "skills",
+    "description": "Expresiva, con formas orgánicas y composición libre. Mundo orgánico: manchas de color suaves, fotos con silueta orgánica y formas redondeadas. Portada de cine, servicios en mosaico, especialidades como etiquetas de distinto tamaño y secciones con bordes curvos.",
+    "recommendedFor": [
+      "Agencias",
+      "Diseñadores",
+      "Coaches",
+      "Nutriólogos"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:cinema",
+      "services:bento",
+      "about:manifesto",
+      "skills:chips",
+      "gallery:rail",
+      "cta:statement",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 22,
+      "button": "pill",
+      "card": "glass",
+      "surface": "paper",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "organic"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#0d3b3f",
+      "secondary": "#e6f2ef",
+      "accent": "#ff7a59"
+    }
+  },
+  {
+    "id": "t109",
+    "name": "Atelier",
+    "style": "Editorial",
+    "collection": "skills",
+    "description": "Inspirada en revistas: titulares grandes y ritmo de lectura. Mundo brutalista: bordes negros gruesos, sombras duras y titulares en mayúsculas. Composición asimétrica con tarjeta superpuesta, galería tipo revista y pie con marca monumental.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Diseñadores",
+      "Abogados",
+      "Despachos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:offset",
+      "services:sticky",
+      "about:portrait",
+      "gallery:editorial",
+      "experience:ledger",
+      "cta:statement",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "brutal"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Space Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#22201c",
+      "secondary": "#ece6da",
+      "accent": "#8c3b2a"
+    }
+  },
+  {
+    "id": "t110",
+    "name": "Sintaxis",
+    "style": "Tecnológico",
+    "collection": "skills",
+    "description": "Tecnológica, con retículas y alto contraste. Mundo aurora: luces de color en movimiento, tarjetas de cristal y titulares en degradado. Modo oscuro con retícula, titular a gran escala, servicios en mosaico bento y contacto en mosaicos.",
+    "recommendedFor": [
+      "Ingenieros",
+      "Consultores",
+      "Agencias",
+      "Auditores"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:headline",
+      "services:bento",
+      "skills:chips",
+      "about:portrait",
+      "experience:ledger",
+      "cta:inset",
+      "contact:tiles",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "solid",
+      "card": "glass",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0b1220",
+      "secondary": "#121a2b",
+      "accent": "#4fd1c5"
+    }
+  },
+  {
+    "id": "t111",
+    "name": "Ámbar",
+    "style": "Profesional",
+    "collection": "skills",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Mundo orgánico: manchas de color suaves, fotos con silueta orgánica y formas redondeadas. Foto en arco, servicios en índice con filetes, galería deslizable y tonos cálidos.",
+    "recommendedFor": [
+      "Nutriólogos",
+      "Psicólogos",
+      "Médicos",
+      "Coaches"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:arch",
+      "services:ledger",
+      "about:portrait",
+      "skills:chips",
+      "gallery:rail",
+      "cta:inset",
+      "contact:tiles",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 22,
+      "button": "pill",
+      "card": "shadow",
+      "surface": "paper",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "organic"
+    },
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "DM Sans"
+    },
+    "demoPalette": {
+      "primary": "#2b3a2f",
+      "secondary": "#eef2ea",
+      "accent": "#d98e32"
+    }
+  },
+  {
+    "id": "t112",
+    "name": "Ancla",
+    "style": "Clásico",
+    "collection": "skills",
+    "description": "Tradicional, inspirada en papel y tipografía de libro. Mundo revista: dobles filetes, letras capitulares, texto a dos columnas y títulos en serifa. Titular de libro sobre papel, servicios en índice, trayectoria en tabla y declaración como perfil.",
+    "recommendedFor": [
+      "Notarios",
+      "Abogados",
+      "Despachos",
+      "Contadores"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:headline",
+      "services:ledger",
+      "about:manifesto",
+      "experience:ledger",
+      "gallery:editorial",
+      "cta:statement",
+      "contact:ledger",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "magazine"
+    },
+    "fonts": {
+      "heading": "Libre Caslon Text",
+      "body": "Source Sans 3"
+    },
+    "demoPalette": {
+      "primary": "#2a2118",
+      "secondary": "#efe7d8",
+      "accent": "#8a6b2e"
+    }
+  },
+  {
+    "id": "t113",
+    "name": "Umbral",
+    "style": "Corporativo",
+    "collection": "skills",
+    "description": "Sobria y estructurada para firmas y empresas. Mundo suizo: retícula estricta, números de sección gigantes y fotografías en blanco y negro. Menú de cristal, tarjeta superpuesta a la fotografía, servicios con columna fija y pie con marca monumental.",
+    "recommendedFor": [
+      "Despachos",
+      "Consultores",
+      "Contadores",
+      "Abogados"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:offset",
+      "services:sticky",
+      "about:portrait",
+      "experience:ledger",
+      "skills:chips",
+      "cta:inset",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "solid",
+      "card": "border",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "swiss"
+    },
+    "fonts": {
+      "heading": "Manrope",
+      "body": "Manrope"
+    },
+    "demoPalette": {
+      "primary": "#10284a",
+      "secondary": "#edf1f7",
+      "accent": "#e0703a"
+    }
+  },
+  {
+    "id": "t114",
+    "name": "Lumen",
+    "style": "Moderno",
+    "collection": "skills",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Mundo retro: tonos crema, contornos gruesos, sombras de color y franjas de los setenta. Portada con índice de servicios, botones en degradado, mosaico bento y galería deslizable.",
+    "recommendedFor": [
+      "Coaches",
+      "Agencias",
+      "Consultores",
+      "Odontólogos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:index",
+      "services:bento",
+      "about:portrait",
+      "gallery:rail",
+      "skills:chips",
+      "cta:inset",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "gradient",
+      "card": "lifted",
+      "surface": "paper",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "retro"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#14213d",
+      "secondary": "#eef1f8",
+      "accent": "#fca311"
+    }
+  },
+  {
+    "id": "t115",
+    "name": "Ébano",
+    "style": "Premium",
+    "collection": "skills",
+    "description": "Lujosa, con contraste alto y acabados dorados. Mundo aurora: luces de color en movimiento, tarjetas de cristal y titulares en degradado. Modo oscuro de alto contraste, portada de cine, servicios en índice y declaración como perfil.",
+    "recommendedFor": [
+      "Notarios",
+      "Abogados",
+      "Asesores financieros",
+      "Arquitectos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:cinema",
+      "services:ledger",
+      "about:manifesto",
+      "experience:ledger",
+      "gallery:editorial",
+      "cta:statement",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "sharp",
+      "card": "border",
+      "surface": "dark",
+      "heading": "upper",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Sora",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0f0f10",
+      "secondary": "#19191b",
+      "accent": "#b89b5e"
+    }
+  },
+  {
+    "id": "t116",
+    "name": "Brisa",
+    "style": "Minimalista",
+    "collection": "skills",
+    "description": "Mucho espacio en blanco y jerarquía tipográfica limpia. Mundo bento: cada sección es un panel redondeado sobre fondo gris, con botones negros en píldora. Foto en arco, mucho aire, servicios en índice y llamada a la acción tipográfica.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Terapeutas",
+      "Nutriólogos",
+      "Coaches"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:arch",
+      "services:ledger",
+      "about:manifesto",
+      "gallery:rail",
+      "cta:statement",
+      "contact:ledger",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "pill",
+      "card": "border",
+      "surface": "light",
+      "heading": "normal",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "bento"
+    },
+    "fonts": {
+      "heading": "Figtree",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#23302b",
+      "secondary": "#f2f5f3",
+      "accent": "#5c8f7b"
+    }
+  },
+  {
+    "id": "t117",
+    "name": "Sólido",
+    "style": "Institucional",
+    "collection": "skills",
+    "description": "Clara y confiable, pensada para organizaciones. Mundo suizo: retícula estricta, números de sección gigantes y fotografías en blanco y negro. Titular a gran escala con cifras, servicios con columna fija, tarjetas con barra de acento y contacto en mosaicos.",
+    "recommendedFor": [
+      "Clínicas",
+      "Despachos",
+      "Contadores",
+      "Notarios"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:headline",
+      "services:sticky",
+      "about:portrait",
+      "experience:ledger",
+      "gallery:rail",
+      "cta:inset",
+      "contact:tiles",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "solid",
+      "card": "border",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "swiss"
+    },
+    "fonts": {
+      "heading": "Hanken Grotesk",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#13315c",
+      "secondary": "#eaf0f8",
+      "accent": "#2a9d8f"
+    }
+  },
+  {
+    "id": "t118",
+    "name": "Raíz",
+    "style": "Creativo",
+    "collection": "skills",
+    "description": "Expresiva, con formas orgánicas y composición libre. Mundo retro: tonos crema, contornos gruesos, sombras de color y franjas de los setenta. Tarjeta superpuesta, títulos en cursiva, ondas entre secciones y especialidades como etiquetas.",
+    "recommendedFor": [
+      "Nutriólogos",
+      "Terapeutas",
+      "Diseñadores",
+      "Psicólogos"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:offset",
+      "services:bento",
+      "about:manifesto",
+      "skills:chips",
+      "gallery:editorial",
+      "cta:inset",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "pill",
+      "card": "flat",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "retro"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#3d2b1f",
+      "secondary": "#f5ece1",
+      "accent": "#e76f51"
+    }
+  },
+  {
+    "id": "t119",
+    "name": "Atlas",
+    "style": "Ejecutivo",
+    "collection": "skills",
+    "description": "Formal y directa, orientada a la toma de decisiones. Mundo brutalista: bordes negros gruesos, sombras duras y titulares en mayúsculas. Portada de cine con cifras clave, servicios con columna fija y llamada a la acción tipográfica.",
+    "recommendedFor": [
+      "Consultores",
+      "Asesores financieros",
+      "Auditores",
+      "Despachos"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:cinema",
+      "services:sticky",
+      "about:portrait",
+      "experience:ledger",
+      "skills:chips",
+      "cta:statement",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "solid",
+      "card": "border",
+      "surface": "paper",
+      "heading": "upper",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "brutal"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Space Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#102a43",
+      "secondary": "#f0f4f8",
+      "accent": "#f0b429"
+    }
+  },
+  {
+    "id": "t120",
+    "name": "Origen",
+    "style": "Profesional",
+    "collection": "skills",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Mundo bento: cada sección es un panel redondeado sobre fondo gris, con botones negros en píldora. Portada con índice de servicios sobre papel, servicios con columna fija y galería tipo revista.",
+    "recommendedFor": [
+      "Médicos",
+      "Odontólogos",
+      "Psicólogos",
+      "Abogados"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:index",
+      "services:sticky",
+      "about:portrait",
+      "experience:ledger",
+      "gallery:editorial",
+      "cta:inset",
+      "contact:ledger",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "bento"
+    },
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#1f3a3d",
+      "secondary": "#eef3f1",
+      "accent": "#c46d3b"
+    }
+  },
+  {
+    "id": "t121",
+    "name": "Sintagma",
+    "style": "Tecnológico",
+    "collection": "skills",
+    "description": "Tecnológica, con retículas y alto contraste. Mundo brutalista: bordes negros gruesos, sombras duras y titulares en mayúsculas. Modo oscuro con retícula, índice de servicios en portada, títulos numerados y contacto en mosaicos.",
+    "recommendedFor": [
+      "Ingenieros",
+      "Agencias",
+      "Consultores",
+      "Auditores"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:index",
+      "services:ledger",
+      "skills:chips",
+      "about:manifesto",
+      "experience:ledger",
+      "cta:statement",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "sharp",
+      "card": "border",
+      "surface": "paper",
+      "heading": "numbered",
+      "density": "compact",
+      "divider": "none",
+      "pattern": "none",
+      "world": "brutal"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "IBM Plex Sans"
+    },
+    "demoPalette": {
+      "primary": "#0a0f1a",
+      "secondary": "#111827",
+      "accent": "#7dd3fc"
+    }
+  },
+  {
+    "id": "t122",
+    "name": "Alabastro",
+    "style": "Elegante",
+    "collection": "skills",
+    "description": "Refinada, con serifas y detalles finos. Mundo revista: dobles filetes, letras capitulares, texto a dos columnas y títulos en serifa. Menú de cristal, tarjeta superpuesta, títulos en cursiva y galería deslizable sobre papel.",
+    "recommendedFor": [
+      "Odontólogos",
+      "Clínicas",
+      "Arquitectos",
+      "Médicos"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:offset",
+      "services:sticky",
+      "about:manifesto",
+      "gallery:rail",
+      "skills:chips",
+      "cta:inset",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "solid",
+      "card": "border",
+      "surface": "paper",
+      "heading": "italic",
+      "density": "airy",
+      "divider": "none",
+      "pattern": "none",
+      "world": "magazine"
+    },
+    "fonts": {
+      "heading": "Newsreader",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#2c2420",
+      "secondary": "#efe8df",
+      "accent": "#a3814b"
+    }
+  },
+  {
+    "id": "t123",
+    "name": "Meridiano",
+    "style": "Corporativo",
+    "collection": "skills",
+    "description": "Sobria y estructurada para firmas y empresas. Mundo bento: cada sección es un panel redondeado sobre fondo gris, con botones negros en píldora. Titular a gran escala con foto panorámica, servicios en índice, trayectoria en tabla y contacto en mosaicos.",
+    "recommendedFor": [
+      "Contadores",
+      "Auditores",
+      "Despachos",
+      "Consultores"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:headline",
+      "services:ledger",
+      "about:portrait",
+      "experience:ledger",
+      "gallery:rail",
+      "cta:inset",
+      "contact:tiles",
+      "footer:ledger"
+    ],
+    "theme": {
+      "radius": 18,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "rule",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "bento"
+    },
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#0f3057",
+      "secondary": "#e7eef7",
+      "accent": "#00a6a6"
+    }
+  },
+  {
+    "id": "t124",
+    "name": "Faro",
+    "style": "Profesional",
+    "collection": "skills",
+    "description": "Equilibrada y cercana, ideal para consultorios y despachos. Mundo revista: dobles filetes, letras capitulares, texto a dos columnas y títulos en serifa. Foto en arco, servicios en mosaico bento, secciones con bordes curvos y tonos serenos.",
+    "recommendedFor": [
+      "Psicólogos",
+      "Nutriólogos",
+      "Médicos",
+      "Terapeutas"
+    ],
+    "layout": [
+      "header:numbered",
+      "hero:arch",
+      "services:bento",
+      "about:portrait",
+      "skills:chips",
+      "gallery:editorial",
+      "cta:statement",
+      "contact:tiles",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 0,
+      "button": "pill",
+      "card": "border",
+      "surface": "paper",
+      "heading": "eyebrow",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "magazine"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Newsreader"
+    },
+    "demoPalette": {
+      "primary": "#264653",
+      "secondary": "#edf4f4",
+      "accent": "#e9c46a"
+    }
+  },
+  {
+    "id": "t125",
+    "name": "Monolito",
+    "style": "Moderno",
+    "collection": "skills",
+    "description": "Dinámica, con bloques redondeados y acentos vivos. Mundo aurora: luces de color en movimiento, tarjetas de cristal y titulares en degradado. Portada de cine, servicios en índice, declaración como perfil y pie con marca monumental.",
+    "recommendedFor": [
+      "Arquitectos",
+      "Ingenieros",
+      "Agencias",
+      "Abogados"
+    ],
+    "layout": [
+      "header:glass",
+      "hero:cinema",
+      "services:ledger",
+      "about:manifesto",
+      "experience:ledger",
+      "gallery:editorial",
+      "cta:inset",
+      "contact:ledger",
+      "footer:wordmark"
+    ],
+    "theme": {
+      "radius": 16,
+      "button": "solid",
+      "card": "border",
+      "surface": "dark",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "aurora"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#1b263b",
+      "secondary": "#eef1f6",
+      "accent": "#ef6f6c"
+    }
+  }
+]

@@ -1,0 +1,177 @@
+@model VideoPageModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{
+    var agency = Config.GetSection("Agency");
+    var tpl = Model.Template;
+    ViewData["Title"] = $"Video · {tpl.Id} {tpl.Name}";
+    ViewData["Fluid"] = true;
+    var tplIndex = Model.Templates.ToList().IndexOf(tpl);
+    var prev = Model.Templates[(tplIndex - 1 + Model.Templates.Count) % Model.Templates.Count];
+    var next = Model.Templates[(tplIndex + 1) % Model.Templates.Count];
+}
+@if (Model.FontsUrl is string fonts)
+{
+    <link rel="stylesheet" href="@fonts" />
+}
+
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <div class="me-auto">
+        <a href="@Model.BackUrl" class="small text-secondary text-decoration-none">@Model.BackText</a>
+        <h1 class="h4 mb-0">Video para redes sociales · plantilla @tpl.Id @tpl.Name</h1>
+        <div class="small text-secondary">
+            @tpl.Style · datos de <strong>@Model.Client.DisplayBrand</strong>
+            @if (Model.IsDemo) { <span class="badge text-bg-warning ms-1">datos de ejemplo</span> }
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-light" href="@Model.TemplateUrlPattern.Replace("__T__", prev.Id)" title="Plantilla anterior">‹ @prev.Id</a>
+        <a class="btn btn-light" href="@Model.TemplateUrlPattern.Replace("__T__", next.Id)" title="Plantilla siguiente">@next.Id ›</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Opciones -->
+    <div class="col-12 col-xl-4">
+        <div class="panel">
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <label class="form-label" for="vTemplate">Plantilla (estilo del video)</label>
+                    <select id="vTemplate" class="form-select">
+                        @foreach (var g in Model.Templates.GroupBy(t => t.Style).OrderBy(g => g.Key))
+                        {
+                            <optgroup label="@g.Key">
+                                @foreach (var t in g) { <option value="@t.Id" selected="@(t.Id == tpl.Id)">@t.Id · @t.Name</option> }
+                            </optgroup>
+                        }
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="vSource">Datos del video</label>
+                    <select id="vSource" class="form-select">
+                        @foreach (var g in Model.Sources.GroupBy(s => s.Group))
+                        {
+                            <optgroup label="@g.Key">
+                                @foreach (var s in g) { <option value="@s.Url" selected="@s.Selected">@s.Label</option> }
+                            </optgroup>
+                        }
+                    </select>
+                    <div class="form-text">
+                        @if (Model.IsDemo)
+                        {
+                            <text>Elige uno de tus clientes para usar su información, imágenes y colores reales.</text>
+                        }
+                        else
+                        {
+                            <text>Se usan los colores e imágenes del cliente con las tipografías de la plantilla.</text>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="h6">Formato</h2>
+            <div class="vid-formats mb-3" role="radiogroup">
+                <label><input type="radio" name="vfmt" value="9x16" checked /><span><b>9:16</b> Reels · TikTok · Historias</span></label>
+                <label><input type="radio" name="vfmt" value="1x1" /><span><b>1:1</b> Publicación (feed)</span></label>
+                <label><input type="radio" name="vfmt" value="4x5" /><span><b>4:5</b> Feed vertical</span></label>
+                <label><input type="radio" name="vfmt" value="16x9" /><span><b>16:9</b> YouTube · Facebook · web</span></label>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label" for="vDur">Duración</label>
+                    <select id="vDur" class="form-select">
+                        <option value="10">10 segundos</option>
+                        <option value="15" selected>15 segundos</option>
+                        <option value="20">20 segundos</option>
+                        <option value="30">30 segundos</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label" for="vStyle">Animación</label>
+                    <select id="vStyle" class="form-select">
+                        <option value="auto">Según la plantilla</option>
+                        <option value="elegante">Elegante</option>
+                        <option value="dinamico">Dinámico</option>
+                        <option value="corporativo">Corporativo</option>
+                    </select>
+                </div>
+            </div>
+
+            <h2 class="h6 mt-4">Textos del video</h2>
+            <div class="mb-2"><label class="form-label" for="vTagline">Titular</label><input id="vTagline" class="form-control" /></div>
+            <div class="mb-2"><label class="form-label" for="vCtaTitle">Mensaje final</label><input id="vCtaTitle" class="form-control" /></div>
+            <div class="row g-2 mb-2">
+                <div class="col-6"><label class="form-label" for="vCtaButton">Botón</label><input id="vCtaButton" class="form-control" /></div>
+                <div class="col-6"><label class="form-label" for="vLocation">Ubicación</label><input id="vLocation" class="form-control" /></div>
+            </div>
+            <div class="mb-3"><label class="form-label" for="vContact">Contacto</label><input id="vContact" class="form-control" /></div>
+
+            <div class="form-check form-switch mb-1">
+                <input class="form-check-input" type="checkbox" id="vMusic" checked />
+                <label class="form-check-label" for="vMusic">Música de fondo (generada, libre de derechos)</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="form-check-input" type="checkbox" id="vDevices" checked />
+                <label class="form-check-label" for="vDevices">Navegar el sitio dentro de una computadora y un celular</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="form-check-input" type="checkbox" id="vAgency" @(Model.IsDemo ? "checked" : "") />
+                <label class="form-check-label" for="vAgency">Cierre con nuestro contacto y QR de Instagram (@@@agency["Instagram"])</label>
+            </div>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="vSubs" checked />
+                <label class="form-check-label" for="vSubs">Mostrar marca de agua con el nombre del negocio</label>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-outline-brand" id="vPlay">▶ Reproducir vista previa</button>
+                <button type="button" class="btn btn-brand btn-lg" id="vRecord">● Generar y descargar video</button>
+            </div>
+            <div class="progress mt-3 d-none" id="vProgressWrap" role="progressbar" aria-label="Progreso de grabación">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" id="vProgress" style="width:0%"></div>
+            </div>
+            <p class="small text-secondary mt-2 mb-0" id="vStatus">
+                La grabación se hace en tiempo real dentro del navegador: mantén esta pestaña visible mientras termina.
+            </p>
+        </div>
+    </div>
+
+    <!-- Lienzo -->
+    <div class="col-12 col-xl-8">
+        <div class="preview-shell">
+            <div class="preview-toolbar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="small text-secondary ms-2" id="vInfo">1080 × 1920</span>
+            </div>
+            <div class="vid-stage">
+                <canvas id="vCanvas" width="1080" height="1920"></canvas>
+            </div>
+        </div>
+        <div class="panel mt-3 d-none" id="vResult">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <video id="vVideo" controls playsinline></video>
+                <div>
+                    <h2 class="h6 mb-1">Video listo</h2>
+                    <p class="small text-secondary mb-2" id="vResultInfo"></p>
+                    <a class="btn btn-brand" id="vDownload">⬇ Descargar de nuevo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.VIDEO_DATA = @Html.Raw(Model.DataJson);
+        window.VIDEO_TEMPLATE_URL = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TemplateUrlPattern));
+        window.VIDEO_IS_DEMO = @(Model.IsDemo ? "true" : "false");
+        window.VIDEO_AGENCY = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new {
+            name = agency["Name"], handle = agency["Instagram"], qr = Url.Content("~" + (agency["QrImage"] ?? "/img/qr-instagram.png")),
+            ctaTitle = agency["CtaTitle"], ctaButton = agency["CtaButton"], ctaText = agency["CtaText"],
+            forWhom = Model.Template.RecommendedFor.Take(3).ToArray()
+        }));
+        window.VIDEO_SITE_URL = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SiteUrl));
+    </script>
+    <script src="~/js/site-capture.js" asp-append-version="true"></script>
+    <script src="~/js/promo-video.js" asp-append-version="true"></script>
+}

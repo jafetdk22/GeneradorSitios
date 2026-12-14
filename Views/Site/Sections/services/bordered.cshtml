@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-bordered @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Especialidades", c.Description, true)
+        <div class="sv-bd-grid">
+            @foreach (var s in c.Services)
+            {
+                <article class="sv-bd-cell">
+                    @Model.Icon(s.Icon, 34)
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

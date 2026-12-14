@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec k-sec-dark" id="contacto">
+    <div class="k-wrap k-ct-contact">
+        <div><header class="k-head"><p class="k-kicker">@Model.Label("contact")</p><h2 class="k-title">@Model.Title("contact", "¿Prefieres hablar con alguien?")</h2></header><ul class="k-contact">@if (Model.PhoneLink != null) { <li>@Model.Icon("phone", 18)<a href="@Model.PhoneLink">@c.Phone</a></li> }
+                @if (Model.WhatsAppLink != null) { <li>@Model.Icon("whatsapp", 18)<a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+                @if (Model.MailLink != null) { <li>@Model.Icon("mail", 18)<a href="@Model.MailLink">@c.Email</a></li> }
+                @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li>@Model.Icon("pin", 18)<a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul></div>
+        <dl class="k-hours k-hours-big">@foreach (var h in Model.Hours) { <div><dt>@h.Days</dt><dd>@h.Time</dd></div> }</dl>
+    </div>
+</section>

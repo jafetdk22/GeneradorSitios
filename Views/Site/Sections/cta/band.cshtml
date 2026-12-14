@@ -1,0 +1,12 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-band">
+    <div class="container d-flex flex-column flex-lg-row align-items-lg-center gap-4">
+        <div class="me-lg-auto">
+            <h2 class="ct-title">@c.Cta.BandTitle</h2>
+            @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="mb-0">@c.Cta.BandText</p> }
+        </div>
+        <div class="hero-actions">@Model.PrimaryButton() @Model.SecondaryButton("on-dark", "Contacto")</div>
+    </div>
+</section>

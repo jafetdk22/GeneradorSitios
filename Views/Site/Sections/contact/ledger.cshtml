@@ -1,0 +1,26 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="contacto" class="sec sg-coled @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                @Model.Head("Contacto", "Hablemos de su caso", c.Cta.BandText)
+                <dl class="sg-co-rows">
+                    @if (Model.PhoneLink != null) { <div><dt>Teléfono</dt><dd><a href="@Model.PhoneLink">@c.Phone</a></dd></div> }
+                    @if (Model.WhatsAppLink != null) { <div><dt>WhatsApp</dt><dd><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">@c.WhatsApp</a></dd></div> }
+                    @if (Model.MailLink != null) { <div><dt>Correo</dt><dd><a href="@Model.MailLink">@c.Email</a></dd></div> }
+                    @if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <div><dt>Dirección</dt><dd><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></dd></div> }
+                    @foreach (var h in Model.Hours) { <div><dt>@h.Days</dt><dd>@h.Time</dd></div> }
+                </dl>
+                @Model.SocialList("mt-4")
+            </div>
+            <div class="col-lg-6">
+                <div class="card-x p-4 p-lg-5">
+                    <h3 class="h4 mb-4">Envíenos un mensaje</h3>
+                    @await Html.PartialAsync("~/Views/Site/Shared/_ContactForm.cshtml", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

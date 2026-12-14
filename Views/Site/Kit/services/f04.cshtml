@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d4-svc" id="servicios"><h2>@Model.Title("services", "¿Qué necesita tu mascota?")</h2>
+    <div class="d4-svc-row">@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <a class="d4-bubble" href="#reservar" data-pick="@s.Title" style="--r:@((i % 2 == 0 ? -2 : 2))deg" data-reveal><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /><b>@s.Title</b><small>@s.Description</small></a> }</div></section>

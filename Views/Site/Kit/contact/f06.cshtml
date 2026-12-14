@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d6-contact" id="contacto"><h2>@Model.Title("contact", "Agenda una visita")</h2><div class="d6-contact-g"><ul>@if (Model.PhoneLink != null) { <li><a href="@Model.PhoneLink">@c.Phone</a></li> }
+@if (Model.WhatsAppLink != null) { <li><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+@if (Model.MailLink != null) { <li><a href="@Model.MailLink">@c.Email</a></li> }
+@if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul><form class="k-form " data-kit-form><label class="k-field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label><label class="k-field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" /></label><label class="k-field k-field-full"><span>@Model.Title("form", "¿En qué te ayudamos?")</span><textarea name="mensaje" rows="3" required></textarea></label><p class="k-error" role="alert" hidden>Escribe tu nombre y tu mensaje.</p><button class="k-btn" type="submit">Enviar</button></form></div></section>

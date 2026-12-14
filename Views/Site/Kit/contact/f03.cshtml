@@ -1,0 +1,10 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d3-ticket-wrap" id="reservar"><form class="d3-ticket" data-booking data-hours="@string.Join("|", Model.Hours.Select(h => h.Days + "=" + h.Time))">
+    <div class="d3-ticket-main"><p class="d3-ticket-h">TURNO · @c.DisplayBrand</p><fieldset class="bk-svc"><legend>Servicio</legend><div class="bk-svc-list ">@for (var i = 0; i < c.Services.Count; i++) { <label class="k-opt"><input type="radio" name="servicio" value="@c.Services[i].Title" @(i == 0 ? "checked" : "") /><span><b>@c.Services[i].Title</b><small>@c.Services[i].Description</small></span></label> }</div></fieldset><fieldset class="bk-day"><legend>Día</legend><div class="k-days" data-days><p class="k-note">Escríbenos por WhatsApp para agendar.</p></div></fieldset><fieldset class="bk-time"><legend>Hora</legend><div class="k-times" data-times></div></fieldset></div>
+    <div class="d3-stub"><fieldset class="bk-who"><legend>Tus datos</legend><label class="k-field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label><label class="k-field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" /></label></fieldset><p class="bk-sum" data-summary aria-live="polite"></p><p class="k-error" role="alert" hidden>Elige servicio, día y hora, y escribe tu nombre.</p><button class="k-btn bk-send" type="submit">Imprimir mi turno</button></div></form></section>
+<section class="d3-contact" id="contacto"><ul>@if (Model.PhoneLink != null) { <li><a href="@Model.PhoneLink">@c.Phone</a></li> }
+@if (Model.WhatsAppLink != null) { <li><a href="@Model.WhatsAppLink" target="_blank" rel="noopener">WhatsApp</a></li> }
+@if (Model.MailLink != null) { <li><a href="@Model.MailLink">@c.Email</a></li> }
+@if (!string.IsNullOrWhiteSpace(Model.FullAddress)) { <li><a href="@Model.MapHref" target="_blank" rel="noopener">@Model.FullAddress</a></li> }</ul><dl>@foreach (var h in Model.Hours) { <div><dt>@h.Days</dt><dd>@h.Time</dd></div> }</dl></section>

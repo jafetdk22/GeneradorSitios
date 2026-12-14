@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-sec cn-sticker">
+    <div class="cn-wrap cn-sticker-grid">
+        <h2 class="cn-display cn-display-md" data-split>@c.Cta.BandTitle</h2>
+        <a class="cn-seal" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic aria-label="@c.Cta.PrimaryText">
+            <svg viewBox="0 0 200 200" aria-hidden="true" class="cn-seal-ring"><defs><path id="cn-seal-p" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                <text><textPath href="#cn-seal-p">@c.Cta.PrimaryText.ToUpperInvariant() ✦ @c.DisplayBrand.ToUpperInvariant() ✦ @c.Cta.PrimaryText.ToUpperInvariant() ✦</textPath></text></svg>
+            <span class="cn-seal-core">@Model.Icon("arrow", 34)</span>
+        </a>
+        @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="cn-lead" data-reveal>@c.Cta.BandText</p> }
+    </div>
+</section>

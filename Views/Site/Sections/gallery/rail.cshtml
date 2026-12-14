@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(6); }
+<section id="galeria" class="sec sg-rail @Model.AltClass">
+    <div class="container">
+        <div class="sg-rail-head">
+            @Model.Head("Galería", "Nuestro espacio y trabajo")
+            <div class="sg-rail-nav">
+                <button type="button" class="sg-flip" aria-label="Anterior" data-scroll-target="#sg-rail-track" data-dir="-1">@Model.Icon("arrow", 20)</button>
+                <button type="button" aria-label="Siguiente" data-scroll-target="#sg-rail-track" data-dir="1">@Model.Icon("arrow", 20)</button>
+            </div>
+        </div>
+    </div>
+    <div class="sg-rail-track" id="sg-rail-track">
+        @foreach (var img in g)
+        {
+            <figure class="sg-rail-item"><img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /></figure>
+        }
+    </div>
+</section>

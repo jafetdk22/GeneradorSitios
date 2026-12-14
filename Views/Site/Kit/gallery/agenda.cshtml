@@ -1,0 +1,10 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(4).Take(5).ToList(); }
+<section class="k-sec" id="galeria">
+    <div class="k-wrap">
+        <header class="k-head"><p class="k-kicker">@Model.Label("gallery")</p><h2 class="k-title">@Model.Title("gallery", "Conoce el lugar")</h2></header>
+        <div class="k-ag-gal">@for (var i = 0; i < g.Count; i++) { <img class="k-g@(i)" src="@g[i].Url" alt="@g[i].Caption" loading="lazy" data-lightbox /> }</div>
+    </div>
+</section>

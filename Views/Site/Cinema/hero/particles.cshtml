@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cn-hero cn-hero-particles" data-hero>
+    <canvas class="cn-particles" aria-hidden="true" data-particles></canvas>
+    <div class="cn-particles-fallback" aria-hidden="true"></div>
+    <div class="cn-wrap cn-hero-inner cn-hero-center">
+        <p class="cn-eyebrow" data-hero-item>@c.Profession</p>
+        <h1 class="cn-display" data-split="hero">@Model.HeroTitle</h1>
+        <p class="cn-lead" data-hero-item>@c.Description</p>
+        <div class="cn-actions" data-hero-item><a class="cn-btn" href="@Model.PrimaryCtaHref"@Html.Raw(Model.PrimaryCtaTarget) data-magnetic><span class="cn-btn-fill" aria-hidden="true"></span><span class="cn-btn-label">@c.Cta.PrimaryText</span>@Model.Icon("arrow", 18)</a> <a class="cn-link" href="@Model.SecondaryCtaHref">@c.Cta.SecondaryText</a></div>
+    </div>
+    <div class="cn-scroll-cue" aria-hidden="true"><span>Desliza</span><i></i></div>
+</section>

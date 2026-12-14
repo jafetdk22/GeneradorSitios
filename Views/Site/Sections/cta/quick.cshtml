@@ -1,0 +1,17 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta ct-quick @Model.AltClass">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="ct-title">@c.Cta.BandTitle</h2>
+            @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p class="ct-text mx-auto">@c.Cta.BandText</p> }
+        </div>
+        <div class="ct-quick-grid">
+            @if (Model.WhatsAppLink != null) { <a class="ct-q card-x" href="@Model.WhatsAppLink" target="_blank" rel="noopener">@Model.Icon("whatsapp", 30)<strong>WhatsApp</strong><span>Respuesta rápida</span></a> }
+            @if (Model.PhoneLink != null) { <a class="ct-q card-x" href="@Model.PhoneLink">@Model.Icon("phone", 30)<strong>Llamar</strong><span>@c.Phone</span></a> }
+            @if (Model.MailLink != null) { <a class="ct-q card-x" href="@Model.MailLink">@Model.Icon("mail", 30)<strong>Correo</strong><span>@c.Email</span></a> }
+            <a class="ct-q card-x" href="#contacto">@Model.Icon("calendar", 30)<strong>@c.Cta.PrimaryText</strong><span>Agenda en línea</span></a>
+        </div>
+    </div>
+</section>

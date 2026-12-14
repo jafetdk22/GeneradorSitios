@@ -1,0 +1,31 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-accordion @Model.AltClass">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+                @Model.Head("Servicios", "Soluciones a la medida", c.Description)
+                <img class="sv-acc-img" src="@Model.ServiceImage(0)" alt="" />
+            </div>
+            <div class="col-lg-7">
+                <div class="accordion sv-acc" id="svAcc">
+                    @for (var i = 0; i < c.Services.Count; i++)
+                    {
+                        var s = c.Services[i];
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#svA@(i)" aria-expanded="@(i == 0 ? "true" : "false")">
+                                    <span class="sv-acc-ico">@Model.Icon(s.Icon, 22)</span> @s.Title
+                                </button>
+                            </h3>
+                            <div id="svA@(i)" class="accordion-collapse collapse @(i == 0 ? "show" : "")" data-bs-parent="#svAcc">
+                                <div class="accordion-body">@s.Description <a href="#contacto" class="d-inline-block mt-2 link-accent">Solicitar información →</a></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

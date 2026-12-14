@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "f01",
+    "name": "Sonrisa",
+    "style": "Profesional",
+    "engine": "kit",
+    "kit": "booking",
+    "collection": "funcionales",
+    "demoProfile": "dental",
+    "description": "Diseño propio. Suizo clínico: titular tipográfico gigante, índice numerado de tratamientos y agenda en una barra fija inferior que se despliega.",
+    "recommendedFor": [
+      "Clínicas dentales",
+      "Ortodoncistas",
+      "Odontopediatras"
+    ],
+    "layout": [
+      "header:f01",
+      "hero:f01",
+      "services:f01",
+      "about:f01",
+      "contact:f01",
+      "footer:f01"
+    ],
+    "labels": {
+      "services": "Tratamientos",
+      "about": "Tu dentista",
+      "gallery": "La clínica",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Tratamientos para toda la familia",
+      "about": "Quién te atiende"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#0b4f6c",
+      "secondary": "#e9f5f8",
+      "accent": "#22c3a6"
+    }
+  },
+  {
+    "id": "f02",
+    "name": "Remanso",
+    "style": "Elegante",
+    "engine": "kit",
+    "kit": "booking",
+    "collection": "funcionales",
+    "demoProfile": "spa",
+    "description": "Diseño propio. Zen lento: navegación lateral vertical, foto a pantalla completa con un círculo que respira y tratamientos en carrusel horizontal a pantalla completa.",
+    "recommendedFor": [
+      "Spas",
+      "Centros de masajes",
+      "Estéticas",
+      "Clínicas estéticas"
+    ],
+    "layout": [
+      "header:f02",
+      "hero:f02",
+      "services:f02",
+      "about:f02",
+      "contact:f02",
+      "footer:f02"
+    ],
+    "labels": {
+      "services": "Tratamientos",
+      "about": "El spa",
+      "gallery": "Espacios",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "booking": "Reserva tu momento",
+      "services": "Rituales y tratamientos",
+      "about": "Un espacio para ti"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#3d4a3a",
+      "secondary": "#f3efe6",
+      "accent": "#c9a27e"
+    }
+  },
+  {
+    "id": "f03",
+    "name": "Filo",
+    "style": "Moderno",
+    "engine": "kit",
+    "kit": "booking",
+    "collection": "funcionales",
+    "demoProfile": "barberia",
+    "description": "Diseño propio. Cartel brutalista: nombre vertical gigante, cinta inclinada, lista de precios tipo póster y reserva como boleto con talón perforado.",
+    "recommendedFor": [
+      "Barberías",
+      "Salones de belleza",
+      "Estéticas"
+    ],
+    "layout": [
+      "header:f03",
+      "hero:f03",
+      "services:f03",
+      "about:f03",
+      "contact:f03",
+      "footer:f03"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "about": "Los barberos",
+      "gallery": "La barbería",
+      "contact": "Encuéntranos"
+    },
+    "titles": {
+      "booking": "Aparta tu silla",
+      "services": "Cortes y barba",
+      "about": "Barberos de oficio"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1d1d1f",
+      "secondary": "#f1ede6",
+      "accent": "#c8102e"
+    }
+  },
+  {
+    "id": "f04",
+    "name": "Patitas",
+    "style": "Creativo",
+    "engine": "kit",
+    "kit": "booking",
+    "collection": "funcionales",
+    "demoProfile": "veterinaria",
+    "description": "Diseño propio. Modular juguetón: collage bento con stickers, servicios como burbujas y reserva en forma de conversación de chat.",
+    "recommendedFor": [
+      "Veterinarias",
+      "Estéticas caninas",
+      "Hospitales veterinarios"
+    ],
+    "layout": [
+      "header:f04",
+      "hero:f04",
+      "services:f04",
+      "about:f04",
+      "contact:f04",
+      "footer:f04"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "about": "El equipo",
+      "gallery": "La clínica",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "booking": "Agenda para tu mascota",
+      "services": "Cuidamos a tu mascota",
+      "about": "Veterinarios de corazón"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#2d4b73",
+      "secondary": "#eef4fb",
+      "accent": "#ff9f43"
+    }
+  },
+  {
+    "id": "f05",
+    "name": "Kilómetro",
+    "style": "Corporativo",
+    "engine": "kit",
+    "kit": "catalog",
+    "collection": "funcionales",
+    "demoProfile": "autos",
+    "description": "Diseño propio. Tablero de auto: velocímetro con el inventario disponible, cifras de desempeño y showroom horizontal con lotes numerados.",
+    "recommendedFor": [
+      "Autos seminuevos",
+      "Concesionarias",
+      "Renta de autos",
+      "Motocicletas"
+    ],
+    "layout": [
+      "header:f05",
+      "hero:f05",
+      "services:f05",
+      "about:f05",
+      "contact:f05",
+      "footer:f05"
+    ],
+    "labels": {
+      "services": "Inventario",
+      "about": "Por qué nosotros",
+      "contact": "Agencia"
+    },
+    "titles": {
+      "services": "Autos disponibles",
+      "about": "Compra con confianza",
+      "search": "Marca, tipo o año…",
+      "contact": "Agenda tu prueba de manejo"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Sora",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#111827",
+      "secondary": "#f3f4f6",
+      "accent": "#f59e0b"
+    }
+  },
+  {
+    "id": "f06",
+    "name": "Llave",
+    "style": "Profesional",
+    "engine": "kit",
+    "kit": "catalog",
+    "collection": "funcionales",
+    "demoProfile": "inmobiliaria",
+    "description": "Diseño propio. Arquitectónico: retícula de líneas sobre la foto, menú lateral derecho y propiedades como páginas de revista alternadas.",
+    "recommendedFor": [
+      "Inmobiliarias",
+      "Agentes inmobiliarios",
+      "Administradores de propiedades",
+      "Desarrolladoras"
+    ],
+    "layout": [
+      "header:f06",
+      "hero:f06",
+      "services:f06",
+      "about:f06",
+      "contact:f06",
+      "footer:f06"
+    ],
+    "labels": {
+      "services": "Propiedades",
+      "about": "Cómo trabajamos",
+      "contact": "Oficina"
+    },
+    "titles": {
+      "services": "Propiedades en venta y renta",
+      "about": "Te acompañamos hasta la firma",
+      "search": "Colonia, recámaras o tipo…",
+      "contact": "Agenda una visita"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1f3a3a",
+      "secondary": "#f1f5f4",
+      "accent": "#e07a5f"
+    }
+  },
+  {
+    "id": "f07",
+    "name": "Quilate",
+    "style": "Premium",
+    "engine": "kit",
+    "kit": "catalog",
+    "collection": "funcionales",
+    "demoProfile": "joyeria",
+    "description": "Diseño propio. Museo de lujo: monograma, pieza sobre pedestal y sala de exhibición con cédulas de museo en un muro escalonado.",
+    "recommendedFor": [
+      "Joyerías",
+      "Relojerías",
+      "Boutiques",
+      "Tiendas de regalos"
+    ],
+    "layout": [
+      "header:f07",
+      "hero:f07",
+      "services:f07",
+      "about:f07",
+      "contact:f07",
+      "footer:f07"
+    ],
+    "labels": {
+      "services": "Colección",
+      "about": "El taller",
+      "contact": "Tienda"
+    },
+    "titles": {
+      "services": "Piezas disponibles",
+      "about": "Tres generaciones de joyeros",
+      "search": "Anillo, aretes, oro…",
+      "contact": "Agenda una cita privada"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bodoni Moda",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1c1917",
+      "secondary": "#f7f3ee",
+      "accent": "#c8a24a"
+    }
+  },
+  {
+    "id": "f08",
+    "name": "Señal",
+    "style": "Tecnológico",
+    "engine": "kit",
+    "kit": "catalog",
+    "collection": "funcionales",
+    "demoProfile": "celulares",
+    "description": "Diseño propio. Interfaz futurista: buscador tipo comando, teléfono flotante y catálogo como lista de aplicación.",
+    "recommendedFor": [
+      "Tiendas de celulares",
+      "Tiendas de electrónicos",
+      "Tiendas de computación",
+      "Refaccionarias"
+    ],
+    "layout": [
+      "header:f08",
+      "hero:f08",
+      "services:f08",
+      "about:f08",
+      "contact:f08",
+      "footer:f08"
+    ],
+    "labels": {
+      "services": "Equipos",
+      "about": "Por qué comprar aquí",
+      "contact": "Tienda"
+    },
+    "titles": {
+      "services": "Equipos y accesorios",
+      "about": "Probado antes de venderse",
+      "search": "Modelo, capacidad o accesorio…",
+      "contact": "Aparta tu equipo"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#0f172a",
+      "secondary": "#f1f5f9",
+      "accent": "#22d3ee"
+    }
+  },
+  {
+    "id": "f09",
+    "name": "Reluciente",
+    "style": "Institucional",
+    "engine": "kit",
+    "kit": "quote",
+    "collection": "funcionales",
+    "demoProfile": "limpieza",
+    "description": "Diseño propio. Antes y después: comparador deslizable a pantalla completa, checklist de servicios y cotizador por pasos.",
+    "recommendedFor": [
+      "Empresas de limpieza",
+      "Mantenimiento",
+      "Administradores de condominios"
+    ],
+    "layout": [
+      "header:f09",
+      "hero:f09",
+      "services:f09",
+      "about:f09",
+      "contact:f09",
+      "footer:f09"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "about": "Nosotros",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "quote": "Cotiza tu limpieza",
+      "size": "Metros cuadrados"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans"
+    },
+    "demoPalette": {
+      "primary": "#0e3b5c",
+      "secondary": "#eef6fb",
+      "accent": "#38bdf8"
+    },
+    "options": {
+      "tipos": [
+        "Casa",
+        "Departamento",
+        "Oficina",
+        "Local comercial",
+        "Bodega"
+      ],
+      "frecuencia": [
+        "Una sola vez",
+        "Semanal",
+        "Quincenal",
+        "Mensual"
+      ],
+      "unidad": [
+        "m²"
+      ],
+      "rango": [
+        "20",
+        "2000",
+        "90"
+      ]
+    }
+  },
+  {
+    "id": "f10",
+    "name": "Barrera",
+    "style": "Ejecutivo",
+    "engine": "kit",
+    "kit": "quote",
+    "collection": "funcionales",
+    "demoProfile": "fumigacion",
+    "description": "Diseño propio. Reporte de inspección: franjas de advertencia, letra de máquina, alertas por plaga y orden de servicio como formulario técnico.",
+    "recommendedFor": [
+      "Fumigación",
+      "Control de plagas",
+      "Jardinería",
+      "Mantenimiento"
+    ],
+    "layout": [
+      "header:f10",
+      "hero:f10",
+      "services:f10",
+      "about:f10",
+      "contact:f10",
+      "footer:f10"
+    ],
+    "labels": {
+      "services": "Plagas",
+      "about": "Nosotros",
+      "contact": "Atención"
+    },
+    "titles": {
+      "quote": "Cotiza tu fumigación",
+      "type": "Tipo de inmueble",
+      "size": "Metros cuadrados",
+      "freq": "Plan"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#14281d",
+      "secondary": "#eef5ee",
+      "accent": "#84cc16"
+    },
+    "options": {
+      "tipos": [
+        "Casa",
+        "Departamento",
+        "Restaurante",
+        "Oficina",
+        "Bodega o nave"
+      ],
+      "frecuencia": [
+        "Servicio único",
+        "Mensual",
+        "Bimestral",
+        "Trimestral"
+      ],
+      "unidad": [
+        "m²"
+      ],
+      "rango": [
+        "30",
+        "5000",
+        "120"
+      ]
+    }
+  },
+  {
+    "id": "f11",
+    "name": "Radiante",
+    "style": "Tecnológico",
+    "engine": "kit",
+    "kit": "quote",
+    "collection": "funcionales",
+    "demoProfile": "solar",
+    "description": "Diseño propio. Infografía: calculadora de ahorro en vivo con arco solar, cifras gigantes y barras de desempeño.",
+    "recommendedFor": [
+      "Paneles solares",
+      "Electricistas",
+      "Aire acondicionado",
+      "Cámaras de seguridad"
+    ],
+    "layout": [
+      "header:f11",
+      "hero:f11",
+      "services:f11",
+      "about:f11",
+      "contact:f11",
+      "footer:f11"
+    ],
+    "labels": {
+      "services": "Sistemas",
+      "about": "Nosotros",
+      "contact": "Asesoría"
+    },
+    "titles": {
+      "quote": "Calcula tu sistema solar",
+      "type": "Tipo de instalación",
+      "size": "Pago bimestral de luz",
+      "freq": "Forma de pago"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Sora",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#13294b",
+      "secondary": "#f2f7ee",
+      "accent": "#facc15"
+    },
+    "options": {
+      "tipos": [
+        "Casa",
+        "Negocio",
+        "Industria",
+        "Rancho"
+      ],
+      "frecuencia": [
+        "Contado",
+        "Financiamiento",
+        "Arrendamiento"
+      ],
+      "unidad": [
+        "MXN"
+      ],
+      "rango": [
+        "500",
+        "50000",
+        "3500"
+      ]
+    }
+  },
+  {
+    "id": "f12",
+    "name": "Traslado",
+    "style": "Corporativo",
+    "engine": "kit",
+    "kit": "quote",
+    "collection": "funcionales",
+    "demoProfile": "mudanzas",
+    "description": "Diseño propio. Ruta: una línea dibuja el trayecto de A a B, servicios como paradas y cotizador de origen a destino.",
+    "recommendedFor": [
+      "Mudanzas",
+      "Fletes",
+      "Logística",
+      "Transporte"
+    ],
+    "layout": [
+      "header:f12",
+      "hero:f12",
+      "services:f12",
+      "about:f12",
+      "contact:f12",
+      "footer:f12"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "about": "Nosotros",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "quote": "Cotiza tu mudanza",
+      "type": "Tamaño de la mudanza",
+      "size": "Distancia aproximada",
+      "freq": "Servicios adicionales"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1e293b",
+      "secondary": "#f5f5f4",
+      "accent": "#f97316"
+    },
+    "options": {
+      "tipos": [
+        "Un mueble",
+        "Departamento de 1 recámara",
+        "Casa de 2 a 3 recámaras",
+        "Casa grande u oficina"
+      ],
+      "frecuencia": [
+        "Solo transporte",
+        "Con carga y descarga",
+        "Con embalaje completo"
+      ],
+      "unidad": [
+        "km"
+      ],
+      "rango": [
+        "1",
+        "2500",
+        "15"
+      ]
+    }
+  },
+  {
+    "id": "f13",
+    "name": "Candelabro",
+    "style": "Elegante",
+    "engine": "kit",
+    "kit": "events",
+    "collection": "funcionales",
+    "demoProfile": "salon",
+    "description": "Diseño propio. Invitación: todo el sitio es una tarjeta con marco ornamental y las secciones son insertos de la invitación.",
+    "recommendedFor": [
+      "Salones de eventos",
+      "Jardines para eventos",
+      "Hoteles",
+      "Haciendas"
+    ],
+    "layout": [
+      "header:f13",
+      "hero:f13",
+      "services:f13",
+      "gallery:f13",
+      "contact:f13",
+      "footer:f13"
+    ],
+    "labels": {
+      "services": "Paquetes",
+      "gallery": "Galería",
+      "about": "Historia",
+      "contact": "Visítanos"
+    },
+    "titles": {
+      "services": "Elige tu paquete"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#2d1b3d",
+      "secondary": "#faf6f1",
+      "accent": "#c9a45c"
+    },
+    "options": {
+      "extras": [
+        "DJ y pista iluminada",
+        "Fotografía y video",
+        "Mesa de postres",
+        "Barra libre",
+        "Decoración floral"
+      ]
+    }
+  },
+  {
+    "id": "f14",
+    "name": "Votos",
+    "style": "Editorial",
+    "engine": "kit",
+    "kit": "events",
+    "collection": "funcionales",
+    "demoProfile": "bodas",
+    "description": "Diseño propio. Portada de revista: cabecera gigante, titulares de portada, servicios como índice y carta de la editora.",
+    "recommendedFor": [
+      "Organizadores de bodas",
+      "Fotógrafos",
+      "Floristas",
+      "Jardines para eventos"
+    ],
+    "layout": [
+      "header:f14",
+      "hero:f14",
+      "services:f14",
+      "gallery:f14",
+      "about:f14",
+      "contact:f14",
+      "footer:f14"
+    ],
+    "labels": {
+      "services": "Servicios",
+      "gallery": "Bodas",
+      "about": "Sobre mí",
+      "contact": "Hablemos"
+    },
+    "titles": {
+      "services": "¿Cómo te acompaño?",
+      "gallery": "Bodas que hemos creado"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Instrument Serif",
+      "body": "Hanken Grotesk"
+    },
+    "demoPalette": {
+      "primary": "#3b2a2a",
+      "secondary": "#fbf6f3",
+      "accent": "#d4a5a5"
+    },
+    "options": {
+      "extras": [
+        "Ceremonia simbólica",
+        "Fotografía",
+        "Música en vivo",
+        "Hospedaje para invitados",
+        "Boda destino"
+      ]
+    }
+  },
+  {
+    "id": "f15",
+    "name": "Banquete",
+    "style": "Clásico",
+    "engine": "kit",
+    "kit": "events",
+    "collection": "funcionales",
+    "demoProfile": "catering",
+    "description": "Diseño propio. Mesa puesta: plato y cubiertos en la portada, menú impreso por tiempos y pedido como comanda de cocina.",
+    "recommendedFor": [
+      "Catering",
+      "Banquetes",
+      "Restaurantes",
+      "Pastelerías"
+    ],
+    "layout": [
+      "header:f15",
+      "hero:f15",
+      "services:f15",
+      "gallery:f15",
+      "about:f15",
+      "contact:f15",
+      "footer:f15"
+    ],
+    "labels": {
+      "services": "Menús",
+      "gallery": "Montajes",
+      "about": "La cocina",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Arma el menú de tu evento"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Libre Caslon Text",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#2f2a24",
+      "secondary": "#fbf7f0",
+      "accent": "#e76f51"
+    },
+    "options": {
+      "extras": [
+        "Meseros",
+        "Vajilla y mantelería",
+        "Opción vegetariana",
+        "Barra de café",
+        "Mesa de quesos"
+      ]
+    }
+  },
+  {
+    "id": "f16",
+    "name": "Tarima",
+    "style": "Moderno",
+    "engine": "kit",
+    "kit": "events",
+    "collection": "funcionales",
+    "demoProfile": "mobiliario",
+    "description": "Diseño propio. Bloques isométricos: piezas geométricas que flotan, paquetes como bloques que se apilan.",
+    "recommendedFor": [
+      "Renta de mobiliario",
+      "Renta de equipo audiovisual",
+      "Carpas",
+      "Organizadores de eventos"
+    ],
+    "layout": [
+      "header:f16",
+      "hero:f16",
+      "services:f16",
+      "gallery:f16",
+      "about:f16",
+      "contact:f16",
+      "footer:f16"
+    ],
+    "labels": {
+      "services": "Paquetes",
+      "gallery": "Eventos",
+      "about": "Nosotros",
+      "contact": "Contacto"
+    },
+    "titles": {
+      "services": "Paquetes de renta"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#1b3b36",
+      "secondary": "#f4f7f5",
+      "accent": "#f4a261"
+    },
+    "options": {
+      "extras": [
+        "Carpa",
+        "Pista de baile",
+        "Iluminación cálida",
+        "Audio y micrófono",
+        "Calentadores"
+      ]
+    }
+  },
+  {
+    "id": "f17",
+    "name": "Políglota",
+    "style": "Institucional",
+    "engine": "kit",
+    "kit": "academy",
+    "collection": "funcionales",
+    "demoProfile": "idiomas",
+    "description": "Diseño propio. Pasaporte: sellos, cursos como pases de abordar y horarios como tablero de salidas.",
+    "recommendedFor": [
+      "Academias de idiomas",
+      "Centros de capacitación",
+      "Universidades",
+      "Escuelas particulares"
+    ],
+    "layout": [
+      "header:f17",
+      "hero:f17",
+      "services:f17",
+      "schedule:f17",
+      "about:f17",
+      "contact:f17",
+      "footer:f17"
+    ],
+    "labels": {
+      "services": "Cursos",
+      "about": "Por qué Puente",
+      "contact": "Inscripciones"
+    },
+    "titles": {
+      "finder": "¿Qué idioma es para ti?"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Bricolage Grotesque",
+      "body": "Figtree"
+    },
+    "demoPalette": {
+      "primary": "#1e3a8a",
+      "secondary": "#f1f5ff",
+      "accent": "#f43f5e"
+    },
+    "options": {
+      "edades": [
+        "Niño",
+        "Adolescente",
+        "Adulto"
+      ],
+      "objetivos": [
+        "Empezar desde cero",
+        "Hablar con fluidez",
+        "Certificarme"
+      ],
+      "horarios": [
+        "Mañana",
+        "Tarde",
+        "Sábados",
+        "En línea"
+      ]
+    }
+  },
+  {
+    "id": "f18",
+    "name": "Compás",
+    "style": "Creativo",
+    "engine": "kit",
+    "kit": "academy",
+    "collection": "funcionales",
+    "demoProfile": "escuelamusica",
+    "description": "Diseño propio. Tienda de discos: vinilo que gira, cursos como portadas de álbum que dejan ver el disco y setlist semanal.",
+    "recommendedFor": [
+      "Escuelas de música",
+      "Academias de baile",
+      "Talleres de arte"
+    ],
+    "layout": [
+      "header:f18",
+      "hero:f18",
+      "services:f18",
+      "schedule:f18",
+      "about:f18",
+      "contact:f18",
+      "footer:f18"
+    ],
+    "labels": {
+      "services": "Instrumentos",
+      "about": "La escuela",
+      "contact": "Inscripciones"
+    },
+    "titles": {
+      "finder": "¿Qué quieres tocar?",
+      "services": "Elige tu instrumento"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Syne",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#3b0764",
+      "secondary": "#faf5ff",
+      "accent": "#facc15"
+    },
+    "options": {
+      "edades": [
+        "Niño",
+        "Joven",
+        "Adulto"
+      ],
+      "objetivos": [
+        "Tocar por diversión",
+        "Formar una banda",
+        "Estudiar música"
+      ],
+      "horarios": [
+        "Tarde",
+        "Noche",
+        "Sábados"
+      ]
+    }
+  },
+  {
+    "id": "f19",
+    "name": "Semillita",
+    "style": "Profesional",
+    "engine": "kit",
+    "kit": "academy",
+    "collection": "funcionales",
+    "demoProfile": "guarderia",
+    "description": "Diseño propio. Cuento infantil: nubes y sol, grupos en formas orgánicas y el día como línea de tiempo ilustrada.",
+    "recommendedFor": [
+      "Guarderías",
+      "Ludotecas",
+      "Preescolares",
+      "Centros de estimulación"
+    ],
+    "layout": [
+      "header:f19",
+      "hero:f19",
+      "services:f19",
+      "schedule:f19",
+      "about:f19",
+      "contact:f19",
+      "footer:f19"
+    ],
+    "labels": {
+      "services": "Grupos",
+      "about": "Nuestro cuidado",
+      "contact": "Inscripciones"
+    },
+    "titles": {
+      "finder": "¿Qué grupo le corresponde?",
+      "services": "Grupos por edad",
+      "schedule": "Horarios de atención"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Fraunces",
+      "body": "Outfit"
+    },
+    "demoPalette": {
+      "primary": "#0f766e",
+      "secondary": "#f0fdfa",
+      "accent": "#fb923c"
+    },
+    "options": {
+      "edades": [
+        "6 a 18 meses",
+        "18 meses a 3 años",
+        "3 a 4 años"
+      ],
+      "objetivos": [
+        "Jornada completa",
+        "Medio día",
+        "Horario extendido"
+      ],
+      "horarios": [
+        "Desde las 7:00",
+        "Desde las 9:00",
+        "Por la tarde"
+      ]
+    }
+  },
+  {
+    "id": "f20",
+    "name": "Ruta",
+    "style": "Ejecutivo",
+    "engine": "kit",
+    "kit": "academy",
+    "collection": "funcionales",
+    "demoProfile": "manejo",
+    "description": "Diseño propio. Señales de camino: carretera con carriles, buscador como semáforo y cursos como señales de tránsito.",
+    "recommendedFor": [
+      "Escuelas de manejo",
+      "Centros de capacitación",
+      "Academias deportivas"
+    ],
+    "layout": [
+      "header:f20",
+      "hero:f20",
+      "services:f20",
+      "schedule:f20",
+      "about:f20",
+      "contact:f20",
+      "footer:f20"
+    ],
+    "labels": {
+      "services": "Cursos",
+      "about": "Instructores",
+      "contact": "Inscripciones"
+    },
+    "titles": {
+      "finder": "Encuentra tu curso de manejo"
+    },
+    "theme": {
+      "radius": 12,
+      "button": "solid",
+      "card": "shadow",
+      "surface": "light",
+      "heading": "normal",
+      "density": "normal",
+      "divider": "none",
+      "pattern": "none",
+      "world": "none"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter"
+    },
+    "demoPalette": {
+      "primary": "#1f2937",
+      "secondary": "#f9fafb",
+      "accent": "#ef4444"
+    },
+    "options": {
+      "edades": [
+        "Nunca he manejado",
+        "Ya manejo un poco",
+        "Tengo miedo al volante"
+      ],
+      "objetivos": [
+        "Auto estándar",
+        "Auto automático",
+        "Solo estacionarme"
+      ],
+      "horarios": [
+        "Entre semana",
+        "Fin de semana",
+        "Recogerme en casa"
+      ]
+    }
+  }
+]

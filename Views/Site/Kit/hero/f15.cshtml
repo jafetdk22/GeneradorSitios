@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d15-table"><div class="d15-plate"><img src="@Model.CoverImage" alt="" /></div><span class="d15-fork" aria-hidden="true"></span><span class="d15-knife" aria-hidden="true"></span>
+    <div class="d15-menu"><p class="d15-m-k">Menú de la casa</p><h1>@Model.HeroTitle</h1><p>@c.Description</p><a class="k-btn" href="#servicios">@c.Cta.PrimaryText</a></div></section>

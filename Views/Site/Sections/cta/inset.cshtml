@@ -1,0 +1,15 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="cta sg-inset">
+    <div class="container">
+        <div class="sg-in-panel">
+            <div class="sg-in-text">
+                <h2 class="ct-title">@c.Cta.BandTitle</h2>
+                @if (!string.IsNullOrWhiteSpace(c.Cta.BandText)) { <p>@c.Cta.BandText</p> }
+                <div class="hero-actions">@Model.PrimaryButton()</div>
+            </div>
+            <div class="sg-in-media"><img src="@Model.SecondaryImage" alt="" loading="lazy" /></div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="trayectoria" class="sec ex-timeline @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">@Model.Head("Trayectoria", "Experiencia profesional")</div>
+            <div class="col-lg-8">
+                <ol class="ex-tl">
+                    @foreach (var e in c.Experience)
+                    {
+                        <li>
+                            <span class="ex-period">@e.Period</span>
+                            <h3>@e.Role</h3>
+                            @if (!string.IsNullOrWhiteSpace(e.Organization)) { <div class="ex-org">@e.Organization</div> }
+                            @if (!string.IsNullOrWhiteSpace(e.Description)) { <p>@e.Description</p> }
+                        </li>
+                    }
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

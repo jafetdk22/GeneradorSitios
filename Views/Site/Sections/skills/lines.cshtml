@@ -1,0 +1,18 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="especialidades" class="sec sg-lines @Model.AltClass">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">@Model.Head("Especialidades", "Áreas de dominio")</div>
+            <div class="col-lg-8">
+                <ul class="sg-ln-list">
+                    @foreach (var s in c.Skills)
+                    {
+                        <li><div class="sg-ln-top"><span>@s.Name</span><span class="sg-ln-v">@s.Level</span></div><div class="sg-ln-bar"><span style="width:@(s.Level)%"></span></div></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

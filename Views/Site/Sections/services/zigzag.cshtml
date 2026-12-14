@@ -1,0 +1,21 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section id="servicios" class="sec sv-zigzag @Model.AltClass">
+    <div class="container">
+        @Model.Head("Servicios", "Nuestro trabajo", c.Description, true)
+        @for (var i = 0; i < c.Services.Count; i++)
+        {
+            var s = c.Services[i];
+            <div class="row g-4 g-lg-5 align-items-center sv-zz-row">
+                <div class="col-md-6 @(i % 2 == 1 ? "order-md-2" : "")"><img class="sv-zz-img" src="@Model.ServiceImage(i)" alt="@s.Title" /></div>
+                <div class="col-md-6">
+                    <span class="sv-zz-num">@((i + 1).ToString("00"))</span>
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                    <a class="link-accent" href="#contacto">Solicitar información →</a>
+                </div>
+            </div>
+        }
+    </div>
+</section>

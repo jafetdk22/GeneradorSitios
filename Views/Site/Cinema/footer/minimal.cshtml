@@ -1,0 +1,20 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<footer class="cn-foot cn-foot-min">
+    <div class="cn-wrap">
+        <div class="cn-foot-row">
+            <a class="cn-brand" href="#top"><span class="cn-mono">@Model.Initials</span><span class="cn-brand-name">@c.DisplayBrand</span></a>
+            <nav class="cn-foot-nav" aria-label="Pie">@foreach (var it in Model.NavItems) { <a href="#@it.Anchor">@it.Label</a> }</nav>
+            @if (c.Footer.ShowSocial) { @Model.SocialList("cn-social") }
+        </div>
+        <div class="cn-foot-bottom">
+            <span>© @c.Footer.Year @c.DisplayBrand. @c.Footer.CopyrightText</span>
+            <span class="cn-foot-legal">
+                @foreach (var l in c.Footer.LegalLinks.Where(l => !string.IsNullOrWhiteSpace(l.Text))) { <a href="@(string.IsNullOrWhiteSpace(l.Url) ? "#" : l.Url)">@l.Text</a> }
+                @if (!string.IsNullOrWhiteSpace(c.Footer.PrivacyNotice)) { <a href="#cn-privacy" data-dialog="cn-privacy">Aviso de privacidad</a> }
+            </span>
+            @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperName)) { <span>Sitio desarrollado por @if (!string.IsNullOrWhiteSpace(c.Footer.DeveloperUrl)) { <a href="@c.Footer.DeveloperUrl" target="_blank" rel="noopener">@c.Footer.DeveloperName</a> } else { @c.Footer.DeveloperName }</span> }
+        </div>
+    </div>
+</footer>

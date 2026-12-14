@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<header class="k-hd d6-hd"><a class="d6-logo" href="#top">@c.DisplayBrand</a><nav aria-label="Principal"><ul class="k-menu" id="k-menu">@foreach (var it in Model.NavItems) { <li><a href="#@it.Anchor">@it.Label</a></li> }</ul></nav><button class="k-toggle" type="button" aria-expanded="false" aria-controls="k-menu" aria-label="Abrir menú">@Model.Icon("menu")</button></header>

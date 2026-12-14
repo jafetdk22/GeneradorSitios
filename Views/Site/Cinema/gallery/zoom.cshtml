@@ -1,0 +1,22 @@
+@model SiteRenderModel
+@{
+    // Zoom de profundidad: la foto central crece hasta llenar la pantalla mientras
+    // las demás se alejan a distintas velocidades. Sin JS: cuadrícula normal.
+    var c = Model.Client;
+    var g = Model.Gallery(7).ToList();
+    var items = Enumerable.Range(0, 7).Select(i => g[i % g.Count]).ToList();
+}
+<section id="galeria" class="cn-sec cn-zoomg" data-zoomg>
+    <div class="cn-wrap"><header class="cn-head">
+            <p class="cn-kicker"><span class="cn-num">@Model.SectionNumber.ToString("00")</span> @Model.Label("gallery")</p>
+            <h2 class="cn-title" data-split>@Model.Title("gallery", "Mírelo de cerca")</h2>
+        </header></div>
+    <div class="cn-zg-stage">
+        <div class="cn-zg-sticky">
+            @for (var i = 0; i < items.Count; i++)
+            {
+                <figure class="cn-zg-item z@(i)" data-zg="@i"><img src="@items[i].Url" alt="@items[i].Caption" loading="lazy" data-lightbox /></figure>
+            }
+        </div>
+    </div>
+</section>

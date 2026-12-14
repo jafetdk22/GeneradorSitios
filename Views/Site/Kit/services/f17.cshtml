@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d17-passes" id="servicios"><h2>@Model.Title("services", "Pases de abordar")</h2>@for (var i = 0; i < c.Services.Count; i++) { var s = c.Services[i]; <article class="d17-pass" data-reveal><div class="d17-pass-main"><span>VUELO @Model.Initials@(100 + i)</span><h3>@s.Title</h3><p>@s.Description</p></div><div class="d17-pass-stub"><span>PUERTA</span><b>@((char)('A' + i))@(i + 1)</b><a href="#inscripcion" data-pick="@s.Title">Abordar →</a></div></article> }</section>

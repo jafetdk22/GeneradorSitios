@@ -1,0 +1,5 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d10-hero"><div class="d10-stripe" aria-hidden="true"></div><p class="d10-code">EXP. @DateTime.Now.Year-@(c.YearsOfExperience ?? 10) · @c.Profession.ToUpperInvariant()</p>
+    <h1>@Model.HeroTitle</h1><div class="d10-hero-g"><p>@c.Description</p><figure><img src="@Model.CoverImage" alt="" /><figcaption>FIG. 01 — Inspección en sitio</figcaption></figure></div></section>

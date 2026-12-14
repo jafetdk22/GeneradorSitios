@@ -1,0 +1,14 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="hero hr-editorial">
+    <div class="container">
+        <div class="hr-ed-meta"><span>@c.Profession</span><span>@(string.IsNullOrWhiteSpace(c.City) ? c.Footer.Year.ToString() : c.City)</span></div>
+        <h1 class="hr-ed-title">@c.DisplayBrand</h1>
+        <div class="row g-4 align-items-end hr-ed-row">
+            <div class="col-lg-7"><p class="hero-lead mb-0">@Model.HeroTitle. @c.Description</p></div>
+            <div class="col-lg-5 text-lg-end"><div class="hero-actions justify-content-lg-end">@Model.PrimaryButton() @Model.SecondaryButton()</div></div>
+        </div>
+    </div>
+    <div class="container-fluid px-0"><img class="hr-ed-img" src="@Model.CoverImage" alt="@c.DisplayBrand" /></div>
+</section>

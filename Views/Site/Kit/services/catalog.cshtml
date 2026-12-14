@@ -1,0 +1,41 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="k-sec" id="servicios">
+    <div class="k-wrap" data-catalog>
+        <div class="k-cat-bar">
+            <header class="k-head"><p class="k-kicker">@Model.Label("services")</p><h2 class="k-title">@Model.Title("services", "Inventario disponible")</h2></header>
+            <div class="k-cat-tools">
+                <label class="k-cat-search"><span class="visually-hidden">Buscar en el catálogo</span>@Model.Icon("target", 16)<input type="search" placeholder="Buscar…" data-q /></label>
+                <button type="button" class="k-chip" data-fav-filter aria-pressed="false">♥ Favoritos <b data-fav-count>0</b></button>
+                <label class="k-cat-sort"><span class="visually-hidden">Ordenar</span><select data-sort><option value="">Destacados</option><option value="az">A → Z</option><option value="za">Z → A</option></select></label>
+            </div>
+        </div>
+        <p class="k-cat-count" aria-live="polite" data-count>@c.Services.Count resultados</p>
+        <ul class="k-cat-grid" data-items>
+            @for (var i = 0; i < c.Services.Count; i++)
+            {
+                var s = c.Services[i];
+                <li class="k-item" data-item data-i="@i" data-name="@s.Title" data-text="@(s.Title + " " + s.Description)">
+                    <figure class="k-item-img"><img src="@Model.ServiceImage(i)" alt="" loading="lazy" /><span class="k-item-tag">@(i < 2 ? "Nuevo" : "Disponible")</span></figure>
+                    <button type="button" class="k-fav" data-fav aria-pressed="false" aria-label="Guardar @s.Title en favoritos">♥</button>
+                    <div class="k-item-body">
+                        <h3>@s.Title</h3>
+                        <p>@s.Description</p>
+                        <div class="k-item-actions">
+                            <button type="button" class="k-btn k-btn-sm k-btn-ghost" data-open>Ver ficha</button>
+                            <a class="k-btn k-btn-sm" href="@(Model.WhatsAppLink ?? Model.MailLink ?? "#contacto")" data-ask target="_blank" rel="noopener">Me interesa</a>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+        <p class="k-cat-empty" data-empty hidden>No encontramos coincidencias. Prueba con otra palabra o escríbenos.</p>
+        <dialog class="k-dialog k-sheet" data-sheet aria-labelledby="k-sheet-t">
+            <div class="k-dialog-head"><h2 id="k-sheet-t" data-sheet-title></h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+            <img data-sheet-img alt="" />
+            <div class="k-dialog-body"><p data-sheet-text></p><p class="k-note">Precio y disponibilidad por WhatsApp. Respondemos en minutos.</p>
+                <a class="k-btn k-btn-block" data-sheet-ask target="_blank" rel="noopener">@Model.Icon("whatsapp", 18) Preguntar por esta opción</a></div>
+        </dialog>
+    </div>
+</section>

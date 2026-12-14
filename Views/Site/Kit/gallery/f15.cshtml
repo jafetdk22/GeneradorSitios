@@ -1,0 +1,4 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+@{ var g = Model.Gallery(5).Take(5).ToList(); }<section class="d15-gal" id="galeria"><h2>@Model.Title("gallery", "Montajes")</h2><div>@foreach (var img in g) { <img src="@img.Url" alt="@img.Caption" loading="lazy" data-lightbox /> }</div></section>

@@ -1,0 +1,8 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<div class="cn-intro cn-intro-counter" aria-hidden="true">
+    <div class="cn-intro-brand">@c.DisplayBrand</div>
+    <div class="cn-intro-count"><span data-intro-count>0</span>%</div>
+    <div class="cn-intro-bar"><span></span></div>
+</div>

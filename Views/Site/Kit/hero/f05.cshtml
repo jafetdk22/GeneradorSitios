@@ -1,0 +1,7 @@
+@model SiteRenderModel
+@{ var c = Model.Client; }
+
+<section class="d5-hud"><img class="d5-hud-bg" src="@Model.CoverImage" alt="" />
+    <div class="d5-gauge" aria-hidden="true"><svg viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" class="d5-arc" /><path d="M20 110 A80 80 0 0 1 180 110" class="d5-arc-fill" pathLength="100" /></svg><b>@c.Services.Count</b><span>en piso hoy</span></div>
+    <div class="d5-hud-text"><p class="d5-tag">@c.Profession</p><h1>@Model.HeroTitle</h1><form class="d5-search" data-jump-search role="search"><input type="search" aria-label="Buscar" placeholder="@Model.Title("search", "Marca, tipo o año…")" /><button type="submit">Buscar</button></form></div>
+    <ul class="d5-specs">@foreach (var s in c.Skills) { <li><b>@s.Level%</b><span>@s.Name</span></li> }</ul></section>
